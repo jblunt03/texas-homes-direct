@@ -38,31 +38,25 @@ export const blogPosts: BlogPost[] = [
 Putting a manufactured home on your own land in Texas is one of the most rewarding investments a family can make — but it also comes with a process most buyers are never walked through. Here is exactly what to expect, in the order it happens.
 
 ## 1. Confirm Your Land Is Buildable
-Before anything else, check three things with your county: (1) zoning allows a manufactured home, (2) the lot meets minimum acreage for a septic system, and (3) there are no deed restrictions that prohibit manufactured homes. Requirements vary from county to county, so a 15-minute phone call to your county planning office will save you months of delay.
+Before anything else, check three things with your county: (1) zoning allows a manufactured home, (2) the lot meets minimum acreage for a septic system, and (3) there are no deed restrictions that prohibit manufactured homes. Requirements vary from county to county, so call your county planning office and confirm the rules for your lot.
 
-## 2. Pull Your Texas Department of Insurance Installation Permit
-Texas regulates manufactured home installation through the Texas Department of Insurance, Manufactured Housing Division. You will need a TDI Statement of Ownership (SOL) and an installation permit before the home is set. Your installer typically handles the permit, but you should verify it is filed. The fee runs about $35–$55.
+## 2. File the state's installation paperwork with the Manufactured Housing Division
+Texas regulates manufactured home installation through the Manufactured Housing Division of the [Texas Department of Housing and Community Affairs](https://www.tdhca.texas.gov/). A new manufactured home must be installed by a licensed installer who follows the manufacturer's installation instructions. After the installation, the installer files a Notice of Installation (Form T) with the Division. After the sale, an application for a Statement of Ownership is filed with the Division. Ask your installer to confirm the Notice of Installation was filed. The Division charges a filing fee; check the current amount with the Division. Any city or county permit is separate and comes from the local office.
 
 ## 3. Pick Your Foundation Type
-Two main options in Texas: pier and beam (most common, $3,500–$7,000) or a concrete runner / monolithic slab ($8,000–$15,000). Pier and beam is faster and typically less expensive. Slab is more permanent and may have long-term insurance advantages, but adds 2–4 weeks to your timeline. If you want to retire the title under Texas Occupations Code Chapter 1201 and convert to real property, both foundation types qualify as long as they are properly anchored.
+Two main options in Texas are pier and beam, or a concrete runner or monolithic slab. Which one fits the site, and what it costs, is bid after someone has seen the land. We do not publish foundation prices or a schedule here. If you want to retire the title under Texas Occupations Code Chapter 1201 and convert the home to real property, ask the Manufactured Housing Division and your lender what foundation and anchoring they require.
 
 ## 4. Get Utilities Hooked Up
-Utility costs vary significantly depending on where in Texas your land is located. Realistic ranges:
-- **Well drilling:** $8,000–$20,000 depending on depth. East Texas tends to be shallower ($8k–$12k); West Texas can run higher because the water table is deeper.
-- **Septic system:** Conventional gravity systems run $6,000–$9,000, but most rural TX counties now require aerobic systems, which run $10,000–$18,000.
-- **Electric service:** $2,000–$5,000 if the pole is close. Add $1,500 per pole if the utility has to run new line.
-- **Permits and inspections:** $500–$1,500 total across utilities.
+Utility costs vary depending on where in Texas your land is located, and on whether water, sewer, and electric already reach the site. A well, a septic system, electric service, and any related permits are separate from the home. We do not publish utility prices here. A figure is not final until a contractor has visited the land and bid the work. See [site prep costs in Texas](/blog/site-prep-costs-texas-well-septic-electric).
 
 ## 5. Site Prep and Pad
-Before the home arrives, the ground needs to be cleared, leveled, and a compacted pad built. Cost: $2,000–$6,000 depending on how much dirt work is needed. If you are clearing trees, add another $1,500–$4,000.
+Before the home arrives, the ground needs to be cleared, leveled, and a compacted pad built. What that work costs depends on the site, including whether trees have to be cleared. We do not publish pad or site-prep prices here. A contractor bids the work after visiting the property.
 
 ## 6. Delivery and Set
-The factory or dealer delivers the home in one or two sections. A crew sets it on the foundation, mates the halves (for double-wides), and anchors it. Typically 2–3 days of work, included in your home price if you buy through a dealer who bundles delivery and setup.
+The home is delivered in one or two sections. A crew sets it on the foundation, mates the halves (for a double wide), and anchors it. Texas Homes Direct delivers new manufactured homes to almost every city in Texas with its own crew. Delivery is priced per mile and quoted separately from the home's cash price. We do not publish a per-mile rate. Send us the property address and we will confirm the plan for that site.
 
 ## 7. Final Inspection and Move-In
-TDI inspects the install. The county inspects utilities. Once both sign off, you get a Certificate of Occupancy and you are home.
-
-**Total realistic timeline:** 8–14 weeks from selecting your home to keys in hand, assuming utilities do not drag. Budget at least 25–35% of your home price for site work if you are starting from raw land.
+After the installer files the Notice of Installation, the Manufactured Housing Division of the Texas Department of Housing and Community Affairs may inspect the installation. Ask your city or county what local inspections or approvals, if any, apply to your property.
 
 Understanding the full cost picture upfront — home, site prep, utilities, permits — is the key to a smooth project. At Texas Homes Direct, we walk every buyer through all of it before any decisions are made, so there are no surprises down the road.`,
   },

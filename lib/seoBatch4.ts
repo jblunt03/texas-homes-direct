@@ -14,19 +14,13 @@ import { escapeHtml } from '@/lib/flaggedCopy'
  */
 export const BATCH4_MODIFIED = '2026-11-28'
 
-/** Exact comment the Nov 28 specs require in the rendered HTML. */
-export const WORDING_CHECK = '<!-- NEEDS JUSTIN WORDING CHECK -->'
-
-const LENDERS =
-  'Texas Homes Direct works with lenders including 21st Mortgage, Cascade, and Triad.'
 const CREDIT_DOWN =
   'Buyers with 680+ credit may qualify for 0 down; in the mid-500s, the down payment is about 5%.'
 const LAND_COLLATERAL = 'Land you already own can stand in for a down payment.'
 const ANALYSIS =
-  'The free mortgage analysis (normally $75) does not pull your credit. Start it on the free mortgage analysis page, or call (830) 381-1309.'
+  'The free mortgage analysis does not pull your credit. Start it on the free mortgage analysis page, or call (830) 381-1309.'
 
-export const FINANCE_FLAGGED = [LENDERS, CREDIT_DOWN, LAND_COLLATERAL, ANALYSIS]
-export const FINANCE_PLAIN = `${LENDERS} ${CREDIT_DOWN} ${LAND_COLLATERAL} ${ANALYSIS}`
+export const FINANCE_PLAIN = `${CREDIT_DOWN} ${LAND_COLLATERAL} ${ANALYSIS}`
 
 const DELIVERY_PRICE_ANSWER =
   'Delivery is priced per mile and quoted separately from the home\'s cash price. We do not publish a per-mile rate. Send us the property address and we will confirm the plan and the number for that site.'
@@ -53,14 +47,6 @@ function answerHtml(
   opts: { flagged?: string[]; links?: LinkFix[]; mode?: 'city' | 'blog' },
 ): string {
   let html = escapeHtml(plain)
-  const flagged = [...(opts.flagged ?? [])].sort((a, b) => b.length - a.length)
-  for (const sentence of flagged) {
-    const escaped = escapeHtml(sentence)
-    if (!html.includes(escaped)) {
-      throw new Error(`Flagged sentence missing from answer: ${sentence}`)
-    }
-    html = html.replace(escaped, `${WORDING_CHECK}${escaped}`)
-  }
   const links = [...(opts.links ?? [])].sort((a, b) => b.phrase.length - a.phrase.length)
   for (const link of links) {
     const escaped = escapeHtml(link.phrase)
@@ -107,7 +93,7 @@ function financeFaq(q: string, mode: 'city' | 'blog' = 'city'): BatchFaq {
     q,
     FINANCE_PLAIN,
     [{ phrase: 'free mortgage analysis page', href: '/calculator', linked: 'free mortgage analysis' }],
-    { flagged: FINANCE_FLAGGED, mode },
+    { mode },
   )
 }
 
@@ -224,7 +210,6 @@ export const CITIES_FAQS: BatchFaq[] = [
     'Is there a free way to start?',
     `Yes. ${ANALYSIS}`,
     ANALYSIS_LINKS,
-    { flagged: [ANALYSIS] },
   ),
   financeFaq('How can I finance a manufactured home in Texas?'),
 ]
@@ -271,7 +256,7 @@ const METROS: Record<string, MetroPage> = {
     description:
       'New manufactured and mobile homes delivered to Houston and the greater Houston area. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to Houston and the greater Houston area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis (normally $75) that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to Houston and the greater Houston area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
     delivery: deliveryParagraph(
       'Houston',
       'Harris County, Fort Bend County, and Montgomery County',
@@ -312,7 +297,7 @@ const METROS: Record<string, MetroPage> = {
     description:
       'New manufactured and mobile homes delivered to Austin and Travis County. Single and double wides, free mortgage analysis, no credit pull. (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new single wide and double wide manufactured homes and delivers them to Austin and the rest of Travis County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis (normally $75) that does not pull your credit.',
+      'Texas Homes Direct sells new single wide and double wide manufactured homes and delivers them to Austin and the rest of Travis County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
     delivery: deliveryParagraph('Austin', 'Travis County, Williamson County, and Hays County'),
     placementHeading: 'Placing a home in Travis County and the Austin area',
     placement: [
@@ -343,7 +328,7 @@ const METROS: Record<string, MetroPage> = {
     description:
       'New manufactured and mobile homes delivered to San Antonio and Bexar County. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to San Antonio and the rest of Bexar County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis (normally $75) that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to San Antonio and the rest of Bexar County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
     delivery: deliveryParagraph('San Antonio', 'Bexar County'),
     placementHeading: 'Placing a home in Bexar County and the San Antonio area',
     placement: [
@@ -380,7 +365,7 @@ const METROS: Record<string, MetroPage> = {
     description:
       'New manufactured and mobile homes delivered to Dallas and the DFW area. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to Dallas and the DFW area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis (normally $75) that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to Dallas and the DFW area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
     delivery: deliveryParagraph('Dallas', 'Dallas County, Collin County, and Denton County'),
     placementHeading: 'Placing a home in Dallas County and the DFW area',
     placement: [
@@ -510,7 +495,7 @@ export const LAND_POST_FAQS: BatchFaq[] = [
     [{ phrase: 'what\'s included in setup', href: '/whats-included-in-setup' }],
     { mode: blog },
   ),
-  faq('Is there a free way to start?', `Yes. ${ANALYSIS}`, ANALYSIS_LINKS, { flagged: [ANALYSIS], mode: blog }),
+  faq('Is there a free way to start?', `Yes. ${ANALYSIS}`, ANALYSIS_LINKS, { mode: blog }),
 ]
 
 const BANNED = [
