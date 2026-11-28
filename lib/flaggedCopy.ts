@@ -55,10 +55,12 @@ export function faqAnswerHtml(plain: string, flagged: string[]): string {
   return html
 }
 
-export function withFaqHtml<T extends { q: string; a: string; flagged?: string[] }>(items: T[]) {
+export function withFaqHtml<T extends { q: string; a: string; flagged?: string[]; html?: string }>(items: T[]) {
   return items.map((item) => ({
     q: item.q,
     a: item.a,
-    html: item.flagged && item.flagged.length ? faqAnswerHtml(item.a, item.flagged) : undefined,
+    html:
+      item.html ??
+      (item.flagged && item.flagged.length ? faqAnswerHtml(item.a, item.flagged) : undefined),
   }))
 }

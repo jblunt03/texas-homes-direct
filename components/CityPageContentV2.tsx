@@ -5,6 +5,13 @@ import type { CityContent } from '@/lib/cityContent'
 import { cityDeliveryParagraph, cityFact, cityFactsLine } from '@/lib/cityFacts'
 import { cityDeepening } from '@/lib/cityDeepening'
 import { faqAnswerHtml, withFaqHtml } from '@/lib/flaggedCopy'
+import {
+  BATCH4_MODIFIED,
+  cityPopulationCaption,
+  metroFaqItems,
+  metroPage,
+  type CopyPart,
+} from '@/lib/seoBatch4'
 import { inScopeImageAlt } from '@/lib/inScopeImageAlt'
 import { nearbyFor } from '@/lib/nearbyCities'
 import { findListingByAnySlug } from '@/lib/listingLookup'
@@ -23,6 +30,26 @@ import PaymentFootnote from '@/components/PaymentFootnote'
 const CIRRUS_URL =
   'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 const SITE_URL = 'https://www.texashomesdirect.com'
+
+function ProseParts({ parts }: { parts: CopyPart[] }) {
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.href ? (
+          <Link
+            key={i}
+            href={part.href}
+            style={{ color: 'var(--color-primary)', fontWeight: 500 }}
+          >
+            {part.text}
+          </Link>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </>
+  )
+}
 
 const CheckIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -72,9 +99,13 @@ export default function CityPageContentV2({
   const secondaryAlt = inScopeImageAlt(content.secondaryImage, content.secondaryAlt)
   const fact = cityFact(city.slug)
   const deepening = cityDeepening(city.slug)
-  const faqItems = deepening ? withFaqHtml(deepening.faq) : content.faq
+  const metro = metroPage(city.slug)
+  const faqItems = deepening
+    ? withFaqHtml(deepening.faq)
+    : withFaqHtml(metro ? metroFaqItems(city.slug, content.faq) : content.faq)
   // Six linked city pages from the batch file. No unlinked names.
-  const nearbyCities = nearbyFor(city.slug)
+  // Dallas adds Fort Worth first; the original six stay in their order.
+  const nearbyCities = [...(metro?.prependNearby ? [metro.prependNearby] : []), ...nearbyFor(city.slug)]
 
   const popular = content.popularHomes
     // popularHomes in lib/cityContent.ts may hold legacy slugs; resolve each
@@ -116,7 +147,7 @@ export default function CityPageContentV2({
     '@id': pageUrl,
     url: pageUrl,
     name: `Mobile Homes for Sale in ${city.name}, TX`,
-    dateModified: deepening ? '2026-11-24' : (content.lastModified ?? '2026-09-10'),
+    dateModified: deepening ? '2026-11-24' : metro ? BATCH4_MODIFIED : (content.lastModified ?? '2026-09-10'),
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: ['.bmh-faq-speakable'],
@@ -152,7 +183,7 @@ export default function CityPageContentV2({
             <br />
             <em>{city.name}, TX</em>
           </h1>
-          <p className="bmh-lead bmh-city-prose">{content.intro}</p>
+          <p className="bmh-lead bmh-city-prose">{metro ? metro.intro : content.intro}</p>
         </div>
       </section>
 
@@ -175,7 +206,9 @@ export default function CityPageContentV2({
                 <p key={i} className="bmh-lead" style={{ marginTop: 12 }}>{paragraph}</p>
               ))}
               {fact && (
-                <p className="bmh-caption" style={{ marginTop: 12 }}>{cityFactsLine(fact)}</p>
+                <p className="bmh-caption" style={{ marginTop: 12 }}>
+                  {metro ? cityPopulationCaption(fact) : cityFactsLine(fact)}
+                </p>
               )}
             </div>
           </div>
@@ -208,14 +241,32 @@ export default function CityPageContentV2({
           </section>
         </>
       ) : fact ? (
-        <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
-          <div className="bmh-container">
-            <div className="bmh-city-prose">
-              <h2 className="bmh-city-h2">{`Getting a home delivered to ${city.name}`}</h2>
-              <p className="bmh-lead" style={{ marginTop: 12 }}>{cityDeliveryParagraph(fact)}</p>
+        <>
+          <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
+            <div className="bmh-container">
+              <div className="bmh-city-prose">
+                <h2 className="bmh-city-h2">{`Getting a home delivered to ${city.name}`}</h2>
+                <p className="bmh-lead" style={{ marginTop: 12 }}>
+                  {metro ? metro.delivery : cityDeliveryParagraph(fact)}
+                </p>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+          {metro && (
+            <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
+              <div className="bmh-container">
+                <div className="bmh-city-prose">
+                  <h2 className="bmh-city-h2">{metro.placementHeading}</h2>
+                  {metro.placement.map((parts, i) => (
+                    <p key={i} className="bmh-lead" style={{ marginTop: 12 }}>
+                      <ProseParts parts={parts} />
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </>
       ) : null}
 
       {/* ── BUYING SECTION + CHECKLIST ───────────────────────────── */}

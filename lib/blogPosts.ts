@@ -1,6 +1,12 @@
 import { blogBatch1Posts } from '@/lib/blogBatch1'
 import { blogBatch2Posts } from '@/lib/blogBatch2'
 import { ANALYSIS_CTA, CREDIT_DOWN, DELIVERY_ANSWER, LAND_DOWN } from '@/lib/flaggedCopy'
+import {
+  LAND_ANSWER_FIRST,
+  LAND_POST_DESCRIPTION,
+  LAND_POST_FAQS,
+  LAND_POST_UPDATED,
+} from '@/lib/seoBatch4'
 
 export interface BlogPost {
   slug: string
@@ -10,21 +16,26 @@ export interface BlogPost {
   readTime: string
   author: string
   content: string
-  faq?: { q: string; a: string; flagged?: string[] }[]
+  faq?: { q: string; a: string; flagged?: string[]; html?: string }[]
   /** Absolute or site-relative image. When set, Article JSON-LD also gets url and dateModified. */
   image?: string
+  /** ISO date shown as "Updated" and written to Article dateModified. */
+  dateModified?: string
 }
 
 export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-put-a-mobile-home-on-your-land-in-texas',
     title: 'How to Put a Mobile Home on Your Land in Texas',
-    excerpt:
-      'Step-by-step: permits, foundations, utilities, and the real timeline. Texas-specific.',
+    excerpt: LAND_POST_DESCRIPTION,
     date: '2025-03-12',
+    dateModified: LAND_POST_UPDATED,
     readTime: '8 min',
     author: 'Justin',
-    content: `Putting a manufactured home on your own land in Texas is one of the most rewarding investments a family can make — but it also comes with a process most buyers are never walked through. Here is exactly what to expect, in the order it happens.
+    faq: LAND_POST_FAQS,
+    content: `${LAND_ANSWER_FIRST}
+
+Putting a manufactured home on your own land in Texas is one of the most rewarding investments a family can make — but it also comes with a process most buyers are never walked through. Here is exactly what to expect, in the order it happens.
 
 ## 1. Confirm Your Land Is Buildable
 Before anything else, check three things with your county: (1) zoning allows a manufactured home, (2) the lot meets minimum acreage for a septic system, and (3) there are no deed restrictions that prohibit manufactured homes. Requirements vary from county to county, so a 15-minute phone call to your county planning office will save you months of delay.

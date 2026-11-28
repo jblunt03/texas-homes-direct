@@ -1,30 +1,66 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import FaqAccordion from '@/components/FaqAccordion'
 import { REGION_ORDER, citiesByRegion } from '@/lib/cities'
+import {
+  BUYING_STEPS,
+  CITIES_DESCRIPTION,
+  CITIES_FAQS,
+  CITIES_LEAD_HTML,
+  CITIES_TITLE,
+  METRO_QUICK_LINKS,
+  REGION_ANCHORS,
+  type CopyPart,
+} from '@/lib/seoBatch4'
 
-const TITLE = 'Cities We Serve | Mobile Homes for Sale in Texas'
-const DESCRIPTION =
-  'See every Texas city Texas Homes Direct serves. Find yours for new manufactured and mobile homes, with a free, no-pressure quote.'
+const TITLE = CITIES_TITLE
+const DESCRIPTION = CITIES_DESCRIPTION
+const CANONICAL = 'https://www.texashomesdirect.com/cities'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   // Own openGraph (Next replaces the layout's object, so the shared fields are repeated).
   openGraph: {
-    title: `${TITLE} | Texas Homes Direct`,
+    title: TITLE,
     description: DESCRIPTION,
-    url: 'https://www.texashomesdirect.com/cities',
+    url: CANONICAL,
     siteName: 'Texas Homes Direct',
     locale: 'en_US',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
   alternates: {
-    canonical: 'https://www.texashomesdirect.com/cities',
+    canonical: CANONICAL,
   },
 }
 
 const CIRRUS_URL =
   'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
+
+function ProseParts({ parts }: { parts: CopyPart[] }) {
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.href ? (
+          <Link
+            key={i}
+            href={part.href}
+            style={{ color: 'var(--color-primary)', fontWeight: 500 }}
+          >
+            {part.text}
+          </Link>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </>
+  )
+}
 
 function CtaRow() {
   return (
@@ -68,7 +104,7 @@ export default function CitiesPage() {
     '@type': 'CollectionPage',
     name: TITLE,
     description: DESCRIPTION,
-    url: 'https://www.texashomesdirect.com/cities',
+    url: CANONICAL,
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: allPublished.map((c, i) => ({
@@ -80,31 +116,54 @@ export default function CitiesPage() {
     },
   }
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.texashomesdirect.com' },
+      { '@type': 'ListItem', position: 2, name: 'Cities', item: CANONICAL },
+    ],
+  }
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: CITIES_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
+        <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
+          <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
+          <span aria-hidden="true">/</span>
+          <span>Cities</span>
+        </div>
+      </nav>
 
       {/* ── PAGE HEADER ─────────────────────────────────────────── */}
       <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
         <div className="bmh-container">
           <span className="bmh-eyebrow">Cities we serve</span>
-          <h1>Cities We Serve: Mobile Homes for Sale Across Texas</h1>
-          <p className="bmh-lead">
-            Texas is a big state, and we don&rsquo;t think that should stand between you and a
-            home you can actually afford. Texas Homes Direct delivers new, HUD-certified
-            manufactured and mobile homes to families all across Texas — from the Panhandle
-            down to the Rio Grande Valley, out to El Paso and back to the Piney Woods of East
-            Texas. We&rsquo;re a faith-based, family-owned business, and we run things a
-            little different than the typical dealership: no pushy sales tactics, no games
-            with pricing, just honest answers and financing that actually makes sense for
-            your budget. Whether you&rsquo;ve got land ready to go or you&rsquo;re still
-            figuring out where to put your new home, we&rsquo;ll walk you through it step by
-            step — same as we would for our own family. Find your city below and let&rsquo;s
-            get started.
-          </p>
+          <h1>Mobile Homes for Sale Across Texas, Delivered to Your City</h1>
+          <p className="bmh-lead" dangerouslySetInnerHTML={{ __html: CITIES_LEAD_HTML }} />
         </div>
       </section>
 
@@ -112,6 +171,39 @@ export default function CitiesPage() {
       <section className="bmh-section-sm" style={{ background: 'var(--color-canvas)' }}>
         <div className="bmh-container">
           <CtaRow />
+        </div>
+      </section>
+
+      <section className="bmh-section" style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)' }}>
+        <div className="bmh-container">
+          <div className="bmh-city-prose">
+            <h2 className="bmh-city-h2">Largest Texas metros</h2>
+            <p className="bmh-lead" style={{ marginTop: 12 }}>
+              Start with the metro closest to your property. We deliver well beyond them.
+            </p>
+          </div>
+          <div className="bmh-spacer-md" />
+          <div className="bmh-city-grid">
+            {METRO_QUICK_LINKS.map((metro) => (
+              <Link key={metro.href} href={metro.href} className="bmh-city-link">
+                {`Mobile homes in ${metro.name}`}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bmh-section" style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)' }}>
+        <div className="bmh-container">
+          <div className="bmh-city-prose">
+            <h2 className="bmh-city-h2">How buying and delivery works across Texas</h2>
+            {BUYING_STEPS.map((step) => (
+              <p key={step.title} className="bmh-lead" style={{ marginTop: 12 }}>
+                <span style={{ fontWeight: 500 }}>{step.title}</span>{' '}
+                <ProseParts parts={step.parts} />
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -124,6 +216,19 @@ export default function CitiesPage() {
             </h2>
           </div>
           <div className="bmh-spacer-lg" />
+          {regionsWithCities.length > 0 && (
+            <p className="bmh-lead" style={{ marginTop: 0, marginBottom: 28 }}>
+              Jump to:{' '}
+              {regionsWithCities.map((region, i) => (
+                <span key={region}>
+                  {i > 0 ? ' ' : null}
+                  <a href={`#${REGION_ANCHORS[region]}`} className="bmh-city-link">
+                    {region}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
 
           {regionsWithCities.length === 0 ? (
             <p className="bmh-lead bmh-muted">
@@ -133,7 +238,7 @@ export default function CitiesPage() {
           ) : (
             regionsWithCities.map((region) => (
               <div key={region} className="bmh-city-region">
-                <h3 className="bmh-city-region-title">{region}</h3>
+                <h3 id={REGION_ANCHORS[region]} className="bmh-city-region-title" style={{ scrollMarginTop: 160 }}>{region}</h3>
                 <div className="bmh-city-grid">
                   {grouped[region]!.map((c) => (
                     <Link
@@ -148,6 +253,16 @@ export default function CitiesPage() {
               </div>
             ))
           )}
+        </div>
+      </section>
+
+      <section className="bmh-section" style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)' }}>
+        <div className="bmh-container">
+          <div className="bmh-city-prose bmh-faq-speakable">
+            <h2 className="bmh-city-h2">Frequently asked questions</h2>
+            <div className="bmh-spacer-sm" />
+            <FaqAccordion items={CITIES_FAQS} defaultOpen={0} />
+          </div>
         </div>
       </section>
 
