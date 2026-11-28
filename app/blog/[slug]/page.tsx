@@ -23,7 +23,17 @@ export async function generateMetadata({
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
+      ...(post.dateModified ? { modifiedTime: post.dateModified } : {}),
     },
+    ...(post.dateModified
+      ? {
+          twitter: {
+            card: 'summary_large_image' as const,
+            title: post.title,
+            description: post.excerpt,
+          },
+        }
+      : {}),
     alternates: { canonical: `https://www.texashomesdirect.com/blog/${post.slug}` },
   }
 }

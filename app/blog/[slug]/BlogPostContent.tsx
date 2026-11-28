@@ -114,7 +114,7 @@ export default function BlogPostContent({
       ? post.image
       : `${SITE}${post.image}`
     : undefined
-  const articleSchema = {
+  const articleSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
@@ -125,9 +125,25 @@ export default function BlogPostContent({
       name: 'Texas Homes Direct',
     },
     description: post.excerpt,
-    ...(articleImage
-      ? { url: pageUrl, dateModified: post.date, image: articleImage }
-      : {}),
+  }
+  if (articleImage) {
+    articleSchema.url = pageUrl
+    articleSchema.dateModified = post.date
+    articleSchema.image = articleImage
+  }
+  if (post.dateModified) {
+    articleSchema.dateModified = post.dateModified
+    articleSchema.mainEntityOfPage = pageUrl
+  }
+
+  const formatIsoDate = (iso: string) => {
+    const [year, month, day] = iso.split('-').map(Number)
+    return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
   }
 
   return (
@@ -170,6 +186,12 @@ export default function BlogPostContent({
             </span>
             <span>·</span>
             <span>{fmtDate(post.date)}</span>
+            {post.dateModified && (
+              <>
+                <span>·</span>
+                <span>Updated {formatIsoDate(post.dateModified)}</span>
+              </>
+            )}
             <span>·</span>
             <span>
               {post.readTime} {t.blog.readTime}

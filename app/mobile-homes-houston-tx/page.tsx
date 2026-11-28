@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { getCityBySlug } from '@/lib/cities'
 import { CITY_CONTENT } from '@/lib/cityContent'
 import CityPageContentV2 from '@/components/CityPageContentV2'
+import { metroMetadata } from '@/lib/seoBatch4'
 
 const SLUG = 'houston'
 
@@ -10,13 +11,7 @@ export function generateMetadata(): Metadata {
   const city = getCityBySlug(SLUG)
   const content = CITY_CONTENT[SLUG]
   if (!city || !content) return { title: 'Not Found' }
-  return {
-    title: `Mobile Homes for Sale in ${city.name}, TX`,
-    description: content.metaDescription,
-    alternates: {
-      canonical: `https://www.texashomesdirect.com/mobile-homes-${SLUG}-tx`,
-    },
-  }
+  return metroMetadata(SLUG)
 }
 
 export default function Page() {
