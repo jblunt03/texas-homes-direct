@@ -21,11 +21,11 @@ const LENDERS =
   'Texas Homes Direct works with lenders including 21st Mortgage, Cascade, and Triad.'
 const CREDIT_DOWN =
   'Buyers with 680+ credit may qualify for 0 down; in the mid-500s, the down payment is about 5%.'
-const LAND_COLLATERAL = 'Land you already own can be used as collateral.'
+const LAND_COLLATERAL = 'Land you already own can stand in for a down payment.'
 const ANALYSIS =
   'The free mortgage analysis (normally $75) does not pull your credit. Start it on the free mortgage analysis page, or call (830) 381-1309.'
 
-export const FINANCE_FLAGGED = [LENDERS, CREDIT_DOWN, LAND_COLLATERAL]
+export const FINANCE_FLAGGED = [LENDERS, CREDIT_DOWN, LAND_COLLATERAL, ANALYSIS]
 export const FINANCE_PLAIN = `${LENDERS} ${CREDIT_DOWN} ${LAND_COLLATERAL} ${ANALYSIS}`
 
 const DELIVERY_PRICE_ANSWER =
@@ -224,6 +224,7 @@ export const CITIES_FAQS: BatchFaq[] = [
     'Is there a free way to start?',
     `Yes. ${ANALYSIS}`,
     ANALYSIS_LINKS,
+    { flagged: [ANALYSIS] },
   ),
   financeFaq('How can I finance a manufactured home in Texas?'),
 ]
@@ -509,7 +510,7 @@ export const LAND_POST_FAQS: BatchFaq[] = [
     [{ phrase: 'what\'s included in setup', href: '/whats-included-in-setup' }],
     { mode: blog },
   ),
-  faq('Is there a free way to start?', `Yes. ${ANALYSIS}`, ANALYSIS_LINKS, { mode: blog }),
+  faq('Is there a free way to start?', `Yes. ${ANALYSIS}`, ANALYSIS_LINKS, { flagged: [ANALYSIS], mode: blog }),
 ]
 
 const BANNED = [
