@@ -14,12 +14,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const post = blogPosts.find((p) => p.slug === params.slug)
   if (!post) return { title: 'Article Not Found' }
+  // Same value as the canonical. This openGraph object replaces the layout's,
+  // so url is not inherited and title, description, and article fields stay.
+  const canonical = `https://www.texashomesdirect.com/blog/${post.slug}`
   return {
     title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: canonical,
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
@@ -34,7 +38,7 @@ export async function generateMetadata({
           },
         }
       : {}),
-    alternates: { canonical: `https://www.texashomesdirect.com/blog/${post.slug}` },
+    alternates: { canonical },
   }
 }
 

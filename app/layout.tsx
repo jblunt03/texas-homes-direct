@@ -45,7 +45,11 @@ export const metadata: Metadata = {
     title: 'Texas Homes Direct | Manufactured Homes for Sale in Texas',
     description:
       "Texas's most transparent manufactured home marketplace. Real homes. Real numbers. Real talk.",
-    url: 'https://www.texashomesdirect.com',
+    // "./" is this request's path, resolved against metadataBase (no trailing
+    // slash; "/" is the bare origin). A fixed homepage URL here is inherited
+    // by every route that does not set openGraph. A page that sets openGraph
+    // replaces this object, so it has to set url from its own canonical.
+    url: './',
     siteName: 'Texas Homes Direct',
     locale: 'en_US',
     type: 'website',
