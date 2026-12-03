@@ -24,6 +24,7 @@ import {
   packageName,
   packagePath,
 } from '@/lib/packages'
+import { LAND_HOME_DESCRIPTION } from '@/lib/seoBatch5'
 
 // Land-Home Packages pillar page (CLAUDE.md "Land-Home Packages"). Statewide:
 // Floresville appears only as current inventory (cards, location labels), in
@@ -33,8 +34,7 @@ import {
 // description or schema.
 const PAGE_URL = `${SITE_URL}${LAND_HOME_HUB_PATH}`
 const TITLE = 'Land and Home Packages in Texas | Texas Homes Direct'
-const DESCRIPTION =
-  'Texas Homes Direct sells land-home packages across Texas: a home and its lot sold together. Financing is available, including a free mortgage analysis. See the current inventory and how to get started.'
+const DESCRIPTION = LAND_HOME_DESCRIPTION
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -5,6 +5,7 @@ import { publishedCities } from '@/lib/cities'
 import { isArchivedPath } from '@/lib/archived'
 import { LAND_HOME_PACKAGES } from '@/lib/features'
 import { FLORESVILLE_PACKAGES_PATH, LAND_HOME_HUB_PATH, PACKAGES, packagePath } from '@/lib/packages'
+import { BATCH5_MODIFIED } from '@/lib/seoBatch5'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://www.texashomesdirect.com'
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'browse',
     'calculator',
     'cities',
+    'single-wide-and-double-wide-mobile-homes-texas',
     'commercial',
     'contact',
     'blog',
@@ -25,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((p) => !isArchivedPath(`/${p}`)) // see lib/archived.ts
     .map((p) => ({
     url: p ? `${base}/${p}` : base,
-    lastModified: new Date(),
+    lastModified: p === 'single-wide-and-double-wide-mobile-homes-texas' ? BATCH5_MODIFIED : new Date(),
     changeFrequency: 'weekly' as const,
     priority: p === '' ? 1 : 0.8,
   }))

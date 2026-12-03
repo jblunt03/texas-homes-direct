@@ -1,3 +1,5 @@
+import { LAND_CHECK_TITLE } from '@/lib/seoBatch5'
+
 const SINGLE_VS_DOUBLE = {
   slug: 'single-wide-vs-double-wide-texas',
   title: 'Single-Wide vs. Double-Wide Manufactured Homes in Texas',
@@ -25,7 +27,7 @@ Section count changes the trip and the finished width. It does not change the le
 Wind zone is also separate from single-wide versus double-wide. Occupations Code Section 1201.256 names the Texas counties in Wind Zone II and places every other Texas county in Wind Zone I. A home constructed on or after September 1, 1997, must meet the HUD Wind Zone II standards to be installed in a Wind Zone II county. Read the statute and the home's own papers. A wider home is not automatically built for a higher wind zone.
 
 ## Delivery either way
-Texas Homes Direct delivers new manufactured homes all over Texas, from Lubbock to Seguin and beyond, with its own crew. Delivery is priced per mile. We do not publish a per-mile rate in this article. [How delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas) and [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas) cover the quote and what happens once the home is on its way.
+Texas Homes Direct delivers new manufactured homes all over Texas, from Lubbock to Seguin and beyond, with its own crew. Delivery is priced per mile. We do not publish a per-mile rate in this article. [How delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas) and [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas) cover the quote and what happens once the home is on its way. Ready to look at homes? See [new single-wide and double-wide homes in Texas](/single-wide-and-double-wide-mobile-homes-texas).
 
 The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.
 
@@ -52,7 +54,7 @@ To see financing for your own situation, start the [free mortgage analysis](/cal
 
 const LAND_CHECKS = {
   slug: 'what-to-check-on-texas-land-before-a-manufactured-home',
-  title: 'What to Check on Texas Land Before a Manufactured Home',
+  title: LAND_CHECK_TITLE,
   excerpt:
     'What to verify on Texas land before you buy a manufactured home: city rules, deed restrictions, septic, water, electric, floodplain, access, and wind zone.',
   date: '2026-11-22',

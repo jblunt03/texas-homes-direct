@@ -7,6 +7,21 @@ import {
   LAND_POST_FAQS,
   LAND_POST_UPDATED,
 } from '@/lib/seoBatch4'
+import {
+  BATCH5_MODIFIED,
+  HUD_DESCRIPTION,
+  HUD_FAQS,
+  HUD_INTRO,
+  HUD_TITLE,
+  SITE_PREP_DESCRIPTION,
+  SITE_PREP_FAQS,
+  SITE_PREP_INTRO,
+  SITE_PREP_SEO_TITLE,
+  TITLE_RETIREMENT_DESCRIPTION,
+  TITLE_RETIREMENT_FAQS,
+  TITLE_RETIREMENT_INTRO,
+  TITLE_RETIREMENT_TITLE,
+} from '@/lib/seoBatch5'
 
 export interface BlogPost {
   slug: string
@@ -21,6 +36,11 @@ export interface BlogPost {
   image?: string
   /** ISO date shown as "Updated" and written to Article dateModified. */
   dateModified?: string
+  /**
+   * Document title before the layout's " | Texas Homes Direct" suffix, when
+   * it should differ from the visible H1 (`title`).
+   */
+  seoTitle?: string
 }
 
 export const blogPosts: BlogPost[] = [
@@ -62,13 +82,16 @@ Understanding the full cost picture upfront — home, site prep, utilities, perm
   },
   {
     slug: 'what-is-sb-785-texas-mobile-home',
-    title: 'What Is Title Retirement and Why It Matters for Texas Mobile Home Buyers',
-    excerpt:
-      'The Texas law that lets you convert your manufactured home to real property — and what that means for your financing options.',
+    title: TITLE_RETIREMENT_TITLE,
+    excerpt: TITLE_RETIREMENT_DESCRIPTION,
     date: '2025-02-28',
+    dateModified: BATCH5_MODIFIED,
     readTime: '6 min',
     author: 'Justin',
-    content: `If you own land and you are buying a manufactured home in Texas, title retirement under Texas Occupations Code Chapter 1201 is one of the most important things you should understand before you sign anything. Here is a plain-language explanation of what it is, what it does, and what questions to ask your lender and dealer about whether it applies to your situation.
+    faq: TITLE_RETIREMENT_FAQS,
+    content: `${TITLE_RETIREMENT_INTRO}
+
+If you own land and you are buying a manufactured home in Texas, title retirement under Texas Occupations Code Chapter 1201 is one of the most important things you should understand before you sign anything. Here is a plain-language explanation of what it is, what it does, and what questions to ask your lender and dealer about whether it applies to your situation.
 
 ## The Quick Version
 Texas Occupations Code Chapter 1201 allows a manufactured home in Texas to be officially converted from **personal property** (titled similarly to a vehicle) to **real property** (treated like a traditional house with land) when it is permanently affixed to land you own. Once that conversion happens, your home is generally treated by the tax assessor, lenders, and insurance companies the same as any site-built house.
@@ -88,15 +111,15 @@ Each loan type has its own credit requirements, down payment terms, rates, and t
 ## What You Need to Qualify for Chapter 1201 Conversion
 1. You (or a co-owner) must own the land.
 2. The home must be permanently installed with axles and wheels removed.
-3. You file a **Statement of Ownership** with the Texas Department of Insurance, Manufactured Housing Division, electing real property treatment.
-4. You record a **Certificate of Attachment** in your county's real property records.
+3. You file an application for a **Statement of Ownership** with the Manufactured Housing Division of the Texas Department of Housing and Community Affairs, electing real property treatment.
+4. You record a certified copy of the **Statement of Ownership** in your county's real property records.
 5. If there is an existing lender on the home, they must agree to the conversion.
 
 ## How to Actually Do It
 - **Step 1:** Confirm the land is in your name (or your trust's name).
-- **Step 2:** Make sure the home is properly installed per TDI standards.
-- **Step 3:** File TDI Form 1023 (Statement of Ownership) electing real property treatment.
-- **Step 4:** Record the Certificate of Attachment with your county clerk.
+- **Step 2:** Make sure the home is properly installed under the state's installation rules.
+- **Step 3:** File TDHCA Form 1023 (Application for Statement of Ownership) electing real property treatment.
+- **Step 4:** Record a certified copy of the Statement of Ownership with your county clerk.
 - **Step 5:** Update your insurance from a "manufactured home" policy to a homeowner's HO-7 policy.
 
 The whole process takes 2–6 weeks and costs around $55–$150 in filing fees. A real estate attorney can handle it for $300–$700 if you prefer not to file paperwork yourself.
@@ -111,13 +134,16 @@ At Texas Homes Direct, we work with lenders across all of these programs and can
   },
   {
     slug: 'hud-vs-state-certified-texas',
-    title: 'HUD vs State Certified: What Texas Buyers Need to Know',
-    excerpt:
-      'The red HUD label is the line between a financeable home and a cash-only purchase. Here is what to check.',
+    title: HUD_TITLE,
+    excerpt: HUD_DESCRIPTION,
     date: '2025-02-14',
+    dateModified: BATCH5_MODIFIED,
     readTime: '5 min',
     author: 'Justin',
-    content: `Walk into any Texas manufactured home lot and you will hear two terms: "HUD-certified" and "state-certified." They are not the same thing, and understanding the difference will determine whether you can get a loan, how much insurance costs, and whether the home meets current installation requirements. Here is the clear version.
+    faq: HUD_FAQS,
+    content: `${HUD_INTRO}
+
+Walk into any Texas manufactured home lot and you will hear two terms: "HUD-certified" and "state-certified." They are not the same thing, and understanding the difference will determine whether you can get a loan, how much insurance costs, and whether the home meets current installation requirements. Here is the clear version.
 
 ## What HUD Certification Actually Means
 In 1976, the federal government created the HUD Manufactured Home Construction and Safety Standards — the build rules every manufactured home in America has had to meet ever since. Every home built to those standards gets a small **red metallic label** (called a "HUD tag" or "HUD label") attached to the rear exterior of each section. Single-wides have one. Double-wides have two.
@@ -135,11 +161,11 @@ Anything built before June 15, 1976 is what the industry calls a **"pre-HUD" hom
 Understanding what you are buying before making any commitments is important with older homes. If traditional financing or relocating the home matters to you, verify the HUD certification status first.
 
 ## "State Certified" — What That Really Means in Texas
-Some dealers use "Texas state certified" to mean the home has a current TDI Statement of Ownership in the state's system. That is not the same as construction certification. In Texas:
-- **TDI handles titling and installation** (registration and ownership records for the home).
+Some dealers use "Texas state certified" to mean the home has a current Statement of Ownership on file with the Manufactured Housing Division of the Texas Department of Housing and Community Affairs. That is not the same as construction certification. In Texas:
+- **The Manufactured Housing Division of the Texas Department of Housing and Community Affairs handles ownership records and installation.**
 - **HUD handles construction standards** (federal building code compliance).
 
-A home can be in good standing with TDI (titled, registered, properly installed) but still be a pre-HUD home that does not qualify for traditional financing. Always ask two separate questions: (1) does it have the HUD label, and (2) is the TDI Statement of Ownership current and clear?
+A home can be in good standing with the TDHCA Manufactured Housing Division (titled, registered, properly installed) but still be a pre-HUD home that does not qualify for traditional financing. Always ask two separate questions: (1) does it have the HUD label, and (2) is the Statement of Ownership current and clear?
 
 ## Why It Matters for Financing
 Almost every lender writing manufactured home loans today — including all major chattel lenders and government-backed programs (FHA, VA, USDA) — requires the home to be HUD-certified. No HUD label generally means no loan program access. Cash purchases are still possible, but financing options are very limited.
@@ -147,8 +173,8 @@ Almost every lender writing manufactured home loans today — including all majo
 ## What to Check Before You Buy
 1. **Find the HUD label** — small red metal plate, rear exterior. Take a photo. If a section is missing its label, the home needs a HUD label verification letter from IBTS (cost: about $100, takes a few weeks).
 2. **Pull the data plate** — usually inside a kitchen cabinet or near the electrical panel. Confirms build year, wind zone, thermal zone, and serial number.
-3. **Verify the TDI Statement of Ownership** — your dealer or a TX real estate attorney can pull this for you. Confirm there are no outstanding liens.
-4. **Match the serial numbers** — HUD label, data plate, and TDI record should all reference the same VIN/serial.
+3. **Verify the Statement of Ownership** — your dealer or a TX real estate attorney can pull this for you. Confirm there are no outstanding liens.
+4. **Match the serial numbers** — HUD label, data plate, and ownership record should all reference the same VIN/serial.
 
 At Texas Homes Direct, every home in our inventory is HUD-certified, fully documented, and title-clear before it is offered for sale. We pull this paperwork before you do.`,
   },
@@ -244,12 +270,16 @@ At Texas Homes Direct, we work with the top manufactured home lenders in Texas a
   {
     slug: 'site-prep-costs-texas-well-septic-electric',
     title: 'Site Prep Costs in Texas: Well, Septic, and Electric Explained',
-    excerpt:
-      'Real numbers for the three biggest costs of putting a manufactured home on raw Texas land.',
+    seoTitle: SITE_PREP_SEO_TITLE,
+    excerpt: SITE_PREP_DESCRIPTION,
     date: '2025-01-15',
+    dateModified: BATCH5_MODIFIED,
     readTime: '7 min',
     author: 'Justin',
-    content: `If you are putting a manufactured home on raw Texas land, the home itself is rarely your biggest cost surprise. The three items that vary the most — and that can have the biggest impact on your total budget — are well drilling, septic installation, and electric service. Here are realistic cost ranges from recent Texas installs, broken down by region.
+    faq: SITE_PREP_FAQS,
+    content: `${SITE_PREP_INTRO}
+
+If you are putting a manufactured home on raw Texas land, the home itself is rarely your biggest cost surprise. The three items that vary the most — and that can have the biggest impact on your total budget — are well drilling, septic installation, and electric service. Here are realistic cost ranges from recent Texas installs, broken down by region.
 
 ## Well Drilling
 Texas well costs depend on how deep the water table is in your area, and that changes dramatically across the state.

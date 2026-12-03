@@ -234,6 +234,15 @@ const SITE_VISIT = (extraBlog: boolean): CopyPart[] => [
     : [{ text: '.' }]),
 ]
 
+const SIZE_NOTE: CopyPart[] = [
+  { text: 'Not sure which size fits? See ' },
+  {
+    text: 'new single-wide and double-wide homes in Texas',
+    href: '/single-wide-and-double-wide-mobile-homes-texas',
+  },
+  { text: '.' },
+]
+
 function deliveryParagraph(city: string, counties: string): string {
   return `Texas Homes Direct delivers new manufactured homes to almost every city in Texas with its own crew. That includes ${city}. Delivery is priced per mile. We do not publish a per-mile rate. Send us the property address and we will confirm the plan for that site. For permits and placement rules, check with ${counties}. We do not list permit fees or timelines because those come from the county.`
 }
@@ -243,6 +252,8 @@ export interface MetroPage {
   description: string
   intro: string
   delivery: string
+  /** One extra sentence in the delivery section. Austin and Houston only. */
+  deliveryNote?: CopyPart[]
   placementHeading: string
   placement: CopyPart[][]
   replaceAnswer?: { q: string; a: string }
@@ -261,6 +272,7 @@ const METROS: Record<string, MetroPage> = {
       'Houston',
       'Harris County, Fort Bend County, and Montgomery County',
     ),
+    deliveryNote: SIZE_NOTE,
     placementHeading: 'Placing a home in Harris County and the Houston area',
     placement: [
       [
@@ -299,6 +311,7 @@ const METROS: Record<string, MetroPage> = {
     intro:
       'Texas Homes Direct sells new single wide and double wide manufactured homes and delivers them to Austin and the rest of Travis County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
     delivery: deliveryParagraph('Austin', 'Travis County, Williamson County, and Hays County'),
+    deliveryNote: SIZE_NOTE,
     placementHeading: 'Placing a home in Travis County and the Austin area',
     placement: [
       ZONING_PARAGRAPH,

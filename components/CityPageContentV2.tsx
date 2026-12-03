@@ -249,6 +249,11 @@ export default function CityPageContentV2({
                 <p className="bmh-lead" style={{ marginTop: 12 }}>
                   {metro ? metro.delivery : cityDeliveryParagraph(fact)}
                 </p>
+                {metro?.deliveryNote && (
+                  <p className="bmh-lead" style={{ marginTop: 12 }}>
+                    <ProseParts parts={metro.deliveryNote} />
+                  </p>
+                )}
               </div>
             </div>
           </section>

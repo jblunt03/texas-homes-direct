@@ -220,6 +220,9 @@ export default function HowPricingWorksPage() {
               <Link href="/cities" className="bmh-pill bmh-pill-static">
                 Find Your City →
               </Link>
+              <Link href="/single-wide-and-double-wide-mobile-homes-texas" className="bmh-pill bmh-pill-static">
+                Single-wide and double-wide homes →
+              </Link>
             </div>
           </div>
         </div>
