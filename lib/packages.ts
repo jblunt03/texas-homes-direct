@@ -251,12 +251,18 @@ export interface LandHomePackage {
   /** That home's interiors (up to 3) and its floor plan, for the gallery. */
   interiors: PackageImage[]
   floorPlan: PackageImage
+  /**
+   * Sitemap lastmod (YYYY-MM-DD). Bump when this package's copy, specs or photos change.
+   * Not rendered, and not the JSON-LD date (that stays LAND_HOME_DATE_MODIFIED).
+   */
+  updated: string
 }
 
 /** In the owner's order. */
 export const PACKAGES: LandHomePackage[] = [
   {
     slug: 'floresville-texas-4-bed-2-bath-1-20-acres-land-home-package',
+    updated: '2026-11-25',
     legacySlugs: ['floresville-texas-4-bed-2-bath-1-3-acres-land-home-package'],
     city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
     acres: '1.20', price: 249000, monthlyPayment: 2200, image: RENDER_3, facts: FLORESVILLE_FACTS,
@@ -264,6 +270,7 @@ export const PACKAGES: LandHomePackage[] = [
   },
   {
     slug: 'floresville-texas-3-bed-2-bath-1-05-acres-land-home-package',
+    updated: '2026-11-25',
     legacySlugs: ['floresville-texas-4-bed-2-bath-1-2-acres-land-home-package'],
     city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
     acres: '1.05', price: 229000, monthlyPayment: 2000, image: RENDER_2, facts: FLORESVILLE_FACTS,
@@ -271,6 +278,7 @@ export const PACKAGES: LandHomePackage[] = [
   },
   {
     slug: 'floresville-texas-4-bed-2-bath-0-75-acres-land-home-package',
+    updated: '2026-11-25',
     city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
     acres: '0.75', price: 219000, monthlyPayment: 2000, image: RENDER_1, facts: FLORESVILLE_FACTS,
     home: HOME_0_75, interiors: LOT_0_75_INTERIORS, floorPlan: LOT_0_75_FLOOR_PLAN,
@@ -307,6 +315,12 @@ export function findPackage(slug: string): LandHomePackage | undefined {
 
 export const SITE_URL = 'https://www.texashomesdirect.com'
 export const LAND_HOME_DATE_MODIFIED = '2026-11-21'
+
+/** Sitemap lastmod for /land-home-packages. Not the schema date above. */
+export const LAND_HOME_HUB_UPDATED = '2026-11-25'
+
+/** Sitemap lastmod for /land-home-packages-floresville-tx. Not the schema date. */
+export const FLORESVILLE_UPDATED = '2026-11-25'
 
 /**
  * Replaces the layout's site-wide keywords on Land-Home pages (those name
