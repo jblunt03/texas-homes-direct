@@ -165,7 +165,7 @@ Some dealers use "Texas state certified" to mean the home has a current Statemen
 - **The Manufactured Housing Division of the Texas Department of Housing and Community Affairs handles ownership records and installation.**
 - **HUD handles construction standards** (federal building code compliance).
 
-A home can be in good standing with TDI (titled, registered, properly installed) but still be a pre-HUD home that does not qualify for traditional financing. Always ask two separate questions: (1) does it have the HUD label, and (2) is the Statement of Ownership current and clear?
+A home can be in good standing with the TDHCA Manufactured Housing Division (titled, registered, properly installed) but still be a pre-HUD home that does not qualify for traditional financing. Always ask two separate questions: (1) does it have the HUD label, and (2) is the Statement of Ownership current and clear?
 
 ## Why It Matters for Financing
 Almost every lender writing manufactured home loans today — including all major chattel lenders and government-backed programs (FHA, VA, USDA) — requires the home to be HUD-certified. No HUD label generally means no loan program access. Cash purchases are still possible, but financing options are very limited.
