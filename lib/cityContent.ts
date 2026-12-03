@@ -251,7 +251,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       },
       {
         q: "Do you sell used homes, or only new ones?",
-        a: "Our focus is new, HUD-certified manufactured homes. Contact us for current availability.",
+        a: "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes.",
       },
       {
         q: "Does Tyler's reputation as a gardening and nursery hub affect setting up a home on a landscaped lot?",
@@ -455,7 +455,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       },
       {
         q: "Do you sell only new homes, or used ones too?",
-        a: "We primarily carry new, HUD-certified manufactured homes. Reach out for current availability.",
+        a: "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes.",
       },
       {
         q: "Does Hidalgo County land need to be finalized before contacting you?",
@@ -660,7 +660,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       },
       {
         q: "Are these all new homes, or do you carry used inventory too?",
-        a: "Our focus is new, HUD-certified manufactured homes. Reach out for what's currently available.",
+        a: "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes.",
       },
       {
         q: "Does Panhandle weather affect setup or delivery near Amarillo?",

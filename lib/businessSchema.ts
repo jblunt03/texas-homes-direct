@@ -15,6 +15,7 @@ const UPGRADED_EXACT = new Set([
   '/whats-included-in-setup',
   '/how-pricing-works',
   '/manufactured-vs-mobile-home',
+  '/single-wide-and-double-wide-mobile-homes-texas',
   '/tiny-homes',
   '/testimonials',
 ])

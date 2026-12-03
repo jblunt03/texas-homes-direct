@@ -1863,7 +1863,7 @@ CITY_COPY = {
 {"q": "Can I see photos of available homes before deciding?",
              "a": "Yes — reach out and we'll go over photos and floor plans for homes that fit what you're looking for, so you know what you're getting before you commit."},
 {"q": "Do you sell used homes, or only new ones?",
-             "a": "Our focus is new, HUD-certified manufactured homes. Contact us for current availability."},
+             "a": "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes."},
             {
                 "q": "Does Tyler's reputation as a gardening and nursery hub affect setting up a home on a landscaped lot?",
                 "a": "Not for setup itself — an established yard doesn't change the process, though we'll work with you on protecting mature landscaping during delivery if that's a concern.",
@@ -1977,7 +1977,7 @@ CITY_COPY = {
 {"q": "What size home makes sense for my property?",
              "a": "It depends more on your lot's access and layout than on total acreage. We'll go over your site before recommending a single wide or double wide."},
 {"q": "Do you sell only new homes, or used ones too?",
-             "a": "We primarily carry new, HUD-certified manufactured homes. Reach out for current availability."},
+             "a": "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes."},
             {
                 "q": "Does Hidalgo County land need to be finalized before contacting you?",
                 "a": "No. Some Rio Grande Valley buyers already have land, some are purchasing a lot separately, and some are working through family property.",
@@ -2090,7 +2090,7 @@ CITY_COPY = {
 {"q": "What's a realistic price range for a manufactured home near Amarillo?",
              "a": "It depends on the floor plan and features, but manufactured homes are consistently more affordable than comparable site-built construction. The free mortgage analysis tool will give you a number specific to your budget."},
 {"q": "Are these all new homes, or do you carry used inventory too?",
-             "a": "Our focus is new, HUD-certified manufactured homes. Reach out for what's currently available."},
+             "a": "Texas Homes Direct sells new single-wide and double-wide manufactured homes. We do not sell used homes."},
             {
                 "q": "Does Panhandle weather affect setup or delivery near Amarillo?",
                 "a": "We plan around it as needed, but it doesn't change your price — everything itemized in your quote stays fixed regardless of conditions on delivery day.",

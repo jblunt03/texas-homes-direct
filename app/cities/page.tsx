@@ -12,6 +12,7 @@ import {
   REGION_ANCHORS,
   type CopyPart,
 } from '@/lib/seoBatch4'
+import { SINGLE_DOUBLE_PATH } from '@/lib/seoBatch5'
 
 const TITLE = CITIES_TITLE
 const DESCRIPTION = CITIES_DESCRIPTION
@@ -203,6 +204,13 @@ export default function CitiesPage() {
                 <ProseParts parts={step.parts} />
               </p>
             ))}
+            <p className="bmh-lead" style={{ marginTop: 12 }}>
+              Not sure which size fits? See{' '}
+              <Link href={SINGLE_DOUBLE_PATH} style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
+                single-wide and double-wide homes
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

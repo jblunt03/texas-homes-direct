@@ -1,18 +1,33 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
+import { MV_DESCRIPTION, MV_TITLE, SINGLE_DOUBLE_PATH } from '@/lib/seoBatch5'
 
 const SITE_URL = 'https://www.texashomesdirect.com'
 const PAGE_URL = `${SITE_URL}/manufactured-vs-mobile-home`
 const CIRRUS_URL =
   'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 
+const SOCIAL_TITLE = `${MV_TITLE} | Texas Homes Direct`
+
 export const metadata: Metadata = {
-  title: 'Mobile Home vs. Manufactured Home: What’s Actually Different',
-  description:
-    'Mobile home or manufactured home — same thing? Not legally. The real difference comes down to a single date, June 1976, and what it changed about how these homes are built.',
+  title: MV_TITLE,
+  description: MV_DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
+  },
+  openGraph: {
+    title: SOCIAL_TITLE,
+    description: MV_DESCRIPTION,
+    url: PAGE_URL,
+    siteName: 'Texas Homes Direct',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SOCIAL_TITLE,
+    description: MV_DESCRIPTION,
   },
 }
 
@@ -162,7 +177,11 @@ export default function ManufacturedVsMobileHomePage() {
               or what code it meets. A single wide arrives as one complete section. A double wide ships as two
               sections that are joined and finished on your property, which is what gives it meaningfully more
               square footage. Both are manufactured homes when built to current code; the section count is
-              simply a sizing decision.
+              simply a sizing decision. See{' '}
+              <Link href={SINGLE_DOUBLE_PATH} style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
+                new single-wide and double-wide homes in Texas
+              </Link>
+              .
             </p>
           </div>
         </div>
