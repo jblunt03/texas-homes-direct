@@ -10,6 +10,7 @@ import { LanguageProvider } from '@/components/LanguageContext'
 import { UPGRADED_BUSINESS_JSON_LD, usesUpgradedBusinessSchema } from '@/lib/businessSchema'
 import { PRICE_MODE_BOOT_SCRIPT } from '@/lib/priceMode'
 import LeadEventListeners from '@/components/LeadEventListeners'
+import { SHOP_PREVIEW_PATH } from '@/lib/shopPreview'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -100,30 +101,45 @@ export default function RootLayout({
   // One business block per page. Upgraded routes replace this script;
   // `/` and every other route keep the object above, unchanged.
   const pathname = headers().get('x-pathname') ?? '/'
-  const businessJsonLd = usesUpgradedBusinessSchema(pathname)
-    ? UPGRADED_BUSINESS_JSON_LD
-    : localBusinessJsonLd
+  // /shop-preview is a private, unbranded grid. It keeps the LeadConnector
+  // widget (the existing form) and skips the site header, footer, and
+  // business name in JSON-LD. Every other route is unchanged.
+  const shopPreview = pathname === SHOP_PREVIEW_PATH
+  const businessJsonLd = shopPreview
+    ? null
+    : usesUpgradedBusinessSchema(pathname)
+      ? UPGRADED_BUSINESS_JSON_LD
+      : localBusinessJsonLd
 
   return (
     // suppressHydrationWarning: the boot script below may add data-price-mode
     // to <html> before React hydrates (CLAUDE.md "Cash price").
     <html lang="en" className={`${inter.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
-        {/* Applies the visitor's saved price mode before first paint, so cards never flip after load. */}
-        <script dangerouslySetInnerHTML={{ __html: PRICE_MODE_BOOT_SCRIPT }} />
+        {/* Applies the visitor's saved price mode before first paint, so cards never flip after load.
+            The shop preview does not show a payment toggle, so it skips this script. */}
+        {shopPreview ? null : (
+          <script dangerouslySetInnerHTML={{ __html: PRICE_MODE_BOOT_SCRIPT }} />
+        )}
       </head>
-      <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(businessJsonLd),
-          }}
-        />
-        <LanguageProvider>
-          <Navbar />
-          <main className="min-h-[60vh]">{children}</main>
-          <Footer />
-        </LanguageProvider>
+      <body className={shopPreview ? 'font-sans antialiased sp-body' : 'font-sans antialiased'}>
+        {businessJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(businessJsonLd),
+            }}
+          />
+        )}
+        {shopPreview ? (
+          children
+        ) : (
+          <LanguageProvider>
+            <Navbar />
+            <main className="min-h-[60vh]">{children}</main>
+            <Footer />
+          </LanguageProvider>
+        )}
         <LeadEventListeners />
         <Script
           src="https://widgets.leadconnectorhq.com/loader.js"

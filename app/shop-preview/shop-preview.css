@@ -1,0 +1,401 @@
+.sp-body {
+  margin: 0;
+  background: #f4f5f7;
+  color: #1c1917;
+}
+
+.sp {
+  min-height: 100vh;
+  background: #f4f5f7;
+  color: #1c1917;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sp a {
+  color: inherit;
+}
+
+.sp-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.sp-top-inner,
+.sp-main,
+.sp-footer-inner {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.sp-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.sp-wordmark {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sp-logo-note {
+  margin: 0;
+  color: #57534e;
+  font-size: 13px;
+}
+
+.sp-main {
+  padding: 28px 0 64px;
+}
+
+.sp h1 {
+  margin: 0 0 8px;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sp-lead {
+  margin: 0;
+  max-width: 42rem;
+  color: #44403c;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.sp-pay-note {
+  margin: 14px 0 0;
+  max-width: 42rem;
+  color: #57534e;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.sp-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-chip-label {
+  min-width: 72px;
+  color: #57534e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sp-chip,
+.sp-reset,
+.sp-sort summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d6d3d1;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1917;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.sp-chip.sp-chip-on {
+  background: #1c1917;
+  border-color: #1c1917;
+  color: #fff;
+}
+
+.sp-chip:focus-visible,
+.sp-reset:focus-visible,
+.sp-sort summary:focus-visible,
+.sp-sort-menu a:focus-visible,
+.sp-btn:focus-visible,
+.sp-title a:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.sp-reset[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sp-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.sp-count {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sp-sort {
+  position: relative;
+}
+
+.sp-sort summary {
+  list-style: none;
+}
+
+.sp-sort summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-sort-menu {
+  position: absolute;
+  right: 0;
+  z-index: 30;
+  min-width: 240px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(28, 25, 23, 0.12);
+}
+
+.sp-sort-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-sort-menu a[aria-current='true'],
+.sp-sort-menu a:hover {
+  background: #f4f5f7;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.sp-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  background: #eceae6;
+}
+
+.sp-photo img {
+  object-fit: cover;
+}
+
+.sp-photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #57534e;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  flex: 1;
+}
+
+.sp-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.sp-title a {
+  text-decoration: none;
+}
+
+.sp-title a:hover {
+  text-decoration: underline;
+}
+
+.sp-type,
+.sp-specs {
+  margin: 0;
+  color: #44403c;
+  font-size: 14px;
+}
+
+.sp-price {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sp-payment {
+  margin: 0;
+  color: #57534e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.sp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-btn-primary {
+  border: 1px solid #1c1917;
+  background: #1c1917;
+  color: #fff;
+}
+
+.sp-btn-secondary {
+  border: 1px solid #1c1917;
+  background: #fff;
+  color: #1c1917;
+}
+
+.sp-form-note {
+  margin: 0;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+.sp-empty {
+  padding: 32px 20px;
+  border: 1px dashed #d6d3d1;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.sp-empty h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.sp-empty p {
+  margin: 0 0 16px;
+  color: #44403c;
+}
+
+.sp-footer {
+  border-top: 1px solid #e4e4e7;
+  background: #fff;
+}
+
+.sp-footer-inner {
+  padding: 24px 0 32px;
+}
+
+.sp-footer p {
+  margin: 0 0 6px;
+  color: #57534e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 700px) {
+  .sp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sp h1 {
+    font-size: 48px;
+  }
+
+  .sp-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sp-sort-menu {
+    position: static;
+    width: min(100%, 320px);
+    margin-top: 8px;
+  }
+
+  .sp-top-inner,
+  .sp-main,
+  .sp-footer-inner {
+    width: min(1120px, calc(100% - 24px));
+  }
+
+  .sp h1 {
+    font-size: 32px;
+  }
+
+  .sp-chip-label {
+    width: 100%;
+    min-width: 0;
+  }
+}
