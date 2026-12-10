@@ -13,7 +13,63 @@ function stripTrailingSlash(pathname: string): string {
   return pathname
 }
 
+function unauthorized(): NextResponse {
+  return new NextResponse('Authentication required', {
+    status: 401,
+    headers: {
+      'WWW-Authenticate': 'Basic realm="Texas Homes Direct", charset="UTF-8"',
+      'X-Robots-Tag': 'noindex, nofollow',
+      'Cache-Control': 'no-store',
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  })
+}
+
+function withRobotsTag(response: NextResponse): NextResponse {
+  response.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return response
+}
+
+// Compare every byte. Never return on the first mismatch.
+function timingSafeEqual(left: Uint8Array, right: Uint8Array): boolean {
+  const length = Math.max(left.length, right.length)
+  let mismatch = left.length ^ right.length
+  for (let i = 0; i < length; i++) {
+    mismatch |= (left[i] ?? 0) ^ (right[i] ?? 0)
+  }
+  return mismatch === 0
+}
+
+// Any username. Password is the bytes after the first colon (UTF-8).
+function basicPassword(request: NextRequest): Uint8Array | null {
+  const header = request.headers.get('authorization')
+  if (!header) return null
+  const match = /^Basic\s+(\S+)/i.exec(header.trim())
+  if (!match) return null
+  let decoded: string
+  try {
+    decoded = atob(match[1])
+  } catch {
+    return null
+  }
+  const bytes = new Uint8Array(decoded.length)
+  for (let i = 0; i < decoded.length; i++) bytes[i] = decoded.charCodeAt(i)
+  const colon = bytes.indexOf(0x3a)
+  if (colon < 0) return null
+  return bytes.subarray(colon + 1)
+}
+
+function isAuthorized(request: NextRequest): boolean {
+  const expected = process.env.SITE_PASSWORD
+  if (!expected) return false
+  const provided = basicPassword(request)
+  if (!provided) return false
+  return timingSafeEqual(provided, new TextEncoder().encode(expected))
+}
+
 export function middleware(request: NextRequest) {
+  if (!isAuthorized(request)) return unauthorized()
+
   const method = request.method
   if (method === 'GET' || method === 'HEAD') {
     const hostHeader = (request.headers.get('host') || '').toLowerCase()
@@ -36,22 +92,22 @@ export function middleware(request: NextRequest) {
         dest.hostname = CANONICAL_HOST
         dest.port = ''
         dest.pathname = stripTrailingSlash(pathname)
-        return NextResponse.redirect(dest, 301)
+        return withRobotsTag(NextResponse.redirect(dest, 301))
       }
     } else if (slash) {
       const dest = new URL(request.url)
       dest.pathname = stripTrailingSlash(pathname)
-      return NextResponse.redirect(dest, 301)
+      return withRobotsTag(NextResponse.redirect(dest, 301))
     }
   }
 
   // The root layout picks one business JSON-LD block from this path.
-  // Static files, including the IndexNow key, are left alone.
   const requestHeaders = new Headers(request.headers)
   requestHeaders.set('x-pathname', request.nextUrl.pathname)
-  return NextResponse.next({ request: { headers: requestHeaders } })
+  return withRobotsTag(NextResponse.next({ request: { headers: requestHeaders } }))
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.[\\w]+$).*)'],
+  // Every path: pages, /api, robots.txt, sitemap.xml, the IndexNow key, and static assets.
+  matcher: ['/:path*'],
 }
