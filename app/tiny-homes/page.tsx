@@ -2,7 +2,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
 import ListingCard from '@/components/ListingCard'
-import { CIRRUS_URL } from '@/components/SiteBlocks'
 import { fetchAllListings } from '@/lib/notion'
 import { isPromoActive } from '@/lib/promo'
 import { isTinyHome } from '@/lib/tinyHomes'
@@ -45,8 +44,8 @@ const FAQ = [
     a: 'Yes. Every one-bedroom home we list appears here, including the homes described as park models.',
   },
   {
-    q: 'How do I request a quote or the free mortgage analysis?',
-    a: 'Call (830) 381-1309, send a request through our contact form, or start the free 3-minute mortgage analysis, which doesn’t pull your credit.',
+    q: 'How do I request a quote for a tiny home?',
+    a: 'Call (830) 381-1309 or send a request through our contact form.',
   },
 ]
 
@@ -207,12 +206,6 @@ export default async function TinyHomesPage() {
               <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 Request a Quote →
               </Link>
-            </div>
-            <div className="bmh-city-cta-item">
-              <a href={CIRRUS_URL} target="_blank" rel="noopener noreferrer" className="bmh-btn bmh-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
-                Free 3-Minute Mortgage Analysis →
-              </a>
-              <p className="bmh-caption" style={{ marginTop: 8 }}>No credit pull.</p>
             </div>
             <div className="bmh-city-cta-item bmh-city-cta-phone">
               <a href="tel:+18303811309" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none', fontSize: 15 }}>

@@ -61,7 +61,6 @@ export default function Footer() {
           {/* Buy */}
           <div>
             <h5>Buy</h5>
-            <Link href="/calculator">Financing</Link>
             <Link href="/blog">Blog &amp; guides</Link>
             <Link href="/testimonials">Reviews</Link>
             <Link href="/contact">Contact us</Link>

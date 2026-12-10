@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     '',
     'browse',
-    'calculator',
     'cities',
     'commercial',
     'contact',

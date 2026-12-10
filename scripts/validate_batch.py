@@ -550,7 +550,7 @@ def listing_slugs():
 
 
 def step_payment_disclosure_rendered(city_slugs):
-    pages = ["/", "/browse", "/tiny-homes", "/calculator"]
+    pages = ["/", "/browse", "/tiny-homes"]  # /calculator was removed 2026-12-10
     pages += [f"/homes/{s}" for s in listing_slugs()]
     pages += [f"/mobile-homes-{s}-tx" for s in city_slugs]
     problems = []
@@ -2182,6 +2182,82 @@ def step_price_claims_on_pages(paths):
     return report("11j+. Cash-price claims on the Land-Home pages", ok, problems or [f"{len(paths)} Land-Home pages: no out-the-door / all-in / delivered-and-set wording."])
 
 
+# 15 — "South Texas Home Center" and the finance application are gone (owner,
+# 2026-12-10). No built page (every sitemap page plus the land-home pages),
+# the sitemap, llms.txt or any JSON-LD may contain the old name, "STHC",
+# "porchpass"/"Porch Pass", the finance-application link (its host or its
+# ID) or a link to /calculator; /calculator must 308 in one hop to /contact.
+# Exceptions (items the owner hasn't decided yet): none.
+OLD_NAME_FINANCE_RE = [
+    ("old business name", re.compile(r"south\s+texas\s+home\s+center", re.I)),
+    ("STHC", re.compile(r"\bSTHC\b")),
+    ("Porch Pass", re.compile(r"porch\s*pass", re.I)),
+    ("finance application link", re.compile(r"creditapp\.cirrussolutions\.com|cirrussolutions|ae6a6bcb-8358-f111-a334-005056b4717b", re.I)),
+    ("link to /calculator", re.compile(r'href="(?:https://www\.texashomesdirect\.com)?/calculator[/"?#]')),
+]
+OLD_NAME_FINANCE_EXCEPTIONS = {}  # {path: [exact text]} — none
+
+
+def old_name_finance_problems(label, text):
+    """Problems for one document (page HTML, sitemap, llms.txt or JSON-LD text)."""
+    out = []
+    for known in OLD_NAME_FINANCE_EXCEPTIONS.get(label, []):
+        text = text.replace(known, " ")
+    for what, rx in OLD_NAME_FINANCE_RE:
+        m = rx.search(text)
+        if m:
+            ctx = text[max(0, m.start() - 60): m.end() + 60].replace("\n", " ")
+            out.append(f"  {label}: {what}: {m.group(0)!r} in …{ctx.strip()}…")
+    return out
+
+
+def calculator_redirect_problems(fetch_raw):
+    """fetch_raw(path) -> (status, location). /calculator: one 308 hop to /contact, which is 200."""
+    st, loc = fetch_raw("/calculator")
+    loc_path = re.sub(r"^https?://[^/]+", "", loc or "")
+    if st != 308 or loc_path != "/contact":
+        return [f"  /calculator: {st} → {loc!r} (expected 308 → /contact)"]
+    st2, loc2 = fetch_raw(loc_path)
+    if st2 != 200:
+        return [f"  /calculator: second hop {loc_path} answered {st2} {loc2!r} (chain or loop)"]
+    return []
+
+
+def _fetch_no_redirect(path):
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    try:
+        r = opener.open(f"{BASE}{path}", timeout=60)
+        return r.status, r.headers.get("Location")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
+
+
+def step_no_old_name_or_finance_app():
+    problems = []
+    with LandHomeFlag(True) as on:
+        paths = sorted(set(sitemap_paths()) | set(land_home_paths()))
+        checked = 0
+        for path in paths:
+            status, html = fetch_status(path)
+            if status != 200:
+                continue
+            checked += 1
+            problems += old_name_finance_problems(path, html)
+            ld = " ".join(re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S))
+            problems += [p.replace(f"  {path}:", f"  {path} (JSON-LD):", 1) for p in old_name_finance_problems(path, ld)]
+        problems += old_name_finance_problems("/sitemap.xml", fetch_status("/sitemap.xml")[1])
+        problems += old_name_finance_problems("/llms.txt", llms_text())
+        if "/calculator" in fetch_status("/sitemap.xml")[1]:
+            problems.append("  /sitemap.xml: still lists /calculator")
+        problems += calculator_redirect_problems(_fetch_no_redirect)
+    ok = not problems
+    detail = problems[:40] or [f"{checked} pages, their JSON-LD, the sitemap and llms.txt: no old business name, STHC, Porch Pass, finance-application link or /calculator link; /calculator → 308 → /contact (200)."]
+    return report("15. No old business name or finance application", ok, detail)
+
+
 def main():
     check_all = "--all" in sys.argv
 
@@ -2230,6 +2306,7 @@ def main():
                 ok &= step_clearance_labels()
                 ok &= step_price_claims_rendered()
                 ok &= run_land_home_steps()
+                ok &= step_no_old_name_or_finance_app()
         finally:
             stop_dev_server(proc)
             if ctx:

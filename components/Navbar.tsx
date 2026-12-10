@@ -14,7 +14,6 @@ const NAV_LINKS = [
   // Behind lib/features.json "landHomePackages" (CLAUDE.md "Land-Home Packages").
   ...(LAND_HOME_PACKAGES ? [{ href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages' }] : []),
   { href: '/cities', label: 'Cities We Serve' },
-  { href: '/calculator', label: 'Free Pre-Approval' },
   { href: '/testimonials', label: 'Reviews' },
   { href: '/commercial', label: 'Commercial' },
 ].filter((link) => !isArchivedPath(link.href)) // see lib/archived.ts

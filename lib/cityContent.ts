@@ -90,7 +90,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "How much does a manufactured home cost in Austin?",
-        a: "It depends on the floor plan, size, and features you choose, but manufactured homes consistently run below the cost of a comparable site-built home. Run our free mortgage analysis to see real numbers for your budget.",
+        a: "It depends on the floor plan, size, and features you choose, but manufactured homes consistently run below the cost of a comparable site-built home. Ask us for numbers based on your budget.",
       },
       {
         q: "Is Travis County land something I should have first?",
@@ -279,7 +279,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       "El Paso families exploring manufactured homes deal with a market that works a little differently than the rest of Texas, but the basics of getting a fair price and honest financing don't change. Texas Homes Direct works directly with El Paso County buyers on both single wide and double wide homes.",
     buyingHeading: 'Buying a Mobile Home in El Paso County',
     buying: [
-      "Texas Homes Direct finances directly, and also works with a mix of public and private lenders — so buyers with less-than-perfect credit still typically have a path forward. The mortgage analysis tool won't pull your credit, so it's a low-risk way to see real numbers.",
+      "Texas Homes Direct finances directly, and also works with a mix of public and private lenders — so buyers with less-than-perfect credit still typically have a path forward.",
       "Some El Paso County buyers already know exactly where their home will go — family land, land they already own, or a lot they're purchasing separately — and some are still deciding. Either way, we'll go over what the specific site requires.",
     ],
     pricingExplainer: [
@@ -287,7 +287,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       "Utility costs are the one figure we won't pretend to know from a phone call, since El Paso County terrain varies enough to matter. A contractor's on-site visit sets the real bid.",
     ],
     gettingStarted: [
-      "Financing questions usually come first in El Paso, since the mortgage analysis tool gives real numbers without a credit pull — a low-risk way to see where you actually stand before committing to anything.",
+      "Financing questions usually come first in El Paso, so that's where we start — a phone call to see where you actually stand before committing to anything.",
       "From there it's a matter of the site: some El Paso County buyers know exactly where the home is going, others are still deciding, and either way we go over what that particular property needs before you sign on to a floor plan.",
     ],
     localProof:
@@ -656,7 +656,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "What's a realistic price range for a manufactured home near Amarillo?",
-        a: "It depends on the floor plan and features, but manufactured homes are consistently more affordable than comparable site-built construction. The free mortgage analysis tool will give you a number specific to your budget.",
+        a: "It depends on the floor plan and features, but manufactured homes are consistently more affordable than comparable site-built construction. Call us for a number specific to your budget.",
       },
       {
         q: "Are these all new homes, or do you carry used inventory too?",
@@ -968,8 +968,8 @@ export const CITY_CONTENT: Record<string, CityContent> = {
         a: "It is. Rather than treating utilities, the pad, and skirting as a separate project, we quote and finance them together with the home itself.",
       },
       {
-        q: "Can I get pre-approved without hurting my credit?",
-        a: "Yes — our mortgage analysis tool gives you real numbers without a hard credit pull, so you can see where you stand before deciding anything.",
+        q: "How do I start a financing conversation with Texas Homes Direct?",
+        a: "Call (830) 381-1309 or send a request through the contact form, and we'll go over what financing could look like before you decide anything.",
       },
       {
         q: "Does Lampasas County fall within your delivery area?",
@@ -1067,7 +1067,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "What's a realistic price range for a home in Goldthwaite?",
-        a: "It shifts based on floor plan and finish level, but manufactured homes consistently land below site-built pricing for comparable square footage. The mortgage analysis tool will give you a number tailored to your budget.",
+        a: "It shifts based on floor plan and finish level, but manufactured homes consistently land below site-built pricing for comparable square footage. We'll work out a number tailored to your budget once you pick a home.",
       },
       {
         q: "My credit isn't great — is financing still realistic?",
@@ -1769,7 +1769,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
       },
       {
         q: "How much does a manufactured home cost near Luling?",
-        a: "It varies by floor plan and features, but the free mortgage analysis tool gives you a number specific to your budget and situation.",
+        a: "It varies by floor plan and features; call us and we'll work out a number specific to your budget and situation.",
       },
       {
         q: "Do I have to have land lined up first?",
@@ -2263,7 +2263,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "Is buying really more cost-effective than renting long-term?",
-        a: "It depends on your specific numbers, but a mortgage-style payment builds toward ownership where rent doesn't. Run the free mortgage analysis tool for a comparison based on your budget.",
+        a: "It depends on your specific numbers, but a mortgage-style payment builds toward ownership where rent doesn't. Call us for a comparison based on your budget.",
       },
       {
         q: "Will you deliver to a property anywhere in DeWitt County?",
@@ -2636,26 +2636,26 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     metaDescription:
       "Mobile homes for sale in Taylor, TX and Williamson County. New manufactured homes with honest, no-pressure financing — get your free quote today.",
     intro:
-      "Before a Taylor-area buyer talks numbers with us, we'd rather they run our free mortgage analysis tool first — no credit pull, no obligation, just a real sense of what a Williamson County budget actually supports.",
+      "Before a Taylor-area buyer talks floor plans with us, we'd rather start with a phone call about budget — no obligation, just a real sense of what a Williamson County budget actually supports.",
     buyingHeading: 'Buying a Mobile Home in Williamson County',
     buying: [
-      "That tool exists so a Taylor-area buyer walks into the real conversation already knowing roughly what they can afford, instead of guessing.",
+      "That first call exists so a Taylor-area buyer walks into the real conversation already knowing roughly what they can afford, instead of guessing.",
       "Site-built construction in Williamson County costs noticeably more than a comparable HUD-code manufactured home, without any step down in quality.",
     ],
     pricingExplainer: [
-      "Once you've got real numbers from the mortgage tool, the actual quote confirms them — everything itemized above is already built into the cash price.",
-      "Utility costs are the one number the tool can't predict, since Williamson County land varies too much. A phone estimate comes first, then an exact bid once a contractor has seen the property.",
+      "Once we've talked through your budget, the actual quote puts numbers to it — everything itemized above is already built into the cash price.",
+      "Utility costs are the one number we can't predict up front, since Williamson County land varies too much. A phone estimate comes first, then an exact bid once a contractor has seen the property.",
     ],
     gettingStarted: [
-      "The first step for most Taylor-area buyers is the mortgage analysis tool — five minutes, no credit pull, and a real number to plan around before anything else happens.",
-      "From there, the conversation moves to your property and which floor plan actually fits the number you just saw.",
+      "The first step for a Taylor-area buyer is a call to (830) 381-1309 or a note through our contact form, to talk through budget before anything else happens.",
+      "From there, the conversation moves to your property and which floor plan actually fits that budget.",
     ],
     localProof:
-      "A lot of Williamson County buyers near Taylor start with our mortgage tool before they've even picked a floor plan — that's exactly how it's meant to work.",
+      "Williamson County buyers near Taylor can talk budget with us before they've even picked a floor plan — that's exactly how it's meant to work.",
     faq: [
       {
-        q: "Does the mortgage analysis tool affect my credit?",
-        a: "No — it's a soft check with no credit pull, meant to give you real numbers before you commit to anything.",
+        q: "Who do I talk to about financing near Taylor?",
+        a: "Call Texas Homes Direct at (830) 381-1309 or send a request through our contact form, and we'll go over financing for your Williamson County purchase.",
       },
       {
         q: "Does Williamson County land need to be settled before we start?",
@@ -3439,7 +3439,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "How does a manufactured home actually compare to a new subdivision house near Temple?",
-        a: "Typically for meaningfully less, without a drop in HUD-code construction quality — run our free mortgage analysis tool to see real numbers for your budget.",
+        a: "Typically for meaningfully less, without a drop in HUD-code construction quality — call us to talk through real numbers for your budget.",
       },
       {
         q: "Is having a Bell County lot a condition for moving forward?",
@@ -3537,7 +3537,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
     faq: [
       {
         q: "How does your pricing compare to other Fort Worth dealers?",
-        a: "We can't speak to another dealer's numbers, but ours are itemized and fixed the moment you see them — run the free mortgage analysis and compare it against any quote you've already gotten.",
+        a: "We can't speak to another dealer's numbers, but ours are itemized and fixed the moment you see them — ask for ours and compare it against any quote you've already gotten.",
       },
       {
         q: "Is land in Tarrant County a precondition for working with you?",

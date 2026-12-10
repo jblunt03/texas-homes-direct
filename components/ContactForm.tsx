@@ -6,7 +6,7 @@ function contactLeadType(interest: string, hasLand: string): string | undefined 
   if (hasLand === 'yes') return 'owns_land'
   const mapped: Record<string, string> = {
     'Browsing the inventory': 'inventory',
-    'Financing pre-qualification': 'financing',
+    'Financing': 'financing',
     'Custom factory order': 'custom_order',
     'Land + home package': 'land_home',
     'Just general questions': 'general',
@@ -170,7 +170,7 @@ export default function ContactForm() {
           <label htmlFor="c-interest">I&rsquo;m interested in</label>
           <select id="c-interest" name="interest">
             <option>Browsing the inventory</option>
-            <option>Financing pre-qualification</option>
+            <option>Financing</option>
             <option>Custom factory order</option>
             <option>Land + home package</option>
             <option>Just general questions</option>

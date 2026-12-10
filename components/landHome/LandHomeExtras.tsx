@@ -10,15 +10,11 @@ export function LandHomeFinancing() {
     <div className="bmh-city-prose">
       <h2 className="bmh-city-h2">Financing</h2>
       <p className="bmh-lead" style={{ marginTop: 12 }}>
-        Lenders Texas Homes Direct works with are 21st Mortgage, Cascade, Triad, and Porch Pass.
-        Land you already own can serve as collateral in place of a down payment. That is more
-        often relevant when the buyer brings the land. On a package, the lot is part of the purchase.
-        0 down at 680+ credit. About 5% down in the mid-500s. The mortgage analysis is free,
-        normally $75, with no credit pull.
+        Financing available. Call (830) 381-1309 or send us a note to talk it through.
       </p>
       <div className="bmh-spacer-sm" />
-      <Link href="/calculator" className="bmh-pill bmh-pill-static">
-        Free mortgage analysis →
+      <Link href="/contact" className="bmh-pill bmh-pill-static">
+        Contact us →
       </Link>
     </div>
   )

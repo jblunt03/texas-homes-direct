@@ -4,8 +4,6 @@ import FaqAccordion from '@/components/FaqAccordion'
 
 const SITE_URL = 'https://www.texashomesdirect.com'
 const PAGE_URL = `${SITE_URL}/manufactured-vs-mobile-home`
-const CIRRUS_URL =
-  'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 
 export const metadata: Metadata = {
   title: 'Mobile Home vs. Manufactured Home: What’s Actually Different',
@@ -209,12 +207,7 @@ export default function ManufacturedVsMobileHomePage() {
           <div className="bmh-spacer-lg" />
           <div className="bmh-city-cta-row bmh-city-cta-row-center">
             <div className="bmh-city-cta-item">
-              <a href={CIRRUS_URL} target="_blank" rel="noopener noreferrer" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                Get My Free 3-Minute Mortgage Analysis →
-              </a>
-            </div>
-            <div className="bmh-city-cta-item">
-              <Link href="/contact" className="bmh-btn bmh-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+              <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 Get My Delivery Quote →
               </Link>
             </div>

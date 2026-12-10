@@ -17,7 +17,7 @@ export const DELIVERY_ANSWER =
   'Texas Homes Direct delivers all over Texas, from Lubbock to Seguin and beyond, with its own crew. Delivery is priced per mile. We do not publish a per-mile rate.'
 
 export const ANALYSIS_CTA =
-  'Start it on the free mortgage analysis page, or call (830) 381-1309.'
+  'Call (830) 381-1309 or send a request through the contact form to talk through financing.'
 
 export function escapeHtml(value: string): string {
   return value
@@ -30,7 +30,7 @@ export function escapeHtml(value: string): string {
 const LINKS: { label: string; href: string }[] = [
   { label: 'land-home packages in Floresville', href: '/land-home-packages-floresville-tx' },
   { label: 'Floresville land-home packages', href: '/land-home-packages-floresville-tx' },
-  { label: 'free mortgage analysis', href: '/calculator' },
+  { label: 'contact form', href: '/contact' },
 ]
 
 export function faqAnswerHtml(plain: string, flagged: string[]): string {

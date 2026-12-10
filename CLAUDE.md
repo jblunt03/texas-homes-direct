@@ -887,8 +887,8 @@ review content was removed from the rest of the site:
 - the homepage's three named reviews and its "Read more reviews" link,
   replaced by `<FeaturableReviews lazy />`
 - `/calculator`'s "4.9 stars across 487 reviews" heading, its two named
-  quotes, and its "Voted best financing in Texas" claim. That section now
-  links to `/testimonials`.
+  quotes, and its "Voted best financing in Texas" claim (the page itself
+  was removed on 2026-12-10; see "No finance application").
 - `app/_about`'s invented stats and promises. The folder is still unrouted
   because of the leading underscore.
 
@@ -932,8 +932,8 @@ What the rule drives:
 Content limits on `/tiny-homes` and the tab:
 - Say "tiny homes" or "homes". Never "manufactured homes" or "HUD-code".
 - No financing, setup, delivery or placement claims. They can't be verified
-  for every listing, park models included. The page links to the free
-  mortgage analysis and a quote request without claiming anything about them.
+  for every listing, park models included. The page links to a quote
+  request without claiming anything about it.
 - Cash price only (`showPayment={false}`): no payment mode, no toggle, no
   payment markup in the HTML, whatever the visitor chose elsewhere. The owner
   hasn't confirmed financing claims for park models.
@@ -980,7 +980,7 @@ insurance" under each one.
   - city pages' "Homes to Get You Started" cards
 
   `/tiny-homes` never shows payments (`showPayment={false}`), by the owner's
-  choice. `/calculator` renders no payment amounts. Payments never appear in
+  choice. Payments never appear in
   titles, meta descriptions, schema or `llms.txt`. The budget-filter options
   ("$750–$1,000/mo") are search ranges, not a home's payment, so they carry
   no label.
@@ -991,7 +991,7 @@ insurance" under each one.
   the card stays fully clickable. The info button sits above it (z-index 4)
   and also stops click propagation. Keep this pattern for any new card type.
 - **Rendered check.** `validate_batch.py` step 11b fetches the homepage,
-  `/browse`, `/tiny-homes`, `/calculator`, every listing page and every
+  `/browse`, `/tiny-homes`, every listing page and every
   checked city page. It fails if any "$N/mo" renders outside a `PaymentEstimate`
   wrapper with "est." and the button, or if a payment sits outside the
   payment-only container (`data-pm="pay"`), since cash is the default view.
@@ -1420,7 +1420,7 @@ state the San Saba plan's option rooms or extra bath.
 renders, in order: the lead line, "This 1.20-acre lot on FM 536 comes with a
 brand new 4 bed, 2 bath double wide that's move-in ready.", the approximate
 location list, the school line, the included list and "Financing available."
-(linked to `CIRRUS_URL`). Package pages show it below the price block and
+(plain text, no link). Package pages show it below the price block and
 above "Choose your own home"; the Floresville page shows it for all three
 lots. The facts live in `lib/packages.ts` (`FLORESVILLE_FACTS`, shared; a
 lot that differs overrides one value). `FM 536` is a road name: visible body
@@ -1571,6 +1571,26 @@ manufacturer, no "coming soon", no og:image; 13i hub order (inventory before
 the definition, comparison last), hub title/meta/H1 without "Floresville",
 ItemList without image, no package on /browse; plus the cash-price claims
 check on the new pages.
+
+## No finance application and no old business name (owner, 2026-12-10)
+
+The site has no finance application and no "free mortgage analysis" /
+pre-approval offer. Removed: the `/calculator` page ("Free Pre-Approval"
+nav tab, footer "Financing" link, the homepage "Voted best financing in TX"
+hero card), every link and button to the Cirrus credit application
+(`CIRRUS_URL`, `creditapp.cirrussolutions.com`), and every "free mortgage
+analysis" / "no credit pull" / pre-qualification line in pages, FAQs, metas,
+blog posts, city copy (`scripts/write_city_content.py`, regenerated) and
+`llms.txt`. `/calculator` 308-redirects to `/contact` (`next.config.mjs`).
+A CTA that needs a next step points to Contact us or (830) 381-1309. On
+land-home pages, financing is the plain sentence "Financing available."
+with no lender, rate, down payment, credit score or term in the financing
+block. The business name is "Texas Homes Direct" only: never "South Texas
+Home Center", "STHC" or "South Texas" as a stand-in for it ("South Texas"
+as a region is fine). Never name Porch Pass. Validator step 15 checks every
+sitemap page, the land-home pages, their JSON-LD, the sitemap and `llms.txt`
+for the old name, STHC, Porch Pass, the finance-application link and links
+to /calculator, and the /calculator redirect.
 
 ## Fonts (`tailwind.config.ts`)
 

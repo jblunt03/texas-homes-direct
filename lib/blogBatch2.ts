@@ -29,7 +29,7 @@ Texas Homes Direct delivers new manufactured homes all over Texas, from Lubbock 
 
 The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.
 
-To see financing for your own situation, start the [free mortgage analysis](/calculator). It does not pull your credit. You can also [contact us](/contact) or call (830) 381-1309.`,
+To talk through financing for your own situation, [contact us](/contact) or call (830) 381-1309.`,
   faq: [
     {
       q: 'Does a double-wide follow a different building code than a single-wide in Texas?',
@@ -97,7 +97,7 @@ Occupations Code Section 1201.256 names the Wind Zone II counties and puts every
 ## After the land checks out
 The installation sequence is covered in [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas). Use that page for the steps. Use this page to decide whether the tract is a candidate.
 
-Texas Homes Direct sells new homes built to the current HUD Code. Start the [free mortgage analysis](/calculator) when you want to look at financing. It does not pull your credit. You can also [contact us](/contact) or call (830) 381-1309.`,
+Texas Homes Direct sells new homes built to the current HUD Code. When you want to look at financing, [contact us](/contact) or call (830) 381-1309.`,
   faq: [
     {
       q: 'Does one Texas rule clear every rural tract for a manufactured home?',
@@ -152,7 +152,7 @@ Ask the city, if the land is inside one, or the county if it is not, what has to
 ## Who should be reachable
 Whether you need to be on the property is something we coordinate for that site. The setup page says that directly, and it is not a standing rule we can answer in a blog post. Call (830) 381-1309 or [contact us](/contact) and we will line it up for your property.
 
-When you want to look at financing, start the [free mortgage analysis](/calculator). It does not pull your credit. A delivery schedule is not part of that form.`,
+When you want to look at financing, [contact us](/contact) or call (830) 381-1309.`,
   faq: [
     {
       q: 'Does Texas Homes Direct publish how long delivery will take?',

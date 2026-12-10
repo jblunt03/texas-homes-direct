@@ -14,7 +14,7 @@ const SITE_URL = 'https://www.texashomesdirect.com'
 const PAGE_URL = `${SITE_URL}/testimonials`
 const TITLE = 'Customer Reviews from Google'
 const DESCRIPTION =
-  'Read Texas Homes Direct reviews from our Google Business Profile, learn how to leave your own, and get a free 3-minute mortgage analysis with no credit pull.'
+  'Read Texas Homes Direct reviews from our Google Business Profile, learn how to leave your own, and request a free quote.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,8 +45,8 @@ function reviewFaq(reviewUrl: string | null) {
     a: 'Every home we offer is on our Browse page. Each listing has photos or a floor plan, its exact square footage, and a 3D tour where one is available.',
   },
   {
-    q: 'How do I get a quote or the free mortgage analysis?',
-    a: 'Request a delivery quote through our contact form, start the free 3-minute mortgage analysis (no credit pull), or call (830) 381-1309.',
+    q: 'How do I get a quote?',
+    a: 'Request a delivery quote through our contact form or call (830) 381-1309.',
   },
   ]
 }

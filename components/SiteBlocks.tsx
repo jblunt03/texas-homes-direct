@@ -9,8 +9,6 @@ import { TURNKEY_ITEMS, SETUP_FINANCE_CAPTION } from '@/lib/setupItems'
  * rendered HTML byte-for-byte unchanged.
  */
 
-export const CIRRUS_URL =
-  'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 
 const CheckIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -22,15 +20,7 @@ export function CtaRow({ center = false }: { center?: boolean }) {
   return (
     <div className={`bmh-city-cta-row${center ? ' bmh-city-cta-row-center' : ''}`}>
       <div className="bmh-city-cta-item">
-        <a href={CIRRUS_URL} target="_blank" rel="noopener noreferrer" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-          Get My Free 3-Minute Mortgage Analysis →
-        </a>
-        <p className="bmh-caption" style={{ marginTop: 8 }}>
-          No credit pull — see your estimated payment, down payment, and rate.
-        </p>
-      </div>
-      <div className="bmh-city-cta-item">
-        <Link href="/contact" className="bmh-btn bmh-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+        <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
           Get My Delivery Quote →
         </Link>
         <p className="bmh-caption" style={{ marginTop: 8 }}>

@@ -228,12 +228,12 @@ At Texas Homes Direct, we work with the top manufactured home lenders in Texas a
       },
       {
         q: 'What down payment should I expect?',
-        a: `${CREDIT_DOWN} The right figure still depends on the program and the file. Start it on the free mortgage analysis page.`,
+        a: `${CREDIT_DOWN} The right figure still depends on the program and the file. Call (830) 381-1309 to talk it through.`,
         flagged: [CREDIT_DOWN],
       },
       {
-        q: 'Does the free mortgage analysis pull my credit?',
-        a: `No. The mortgage analysis does not pull your credit. ${ANALYSIS_CTA.replace('Start it', 'You can start it')}`,
+        q: 'Who do I talk to about financing a home for family land?',
+        a: `Texas Homes Direct can walk you through it. ${ANALYSIS_CTA}`,
       },
       {
         q: 'How is delivery priced, and how long does setup take in Texas?',

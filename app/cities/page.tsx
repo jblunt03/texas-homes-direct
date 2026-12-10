@@ -39,8 +39,6 @@ export const metadata: Metadata = {
   },
 }
 
-const CIRRUS_URL =
-  'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 
 function ProseParts({ parts }: { parts: CopyPart[] }) {
   return (
@@ -72,15 +70,7 @@ function CtaRow() {
         alignItems: 'center',
       }}
     >
-      <a
-        href={CIRRUS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="bmh-btn bmh-btn-primary bmh-btn-lg"
-      >
-        Get My Free 3-Minute Mortgage Analysis →
-      </a>
-      <Link href="/contact" className="bmh-btn bmh-btn-secondary bmh-btn-lg">
+      <Link href="/contact" className="bmh-btn bmh-btn-primary bmh-btn-lg">
         Get My Delivery Quote →
       </Link>
       <a

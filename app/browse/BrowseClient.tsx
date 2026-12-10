@@ -334,7 +334,7 @@ export default function BrowseClient({
           <div className="bmh-callout-coral">
             <div>
               <span className="bmh-caps" style={{ color: 'rgba(255,255,255,0.8)' }}>
-                We don&rsquo;t pull credit
+                Talk to a real person
               </span>
               <div className="bmh-spacer-sm" />
               <h2>
@@ -344,12 +344,12 @@ export default function BrowseClient({
             </div>
             <div>
               <p>
-                No credit pull, no obligation. We&rsquo;ll show you which homes on the lot
-                fit your budget — and what your monthly payment looks like.
+                No obligation. Call (830) 381-1309 or send us a note, and we&rsquo;ll show
+                you which homes on the lot fit your budget — and what your monthly payment looks like.
               </p>
               <div className="bmh-spacer-md" />
-              <Link href="/calculator" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
-                Start your free analysis →
+              <Link href="/contact" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
+                Contact us →
               </Link>
             </div>
           </div>

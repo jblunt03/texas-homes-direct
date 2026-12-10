@@ -13,7 +13,7 @@ import PackageDescription from '@/components/landHome/PackageDescription'
 import TrackedLink from '@/components/landHome/TrackedLink'
 import { PACKAGE_PAYMENT_DISCLOSURE } from '@/lib/disclaimers'
 import { LAND_HOME_PACKAGES } from '@/lib/features'
-import { ANALYSIS_CTA, CREDIT_DOWN, withFaqHtml } from '@/lib/flaggedCopy'
+import { withFaqHtml } from '@/lib/flaggedCopy'
 import {
   FLORESVILLE_PACKAGES_PATH,
   LAND_HOME_DATE_MODIFIED,
@@ -48,11 +48,7 @@ function packageFaq(acres: string, home: { beds: number; baths: number }) {
     },
     {
       q: `How is this ${acres}-acre package financed?`,
-      a: `${CREDIT_DOWN} ${ANALYSIS_CTA} This page is a home-and-lot package, so the lot is part of the purchase. If you would rather use land you already own, that land can stand in for a down payment, and you would buy a home alone instead of this package.`,
-      flagged: [
-        CREDIT_DOWN,
-        'If you would rather use land you already own, that land can stand in for a down payment, and you would buy a home alone instead of this package.',
-      ],
+      a: `Financing is available. Texas Homes Direct can talk through financing for this ${acres}-acre package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. This page is a home-and-lot package, so the lot is part of the purchase.`,
     },
     {
       q: `How is delivery priced for this ${acres}-acre package, and how long does it take?`,
@@ -60,7 +56,7 @@ function packageFaq(acres: string, home: { beds: number; baths: number }) {
     },
     {
       q: `Can I use land I already own instead of this ${acres}-acre package?`,
-      a: 'Yes. You can buy a home for land you already have, and that land can serve as collateral in place of a down payment. This page is for a home-and-lot package.',
+      a: 'Yes. You can buy a home for land you already have, and Texas Homes Direct sells homes that way too. This page is for a home-and-lot package, where the lot comes with the home. To buy a home for your own land instead, call (830) 381-1309 or send a request through the contact form.',
     },
   ]
 }
@@ -234,7 +230,6 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
             links={[
               { href: '/browse', label: 'Browse homes →' },
               { href: '/blog/how-to-put-a-mobile-home-on-your-land-in-texas', label: 'Putting a home on land you already own →' },
-              { href: '/calculator', label: 'Free mortgage analysis →' },
               { href: '/contact', label: 'Contact →' },
               { href: '/whats-included-in-setup', label: 'What’s included in setup →' },
             ]}

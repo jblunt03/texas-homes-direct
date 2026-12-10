@@ -40,7 +40,6 @@ payment.
 ` +
   LAND_HOME_LINE +
   `- Full site setup and installation
-- Free 3-minute mortgage analysis, no credit pull
 
 ## Contact
 - Website: https://www.texashomesdirect.com

@@ -18,7 +18,7 @@ See [how long delivery and setup take](/blog/how-long-manufactured-home-delivery
 
 If you already have land, start with [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas). If you want a home and a lot sold together, see our [land-home packages](/land-home-packages). To see cities we already have pages for, use the [cities directory](/cities), including [Seguin](/mobile-homes-seguin-tx) and [Austin](/mobile-homes-austin-tx).
 
-To get a delivery quote, [contact us](/contact) or call (830) 381-1309. You can also run the [free mortgage analysis](/calculator). It is normally $75, and it does not require a credit pull.`,
+To get a delivery quote, [contact us](/contact) or call (830) 381-1309.`,
   faq: [
     {
       q: 'How does Texas Homes Direct price delivery?',
@@ -34,7 +34,7 @@ To get a delivery quote, [contact us](/contact) or call (830) 381-1309. You can 
     },
     {
       q: 'How do I get a number for my property?',
-      a: 'Request a quote through the contact form, call (830) 381-1309, or start the free mortgage analysis (normally $75, no credit pull).',
+      a: 'Request a quote through the contact form, call (830) 381-1309.',
     },
   ],
 }
@@ -59,7 +59,7 @@ County permit and placement rules also affect when you can move in. Those rules 
 
 If you would rather buy a home and a lot together, our [land-home packages](/land-home-packages) are sold turnkey. Current packages are listed there.
 
-To talk through timing for your site, [contact us](/contact) or call (830) 381-1309. You can also start the [free mortgage analysis](/calculator) — normally $75, with no credit pull — or browse cities in our [directory](/cities), including [Seguin](/mobile-homes-seguin-tx) and [Houston](/mobile-homes-houston-tx).`,
+To talk through timing for your site, [contact us](/contact) or call (830) 381-1309. You can also browse cities in our [directory](/cities), including [Seguin](/mobile-homes-seguin-tx) and [Houston](/mobile-homes-houston-tx).`,
   faq: [
     {
       q: 'What does setup include?',

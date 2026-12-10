@@ -18,7 +18,7 @@ const CREDIT_DOWN =
   'Buyers with 680+ credit may qualify for 0 down; in the mid-500s, the down payment is about 5%.'
 const LAND_COLLATERAL = 'Land you already own can stand in for a down payment.'
 const ANALYSIS =
-  'The free mortgage analysis does not pull your credit. Start it on the free mortgage analysis page, or call (830) 381-1309.'
+  'A quote is free and comes with no obligation. Call (830) 381-1309 or send a request through the contact form to talk through financing.'
 
 export const FINANCE_PLAIN = `${CREDIT_DOWN} ${LAND_COLLATERAL} ${ANALYSIS}`
 
@@ -92,13 +92,13 @@ function financeFaq(q: string, mode: 'city' | 'blog' = 'city'): BatchFaq {
   return faq(
     q,
     FINANCE_PLAIN,
-    [{ phrase: 'free mortgage analysis page', href: '/calculator', linked: 'free mortgage analysis' }],
+    [{ phrase: 'contact form', href: '/contact', linked: 'contact form' }],
     { mode },
   )
 }
 
 const ANALYSIS_LINKS: LinkFix[] = [
-  { phrase: 'free mortgage analysis page', href: '/calculator', linked: 'free mortgage analysis' },
+  { phrase: 'contact form', href: '/contact', linked: 'contact form' },
 ]
 
 export const CITIES_TITLE = 'Mobile & Manufactured Homes for Sale in Texas | Texas Homes Direct'
@@ -254,9 +254,9 @@ const METROS: Record<string, MetroPage> = {
   houston: {
     title: 'Manufactured Homes for Sale in Houston, TX | Texas Homes Direct',
     description:
-      'New manufactured and mobile homes delivered to Houston and the greater Houston area. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
+      'New manufactured and mobile homes delivered to Houston and the greater Houston area. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to Houston and the greater Houston area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to Houston and the greater Houston area with its own crew. Delivery is priced per mile and quoted once we have your property address. Call (830) 381-1309 or send a request through the contact form.',
     delivery: deliveryParagraph(
       'Houston',
       'Harris County, Fort Bend County, and Montgomery County',
@@ -295,9 +295,9 @@ const METROS: Record<string, MetroPage> = {
   austin: {
     title: 'Mobile Homes for Sale in Austin, TX | Texas Homes Direct',
     description:
-      'New manufactured and mobile homes delivered to Austin and Travis County. Single and double wides, free mortgage analysis, no credit pull. (830) 381-1309.',
+      'New manufactured and mobile homes delivered to Austin and Travis County. Single and double wides. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new single wide and double wide manufactured homes and delivers them to Austin and the rest of Travis County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
+      'Texas Homes Direct sells new single wide and double wide manufactured homes and delivers them to Austin and the rest of Travis County with its own crew. Delivery is priced per mile and quoted once we have your property address. Call (830) 381-1309 or send a request through the contact form.',
     delivery: deliveryParagraph('Austin', 'Travis County, Williamson County, and Hays County'),
     placementHeading: 'Placing a home in Travis County and the Austin area',
     placement: [
@@ -326,9 +326,9 @@ const METROS: Record<string, MetroPage> = {
   'san-antonio': {
     title: 'Manufactured Homes for Sale in San Antonio, TX | Texas Homes Direct',
     description:
-      'New manufactured and mobile homes delivered to San Antonio and Bexar County. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
+      'New manufactured and mobile homes delivered to San Antonio and Bexar County. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to San Antonio and the rest of Bexar County with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to San Antonio and the rest of Bexar County with its own crew. Delivery is priced per mile and quoted once we have your property address. Call (830) 381-1309 or send a request through the contact form.',
     delivery: deliveryParagraph('San Antonio', 'Bexar County'),
     placementHeading: 'Placing a home in Bexar County and the San Antonio area',
     placement: [
@@ -363,9 +363,9 @@ const METROS: Record<string, MetroPage> = {
   dallas: {
     title: 'Manufactured Homes for Sale in Dallas, TX | Texas Homes Direct',
     description:
-      'New manufactured and mobile homes delivered to Dallas and the DFW area. Free mortgage analysis, no credit pull. Call (830) 381-1309.',
+      'New manufactured and mobile homes delivered to Dallas and the DFW area. Call (830) 381-1309.',
     intro:
-      'Texas Homes Direct sells new manufactured homes and delivers them to Dallas and the DFW area with its own crew. Delivery is priced per mile and quoted once we have your property address. You can start with a free mortgage analysis that does not pull your credit.',
+      'Texas Homes Direct sells new manufactured homes and delivers them to Dallas and the DFW area with its own crew. Delivery is priced per mile and quoted once we have your property address. Call (830) 381-1309 or send a request through the contact form.',
     delivery: deliveryParagraph('Dallas', 'Dallas County, Collin County, and Denton County'),
     placementHeading: 'Placing a home in Dallas County and the DFW area',
     placement: [

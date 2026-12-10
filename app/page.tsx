@@ -103,18 +103,6 @@ export default async function HomePage() {
                 <span className="bmh-pill bmh-pill-static">Singlewide</span>
                 <span className="bmh-pill bmh-pill-static">Doublewide</span>
               </div>
-              <Link href="/calculator" className="bmh-hero-card">
-                <span
-                  className="bmh-caps"
-                  style={{ color: 'var(--color-primary)' }}
-                >
-                  Voted best financing in TX
-                </span>
-                <span className="bmh-hero-card-title bmh-serif-italic">
-                  Find a home that suits your budget.
-                </span>
-                <span className="bmh-hero-card-link">Get my monthly payment →</span>
-              </Link>
             </div>
           </div>
         </div>
@@ -220,11 +208,11 @@ export default async function HomePage() {
           <div className="bmh-steps-grid">
             <div className="bmh-step">
               <span className="bmh-step-num">01</span>
-              <h4>Get pre-qualified</h4>
+              <h4>Talk to us</h4>
               <p>
-                Tell us about your situation and we&rsquo;ll match you with the
-                right lenders — we don&rsquo;t pull your credit. Takes about 10
-                minutes.
+                Call (830) 381-1309 or send us a note. Tell us about your
+                situation and we&rsquo;ll talk through your budget and what
+                kind of home fits it.
               </p>
             </div>
             <div className="bmh-step">
@@ -365,7 +353,7 @@ export default async function HomePage() {
                 className="bmh-caps"
                 style={{ color: 'rgba(255,255,255,0.8)' }}
               >
-                We don&rsquo;t pull credit
+                Talk to a real person
               </span>
               <div className="bmh-spacer-sm" />
               <h2>
@@ -375,18 +363,18 @@ export default async function HomePage() {
             </div>
             <div>
               <p>
-                No credit pull, no obligation. You&rsquo;ll walk away knowing
-                your budget, your monthly, and what kind of home is in reach.
-                Most folks finish in under three minutes. We can even roll
+                No obligation. Call or send us a note, and we&rsquo;ll talk
+                through your budget, your monthly payment, and what kind of
+                home is in reach. We can even roll
                 utilities and other land improvements right into your loan —
                 one payment, no separate bills to juggle.
               </p>
               <div className="bmh-spacer-md" />
               <Link
-                href="/calculator"
+                href="/contact"
                 className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg"
               >
-                Start your free analysis →
+                Contact us →
               </Link>
             </div>
           </div>

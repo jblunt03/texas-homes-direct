@@ -6,7 +6,6 @@ export const BUSINESS_PHONE = '+18303811309'
 
 export const CHAT_WIDGET_ID = '6a357d115dcabc40b57cbf34'
 
-export const CIRRUS_HOST = 'creditapp.cirrussolutions.com'
 
 export function pageContext(): { page_path: string; page_location: string } {
   const { origin, pathname, search } = window.location

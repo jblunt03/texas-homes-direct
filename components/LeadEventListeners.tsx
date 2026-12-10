@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 import {
   BUSINESS_PHONE,
   CHAT_WIDGET_ID,
-  CIRRUS_HOST,
   GA_MEASUREMENT_ID,
   pageContext,
   trackEvent,
@@ -66,14 +65,6 @@ export default function LeadEventListeners() {
               ...pageContext(),
             })
           }
-        }
-        if (href.includes(CIRRUS_HOST) || link.href.includes(CIRRUS_HOST)) {
-          const text = (link.textContent || '').replace(/\s+/g, ' ').trim()
-          trackEvent('mortgage_analysis_click', {
-            link_url: link.href,
-            link_text: text,
-            ...pageContext(),
-          })
         }
       }
 

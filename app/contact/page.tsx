@@ -38,7 +38,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What credit score do I need to qualify?',
-    a: 'We work with lenders that approve buyers with scores as low as 400 — sometimes lower with a co-signer or larger down payment. We don\'t pull your credit during pre-qualification, so you can find out where you stand without any impact to your score.',
+    a: 'We work with lenders that approve buyers with scores as low as 400 — sometimes lower with a co-signer or larger down payment.',
   },
   {
     q: 'What about warranties and after-the-sale support?',

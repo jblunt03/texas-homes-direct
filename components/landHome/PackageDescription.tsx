@@ -1,4 +1,3 @@
-import { CIRRUS_URL } from '@/components/SiteBlocks'
 import { homeLine, includedItems, type LotFacts, type PackageHome } from '@/lib/packages'
 
 /**
@@ -91,11 +90,7 @@ export default function PackageDescription({ facts, lots }: { facts: LotFacts; l
         ))}
       </ul>
 
-      <p className="bmh-lead bmh-lh-financing">
-        <a href={CIRRUS_URL} target="_blank" rel="noopener noreferrer">
-          Financing available.
-        </a>
-      </p>
+      <p className="bmh-lead bmh-lh-financing">Financing available.</p>
     </div>
   )
 }

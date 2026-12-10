@@ -5,8 +5,6 @@ import { CASH_PRICE_ITEMS, CASH_PRICE_HEADING, PRICE_RULE_STATEMENT } from '@/li
 
 const SITE_URL = 'https://www.texashomesdirect.com'
 const PAGE_URL = `${SITE_URL}/how-pricing-works`
-const CIRRUS_URL =
-  'https://creditapp.cirrussolutions.com/GeneratedLink/Index/ae6a6bcb-8358-f111-a334-005056b4717b'
 
 export const metadata: Metadata = {
   title: 'How Pricing Works: Cash Price, Monthly Payment & Utility Costs',
@@ -245,12 +243,7 @@ export default function HowPricingWorksPage() {
           <div className="bmh-spacer-lg" />
           <div className="bmh-city-cta-row bmh-city-cta-row-center">
             <div className="bmh-city-cta-item">
-              <a href={CIRRUS_URL} target="_blank" rel="noopener noreferrer" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                Get My Free 3-Minute Mortgage Analysis →
-              </a>
-            </div>
-            <div className="bmh-city-cta-item">
-              <Link href="/contact" className="bmh-btn bmh-btn-secondary" style={{ width: '100%', justifyContent: 'center' }}>
+              <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
                 Get My Delivery Quote →
               </Link>
             </div>

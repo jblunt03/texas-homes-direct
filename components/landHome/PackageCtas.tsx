@@ -1,10 +1,8 @@
-import { CIRRUS_URL } from '@/components/SiteBlocks'
 import TrackedLink from '@/components/landHome/TrackedLink'
 
 /**
- * The three Land-Home Packages CTAs: quote form, the finance application
- * (CIRRUS_URL, the same link the rest of the site uses) and the phone. Each
- * fires the GA4 event "land_home_cta" with { cta, page }.
+ * The Land-Home Packages CTAs: the quote form and the phone. Each fires the
+ * GA4 event "land_home_cta" with { cta, page }.
  */
 export default function PackageCtas({ page, center = false }: { page: string; center?: boolean }) {
   return (
@@ -18,18 +16,6 @@ export default function PackageCtas({ page, center = false }: { page: string; ce
           style={{ width: '100%', justifyContent: 'center' }}
         >
           Get a Free Quote →
-        </TrackedLink>
-      </div>
-      <div className="bmh-city-cta-item">
-        <TrackedLink
-          href={CIRRUS_URL}
-          external
-          event="land_home_cta"
-          params={{ cta: 'finance', page }}
-          className="bmh-btn bmh-btn-secondary"
-          style={{ width: '100%', justifyContent: 'center' }}
-        >
-          Apply for Financing →
         </TrackedLink>
       </div>
       <div className="bmh-city-cta-item bmh-city-cta-phone">

@@ -77,6 +77,9 @@ const nextConfig = {
       ...LISTING_REDIRECTS,
       ...PACKAGE_REDIRECTS,
       { source: '/locations', destination: '/cities', permanent: true },
+      // The finance application page was removed on 2026-12-10 (owner); its
+      // old URL goes straight to the contact page.
+      { source: '/calculator', destination: '/contact', permanent: true },
       ...RETIRED_LOCATION_SLUGS.map((slug) => ({
         source: `/locations/${slug}`,
         destination: `/mobile-homes-${slug}-tx`,

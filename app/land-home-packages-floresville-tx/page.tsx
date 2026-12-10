@@ -11,10 +11,7 @@ import { ParcelAerials } from '@/components/landHome/LandHomeGallery'
 import PackageDescription from '@/components/landHome/PackageDescription'
 import { LAND_HOME_PACKAGES } from '@/lib/features'
 import {
-  ANALYSIS_CTA,
-  CREDIT_DOWN,
   DELIVERY_ANSWER,
-  LAND_STANDS_IN,
   withFaqHtml,
 } from '@/lib/flaggedCopy'
 import {
@@ -74,11 +71,7 @@ const FAQ = [
   },
   {
     q: 'How do I finance a Floresville land-home package?',
-    a: `${CREDIT_DOWN} ${LAND_STANDS_IN} if you buy a home for your own land instead of one of these packages. On a Floresville package, the lot is part of the purchase. ${ANALYSIS_CTA}`,
-    flagged: [
-      CREDIT_DOWN,
-      `${LAND_STANDS_IN} if you buy a home for your own land instead of one of these packages.`,
-    ],
+    a: 'Financing is available. Texas Homes Direct can talk through financing for a Floresville package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. On a Floresville package, the lot is part of the purchase.',
   },
   {
     q: 'How is delivery priced for the Floresville packages, and how long does it take?',
@@ -221,7 +214,6 @@ export default function FloresvillePackagesPage() {
               links={[
                 { href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages in Texas →' },
                 { href: '/mobile-homes-floresville-tx', label: 'A home for your own land in Floresville →' },
-                { href: '/calculator', label: 'Free mortgage analysis →' },
                 ...FLORESVILLE.map((p) => ({ href: packagePath(p), label: `${packageName(p)} →` })),
               ]}
             />

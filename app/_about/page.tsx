@@ -113,15 +113,13 @@ export default function AboutPage() {
             </div>
             <div>
               <p>
-                That&rsquo;s exactly what our free pre-approval is for. No credit pull, no
-                pressure — in about three minutes you&rsquo;ll know your real number before you
-                fall in love with a home you can&rsquo;t afford. Or if you&rsquo;d rather talk
-                first, give us a call.
+                Give us a call or send us a note, and we&rsquo;ll talk through your budget
+                before you fall in love with a home you can&rsquo;t afford.
               </p>
               <div className="bmh-spacer-md" />
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <Link href="/calculator" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
-                  Get my free pre-approval →
+                <Link href="/contact" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
+                  Contact us →
                 </Link>
                 <a
                   href="tel:+18303811309"

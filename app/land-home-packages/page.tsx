@@ -9,10 +9,7 @@ import PackageCtas from '@/components/landHome/PackageCtas'
 import PackageGrid from '@/components/landHome/PackageGrid'
 import { LAND_HOME_PACKAGES } from '@/lib/features'
 import {
-  ANALYSIS_CTA,
-  CREDIT_DOWN,
   DELIVERY_ANSWER,
-  LAND_STANDS_IN,
   withFaqHtml,
 } from '@/lib/flaggedCopy'
 import {
@@ -34,7 +31,7 @@ import {
 const PAGE_URL = `${SITE_URL}${LAND_HOME_HUB_PATH}`
 const TITLE = 'Land and Home Packages in Texas | Texas Homes Direct'
 const DESCRIPTION =
-  'Texas Homes Direct sells land-home packages across Texas: a home and its lot sold together. Financing is available, including a free mortgage analysis. See the current inventory and how to get started.'
+  'Texas Homes Direct sells land-home packages across Texas: a home and its lot sold together. Financing is available. See the current inventory and how to get started.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -72,7 +69,7 @@ const FAQ = [
   },
   {
     q: 'How do I get started on a land-home package?',
-    a: 'Pick whichever is easiest: request a free quote with our short form, start a finance application online, or call Texas Homes Direct at (830) 381-1309. Let us know which package in our current inventory caught your eye, or where in Texas you’d like a land-home package, and we’ll take it from there.',
+    a: 'Pick whichever is easiest: request a free quote with our short form, send us a note, or call Texas Homes Direct at (830) 381-1309. Let us know which package in our current inventory caught your eye, or where in Texas you’d like a land-home package, and we’ll take it from there.',
   },
   {
     q: 'How is a land-home package different from buying a home for my own land?',
@@ -80,11 +77,7 @@ const FAQ = [
   },
   {
     q: 'How do I finance a land-home package?',
-    a: `${CREDIT_DOWN} ${LAND_STANDS_IN} — that is more often relevant when you bring the land. On a package, the lot is part of the purchase. ${ANALYSIS_CTA}`,
-    flagged: [
-      CREDIT_DOWN,
-      `${LAND_STANDS_IN} — that is more often relevant when you bring the land.`,
-    ],
+    a: 'Financing is available. Texas Homes Direct can talk through financing for a land-home package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. On a package, the lot is part of the purchase.',
   },
   {
     q: 'How is delivery priced, and how long does it take?',
@@ -239,7 +232,7 @@ export default function LandHomePackagesPage() {
             <ol className="bmh-lh-steps bmh-lead">
               <li>Look through the current inventory above, or tell us where in Texas you&rsquo;d like a land-home package.</li>
               <li>Keep the home shown, or choose your own home instead.</li>
-              <li>Request a free quote, apply for financing, or call (830) 381-1309.</li>
+              <li>Request a free quote or call (830) 381-1309.</li>
             </ol>
           </div>
         </div>
@@ -284,7 +277,6 @@ export default function LandHomePackagesPage() {
                 { href: '/land-home-packages-floresville-tx', label: 'Floresville land-home packages →' },
                 { href: '/mobile-homes-floresville-tx', label: 'Floresville city page →' },
                 { href: '/cities', label: 'Cities we serve →' },
-                { href: '/calculator', label: 'Free mortgage analysis →' },
                 { href: '/contact', label: 'Contact →' },
                 { href: '/whats-included-in-setup', label: 'What’s included in setup →' },
                 { href: '/how-pricing-works', label: 'How pricing works →' },
