@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Button from '@/components/ui/Button'
+import PageHero from '@/components/ui/PageHero'
+import PageSection from '@/components/ui/PageSection'
 import ContactForm from '@/components/ContactForm'
 import JsonLd from '@/components/JsonLd'
 import { SITE_ORIGIN } from '@/lib/launch'
@@ -49,183 +51,82 @@ const FAQ_ITEMS = [
  },
 ]
 
-const CONTACT_TILES = [
- {
- href: 'tel:+18303811309',
- icon: (
- <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
- ),
- heading: 'Call us',
- detail: '(830) 381-1309',
- detailSize: 28,
- sub: 'Mon–Sat, 8:00 AM–6:00 PM CST',
- },
-]
-
 export default function ContactPage() {
- return (
- <>
- <JsonLd data={graph([
- orgRef(),
- {
- '@type': 'ContactPage',
- url: `${SITE_ORIGIN}/contact`,
- name: 'Contact Texas Mobile Home Co',
- },
- breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
- ])} />
- {/* PAGE HEADER */}
- <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-split" style={{ alignItems: 'center' }}>
- <div>
- <span className="bmh-eyebrow">Get in touch</span>
- <h1>
- Let&rsquo;s find your
- <br />
- <em>forever home.</em>
- </h1>
- <p className="bmh-lead">
- Whether you&rsquo;ve already picked out a floor plan or you&rsquo;re just kicking the
- tires — drop us a note or give us a call. We answer the phone, and
- we answer it ourselves.
- </p>
- <div className="bmh-spacer-md" />
- <a
- href={CONTACT_TILES[0].href}
- className="bmh-card-canvas"
- style={{
- textDecoration: 'none',
- display: 'flex',
- flexDirection: 'column',
- gap: 14,
- maxWidth: 280,
- }}
- >
- <span className="bmh-feature-icon">
- <svg
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="1.6"
- strokeLinecap="round"
- strokeLinejoin="round"
- aria-hidden="true"
- >
- {CONTACT_TILES[0].icon}
- </svg>
- </span>
- <h4
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 500,
- fontSize: 18,
- color: 'var(--color-ink)',
- margin: 0,
- }}
- >
- {CONTACT_TILES[0].heading}
- </h4>
- <p
- style={{
- fontFamily: 'var(--font-serif)',
- fontSize: CONTACT_TILES[0].detailSize,
- letterSpacing: '-0.3px',
- color: 'var(--color-ink)',
- margin: 0,
- }}
- >
- {CONTACT_TILES[0].detail}
- </p>
- <p className="bmh-caption bmh-muted" style={{ margin: 0 }}>
- {CONTACT_TILES[0].sub}
- </p>
- </a>
- </div>
- <div className="bmh-lifestyle-photo bmh-ratio-4x3" style={{ position: 'relative' }}>
- <Image
- src="/homes/the-pronghorn/Image.jpeg"
- alt="Texas Mobile Home Co manufactured home exterior on a Texas lot"
- fill
- style={{ objectFit: 'cover' }}
- sizes="(max-width: 960px) 100vw, 50vw"
- priority
- />
- </div>
- </div>
- </div>
- </section>
+  return (
+    <>
+      <JsonLd data={graph([
+        orgRef(),
+        {
+          '@type': 'ContactPage',
+          url: `${SITE_ORIGIN}/contact`,
+          name: 'Contact Texas Mobile Home Co',
+        },
+        breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+      ])} />
 
- {/* FORM + MAP SPLIT */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-split" style={{ alignItems: 'flex-start' }}>
- {/* LEFT: form */}
- <div>
- <span className="bmh-eyebrow">Send us a note</span>
- <div className="bmh-spacer-sm" />
- <h2>
- Tell us what you&rsquo;re
- <br />
- looking for.
- </h2>
- <div className="bmh-spacer-md" />
- <p className="bmh-lead">
- Quick questions about a listing or financing — drop a line and
- we&rsquo;ll get back the same day, often within the hour.
- </p>
- <div className="bmh-spacer-lg" />
- <div id="get-info" className="scroll-mt-28">
- <ContactForm />
- </div>
- </div>
+      <PageHero
+        eyebrow="Get in touch"
+        title="Let’s find your forever home."
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+      >
+        <p>
+          Whether you&rsquo;ve already picked out a floor plan or you&rsquo;re just kicking the
+          tires — drop us a note or give us a call. We answer the phone, and
+          we answer it ourselves.
+        </p>
+      </PageHero>
 
- {/* RIGHT: hours */}
- <div>
- <div className="bmh-card" style={{ padding: 28 }}>
- <h4
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 500,
- fontSize: 18,
- color: 'var(--color-ink)',
- marginBottom: 16,
- }}
- >
- Hours
- </h4>
- <div
- style={{
- display: 'grid',
- gridTemplateColumns: 'auto 1fr',
- gap: '12px 20px',
- font: 'var(--type-body-sm)',
- }}
- >
- <span className="bmh-muted">Mon–Fri</span>
- <span>8:00 AM – 6:00 PM</span>
- <span className="bmh-muted">Saturday</span>
- <span>9:00 AM – 5:00 PM</span>
- <span className="bmh-muted">Sunday</span>
- <span>By appointment</span>
- </div>
- </div>
- </div>
- </div>
- </div>
- </section>
+      <section className="bg-white py-10 sm:py-14">
+        <div className="mx-auto grid w-full max-w-[1240px] items-start gap-8 px-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12 lg:px-8">
+          {/* LEFT: form (first on mobile) */}
+          <section id="get-info" aria-labelledby="contact-form-heading" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-8">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-red">Send us a note</p>
+            <h2 id="contact-form-heading" className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+              Tell us what you&rsquo;re looking for.
+            </h2>
+            <p className="mb-6 mt-3 text-base leading-relaxed text-slate-600">
+              Quick questions about a listing or financing — drop a line and
+              we&rsquo;ll get back the same day, often within the hour.
+            </p>
+            <ContactForm />
+          </section>
 
- {/* FAQ */}
- <section className="bmh-section bmh-surface-card">
- <div className="bmh-container-narrow">
- <div className="bmh-section-head" style={{ marginBottom: 32 }}>
- <h2>
- Common <em>questions.</em>
- </h2>
- </div>
- <FaqAccordion items={FAQ_ITEMS} defaultOpen={0} />
- </div>
- </section>
- </>
- )
+          {/* RIGHT: phone + hours */}
+          <aside aria-label="Phone and hours" className="flex flex-col gap-6 lg:sticky lg:top-28">
+            <div className="rounded-2xl bg-navy p-6 text-white shadow-card sm:p-8">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-red" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <h2 className="m-0 mt-4 text-lg font-semibold text-white">Call us</h2>
+              <a href="tel:+18303811309" className="mt-1 block text-3xl font-bold tracking-tight text-white no-underline hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                (830) 381-1309
+              </a>
+              <p className="mb-5 mt-2 text-sm text-white/80">Mon–Sat, 8:00 AM–6:00 PM CST</p>
+              <Button href="tel:+18303811309" variant="white" size="lg" className="w-full">Call</Button>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-navy-50 p-6 sm:p-8">
+              <h2 className="m-0 mb-4 text-lg font-semibold text-navy">Hours</h2>
+              <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[15px] text-slate-700">
+                <dt className="text-slate-600">Mon–Fri</dt>
+                <dd className="m-0">8:00 AM – 6:00 PM</dd>
+                <dt className="text-slate-600">Saturday</dt>
+                <dd className="m-0">9:00 AM – 5:00 PM</dd>
+                <dt className="text-slate-600">Sunday</dt>
+                <dd className="m-0">By appointment</dd>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <PageSection tone="soft" width="prose">
+        <h2 className="bmh-city-h2 mb-6">Common questions.</h2>
+        <FaqAccordion items={FAQ_ITEMS} defaultOpen={0} />
+      </PageSection>
+    </>
+  )
 }

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
+import PageHero from '@/components/ui/PageHero'
+import CtaBand from '@/components/ui/CtaBand'
 
 const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/manufactured-vs-mobile-home`
@@ -76,34 +78,20 @@ export default function ManufacturedVsMobileHomePage() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
 
- {/* ── BREADCRUMBS ─────────────────────────────────────────── */}
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
- <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
- <span aria-hidden="true">/</span>
- <span>Mobile Home vs. Manufactured Home</span>
- </div>
- </nav>
-
- {/* ── H1 + INTRO ──────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 32px' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">Buyer&rsquo;s Guide</span>
- <h1 className="bmh-city-h1">
- Mobile Home vs. Manufactured Home:
- <br />
- <em>What&rsquo;s Actually Different</em>
- </h1>
- <p className="bmh-lead bmh-explainer-lead">
+ <PageHero
+        eyebrow="Buyer’s Guide"
+        title={<>Mobile Home vs. Manufactured Home: What&rsquo;s Actually Different</>}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Mobile Home vs. Manufactured Home' }]}
+      >
+        <p className="bmh-explainer-lead">
  Most people use &ldquo;mobile home&rdquo; and &ldquo;manufactured home&rdquo; as if they mean the same
  thing, and in casual conversation, that&rsquo;s fine. Legally and structurally, though, they&rsquo;re
  not interchangeable — the difference comes down to a single date that changed how these homes are
  built, and it&rsquo;s worth knowing before you buy.
  </p>
- </div>
- </section>
+      </PageHero>
 
- {/* ── BODY ─────────────────────────────────────────────────── */}
+      {/* ── BODY ─────────────────────────────────────────────────── */}
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
  <div className="bmh-city-prose">
@@ -198,27 +186,7 @@ export default function ManufacturedVsMobileHomePage() {
  </div>
  </section>
 
- {/* ── CLOSING CTA ──────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
- Ready to see what fits your budget?
- </h2>
- <div className="bmh-spacer-lg" />
- <div className="bmh-city-cta-row bmh-city-cta-row-center">
- <div className="bmh-city-cta-item">
- <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
- Get My Delivery Quote →
- </Link>
- </div>
- <div className="bmh-city-cta-item bmh-city-cta-phone">
- <a href="tel:+18303811309" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none', fontSize: 15 }}>
- Or call (830) 381-1309
- </a>
- </div>
- </div>
- </div>
- </section>
- </>
+ <CtaBand heading="Ready to see what fits your budget?" />
+    </>
  )
 }

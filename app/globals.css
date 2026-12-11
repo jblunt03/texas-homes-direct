@@ -1252,3 +1252,66 @@ body.bmh-lh-lightbox-open chat-widget { display: none !important; }
 
 /* Homepage deal band (components/DealNotice.tsx inside a red band). */
 .bmh-deal-notice { background: transparent; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 40px; }
+
+/* ============================================================
+ Pass 3: shared inner-page styling. Overrides the legacy serif look for
+ the classes launch pages still use, so every page matches the new chrome.
+ ============================================================ */
+.bmh-city-h1 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.02em; }
+.bmh-city-h2 { font-family: var(--font-sans); font-weight: 700; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; line-height: 1.2; color: var(--color-ink); }
+.bmh-city-h3 { font-family: var(--font-sans); font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--color-ink); }
+.bmh-city-h4 { font-family: var(--font-sans); font-weight: 700; }
+.bmh-city-prose { max-width: 48rem; }
+.bmh-city-prose .bmh-lead, .bmh-city-prose p { font-size: 17px; line-height: 1.7; }
+.bmh-lead { font-size: 17px; line-height: 1.7; }
+.bmh-city-checklist {
+ background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem;
+ box-shadow: 0 4px 24px rgba(0, 32, 96, 0.06); padding: 28px 32px;
+}
+@media (max-width: 640px) { .bmh-city-checklist { padding: 22px 20px; } }
+.bmh-city-region-title { font-family: var(--font-sans); font-weight: 700; font-size: 20px; color: var(--color-ink); border-bottom-color: #e2e8f0; }
+.bmh-pill { min-height: 40px; padding: 8px 16px; font-weight: 600; color: var(--color-ink); }
+a.bmh-pill:hover, button.bmh-pill:hover { border-color: var(--color-ink); text-decoration: none; }
+a.bmh-pill-static { cursor: pointer !important; }
+a.bmh-pill-static:hover { border-color: var(--color-ink) !important; }
+.bmh-pill:focus-visible, .bmh-btn:focus-visible, .bmh-city-link:focus-visible, .bmh-post:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* FAQ accordion: card-like rows, real <button> trigger */
+.bmh-faq-item { border: 1px solid #e2e8f0; border-radius: 0.875rem; background: #fff; padding: 0; margin-bottom: 10px; overflow: hidden; }
+.bmh-faq-item:last-child { border-bottom: 1px solid #e2e8f0; margin-bottom: 0; }
+.bmh-faq-item.bmh-is-open { border-color: #c7d0e6; box-shadow: 0 4px 24px rgba(0, 32, 96, 0.06); }
+.bmh-faq-q {
+ width: 100%; min-height: 56px; padding: 16px 20px; background: transparent; border: 0; text-align: left;
+ font-family: var(--font-sans); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--color-ink);
+}
+.bmh-faq-q:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -3px; border-radius: 0.875rem; }
+.bmh-faq-q:hover { background: #f7f8fb; }
+.bmh-faq-a { padding: 0 20px 18px; max-width: none; font-size: 16px; line-height: 1.7; }
+.bmh-faq-a a { color: var(--color-primary); font-weight: 600; text-decoration: underline; }
+
+/* Blog */
+.bmh-blog-card {
+ display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid #e2e8f0;
+ border-radius: 1rem; box-shadow: 0 4px 24px rgba(0, 32, 96, 0.06); overflow: hidden;
+ text-decoration: none; color: inherit; transition: box-shadow 150ms ease, transform 150ms ease;
+}
+.bmh-blog-card:hover { box-shadow: 0 12px 36px rgba(0, 32, 96, 0.14); text-decoration: none; transform: translateY(-2px); }
+.bmh-blog-card:hover .bmh-blog-card-title { color: var(--color-primary); }
+.bmh-blog-card-title { font-family: var(--font-sans); font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--color-ink); margin: 0; transition: color 120ms ease; }
+
+/* Article body (blog posts) */
+.prose-article { font-size: 17px; line-height: 1.75; color: var(--color-body); }
+.prose-article > :first-child { margin-top: 0; }
+.prose-article p { margin: 0 0 1.15em; }
+.prose-article h2 { font-size: 26px; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); margin: 2em 0 0.6em; }
+.prose-article h3 { font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--color-ink); margin: 1.6em 0 0.5em; }
+.prose-article ul, .prose-article ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.prose-article ul { list-style: disc; }
+.prose-article ol { list-style: decimal; }
+.prose-article li { margin-bottom: 0.45em; padding-left: 0.2em; }
+.prose-article a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.prose-article strong { color: var(--color-ink); }
+
+/* Home-hero segmented control: never wrap labels */
+.bmh-seg-label { white-space: nowrap; }

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
+import PageHero from '@/components/ui/PageHero'
+import CtaBand from '@/components/ui/CtaBand'
 import { CASH_PRICE_ITEMS, CASH_PRICE_HEADING, PRICE_RULE_STATEMENT } from '@/lib/setupItems'
 
 const SITE_URL = 'https://texasmobilehomeco.com'
@@ -87,32 +89,20 @@ export default function HowPricingWorksPage() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
 
- {/* ── BREADCRUMBS ─────────────────────────────────────────── */}
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
- <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
- <span aria-hidden="true">/</span>
- <span>How Pricing Works</span>
- </div>
- </nav>
-
- {/* ── H1 + INTRO ──────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 32px' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">Buyer&rsquo;s Guide</span>
- <h1 className="bmh-city-h1">
- How Pricing <em>Works</em>
- </h1>
- <p className="bmh-lead bmh-explainer-lead">
+ <PageHero
+        eyebrow="Buyer’s Guide"
+        title={<>How Pricing Works</>}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'How Pricing Works' }]}
+      >
+        <p className="bmh-explainer-lead">
  The cash price covers the home. Delivery and setup are quoted separately. If you finance,
  they&rsquo;re included in your estimated monthly payment. Utility hookup costs depend on your
  property and can&rsquo;t be known until someone&rsquo;s seen it. Here&rsquo;s exactly how each
  one works, and why we won&rsquo;t pretend to know your utility number over the phone.
  </p>
- </div>
- </section>
+      </PageHero>
 
- {/* ── CASH PRICE ───────────────────────────────────────────── */}
+      {/* ── CASH PRICE ───────────────────────────────────────────── */}
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
  <div className="bmh-city-prose">
@@ -234,27 +224,7 @@ export default function HowPricingWorksPage() {
  </div>
  </section>
 
- {/* ── CLOSING CTA ──────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
- Ready to see what fits your budget?
- </h2>
- <div className="bmh-spacer-lg" />
- <div className="bmh-city-cta-row bmh-city-cta-row-center">
- <div className="bmh-city-cta-item">
- <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
- Get My Delivery Quote →
- </Link>
- </div>
- <div className="bmh-city-cta-item bmh-city-cta-phone">
- <a href="tel:+18303811309" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none', fontSize: 15 }}>
- Or call (830) 381-1309
- </a>
- </div>
- </div>
- </div>
- </section>
- </>
+ <CtaBand heading="Ready to see what fits your budget?" />
+    </>
  )
 }

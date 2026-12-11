@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 export interface FaqItem {
   q: string
@@ -16,6 +16,7 @@ export default function FaqAccordion({
   defaultOpen?: number | null
 }) {
   const [open, setOpen] = useState<number | null>(defaultOpen)
+  const uid = useId()
 
   return (
     <div>
@@ -24,13 +25,15 @@ export default function FaqAccordion({
           key={i}
           className={`bmh-faq-item${open === i ? ' bmh-is-open' : ''}`}
         >
-          <div
+          <button
+            type="button"
+            id={`${uid}-q${i}`}
             className="bmh-faq-q"
             onClick={() => setOpen(open === i ? null : i)}
-            role="button"
             aria-expanded={open === i}
+            aria-controls={`${uid}-a${i}`}
           >
-            {item.q}
+            <span>{item.q}</span>
             <span className="bmh-faq-toggle" aria-hidden="true">
               <svg
                 width="20"
@@ -45,11 +48,11 @@ export default function FaqAccordion({
                 <line x1="5" y1="12" x2="19" y2="12" />
               </svg>
             </span>
-          </div>
+          </button>
           {item.html ? (
-            <div className="bmh-faq-a" dangerouslySetInnerHTML={{ __html: item.html }} />
+            <div id={`${uid}-a${i}`} role="region" aria-labelledby={`${uid}-q${i}`} className="bmh-faq-a" dangerouslySetInnerHTML={{ __html: item.html }} />
           ) : (
-            <div className="bmh-faq-a">{item.a}</div>
+            <div id={`${uid}-a${i}`} role="region" aria-labelledby={`${uid}-q${i}`} className="bmh-faq-a">{item.a}</div>
           )}
         </div>
       ))}
