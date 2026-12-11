@@ -17,6 +17,7 @@ export function organizationNode() {
  '@id': ORG_ID,
  name: 'Texas Mobile Home Co',
  url: `${SITE_ORIGIN}/`,
+ logo: `${SITE_ORIGIN}/brand/tmhc-logo-stacked.png`,
  description:
  'Texas Mobile Home Co sells new single-wide and double-wide manufactured homes and land-home packages, delivered anywhere in Texas.',
  telephone: '+1-830-381-1309',

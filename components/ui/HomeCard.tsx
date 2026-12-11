@@ -1,0 +1,50 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import type { Listing } from '@/lib/sampleListings'
+import ListingPrice from '@/components/ListingPrice'
+import Badge from '@/components/ui/Badge'
+
+/**
+ * Inventory card shared by the homepage (and, in later passes, /browse).
+ * Price comes from the existing ListingPrice component, unchanged.
+ * Not a nested-link card: the title link's ::after covers the card (.bmh-card-link).
+ */
+export default function HomeCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
+  const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
+  const floorplanOnly = Boolean(listing.floorplanUrl && listing.images[0] === listing.floorplanUrl)
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-shadow hover:shadow-card-hover">
+      <div className="relative aspect-[16/10] overflow-hidden bg-navy-50">
+        {listing.images[0] && (
+          <Image
+            src={listing.images[0]}
+            alt={`${listing.title} exterior`}
+            fill
+            priority={priority}
+            sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
+            className={floorplanOnly ? 'object-contain p-3' : 'object-cover transition-transform duration-500 group-hover:scale-105'}
+          />
+        )}
+        <div className="absolute left-3 top-3 flex gap-1.5">
+          <Badge>{type}</Badge>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="m-0 text-xl font-bold text-navy">
+          <Link href={`/homes/${listing.slug}`} className="bmh-card-link">
+            {listing.title}
+          </Link>
+        </h3>
+        <p className="mb-4 mt-1 text-sm text-slate-600">
+          {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
+        </p>
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-slate-200 pt-4">
+          <span className="text-2xl font-bold text-navy">
+            <ListingPrice price={listing.price} monthlyPayment={listing.monthlyPayment} />
+          </span>
+          <span className="text-sm font-semibold text-red">View details →</span>
+        </div>
+      </div>
+    </article>
+  )
+}

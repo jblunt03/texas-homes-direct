@@ -34,6 +34,7 @@ export const UPGRADED_BUSINESS_JSON_LD = {
  description:
  "Texas's most transparent manufactured home marketplace. Owned and operated by Justin.",
  url: 'https://texasmobilehomeco.com',
+ logo: 'https://texasmobilehomeco.com/brand/tmhc-logo-stacked.png',
  telephone: '+1-830-381-1309',
  priceRange: '$$',
  areaServed: { '@type': 'State', name: 'Texas' },
