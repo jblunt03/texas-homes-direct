@@ -4,6 +4,7 @@ import { BlogPost } from '@/lib/blogPosts'
 import { useLang } from '@/components/LanguageContext'
 import FaqAccordion from '@/components/FaqAccordion'
 import LeadForm from '@/components/LeadForm'
+import PageHero from '@/components/ui/PageHero'
 import { withFaqHtml } from '@/lib/flaggedCopy'
 
 const SITE = 'https://texasmobilehomeco.com'
@@ -156,87 +157,84 @@ export default function BlogPostContent({
  dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
  />
  )}
- <article className="bg-white py-12 sm:py-16">
- <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
- <nav aria-label="Breadcrumb" className="text-sm text-navy/70">
- <Link href="/" className="font-semibold text-gold-700 hover:text-gold">Home</Link>
- <span aria-hidden="true"> / </span>
- <Link href="/blog" className="font-semibold text-gold-700 hover:text-gold">Blog</Link>
- <span aria-hidden="true"> / </span>
- <span>{post.title}</span>
- </nav>
- <Link
- href="/blog"
- className="mt-3 inline-block text-sm font-semibold text-gold-700 hover:text-gold"
- >
- ← Back to Blog
- </Link>
- <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight text-navy sm:text-5xl">
- {post.title}
- </h1>
- <div className="mt-4 flex items-center gap-3 text-sm text-navy/70">
- <span>
- {t.blog.by} <strong className="text-navy">{post.author}</strong>
- </span>
- <span>·</span>
- <span>{fmtDate(post.date)}</span>
- {post.dateModified && (
- <>
- <span>·</span>
- <span>Updated {formatIsoDate(post.dateModified)}</span>
- </>
- )}
- <span>·</span>
- <span>
- {post.readTime} {t.blog.readTime}
- </span>
- </div>
+<PageHero
+        eyebrow="Buyer’s blog"
+        title={post.title}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]}
+      >
+        <p className="flex flex-wrap items-center gap-x-2 text-sm text-white/80">
+          <span>
+            {t.blog.by} <strong className="text-white">{post.author}</strong>
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{fmtDate(post.date)}</span>
+          {post.dateModified && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Updated {formatIsoDate(post.dateModified)}</span>
+            </>
+          )}
+          <span aria-hidden="true">·</span>
+          <span>
+            {post.readTime} {t.blog.readTime}
+          </span>
+        </p>
+      </PageHero>
 
- <div
- className="prose-article mt-10"
- dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
- />
- {post.faq && post.faq.length > 0 && (
- <div className="bmh-faq-speakable mt-10">
- <h2 className="font-display text-2xl font-bold text-navy">Frequently asked questions</h2>
- <FaqAccordion items={withFaqHtml(post.faq)} defaultOpen={0} />
- </div>
- )}
- </div>
- </article>
+      <article className="bg-white py-10 sm:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <div
+            className="prose-article"
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
+          />
+          {post.faq && post.faq.length > 0 && (
+            <div className="bmh-faq-speakable mt-12">
+              <h2 className="m-0 mb-5 text-2xl font-bold tracking-tight text-navy">Frequently asked questions</h2>
+              <FaqAccordion items={withFaqHtml(post.faq)} defaultOpen={0} />
+            </div>
+          )}
+          <p className="mt-10 text-sm">
+            <Link href="/blog" className="font-semibold text-red hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">
+              ← Back to Blog
+            </Link>
+          </p>
+        </div>
+      </article>
 
- {related.length > 0 && (
- <section className="bg-navy-50 py-12">
- <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
- <h2 className="font-display text-xl font-bold text-navy">
- {t.blog.related}
- </h2>
- <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
- {related.map((r) => (
- <Link
- key={r.slug}
- href={`/blog/${r.slug}`}
- className="block rounded-xl bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover"
- >
- <p className="font-display text-base font-bold text-navy">
- {r.title}
- </p>
- <p className="mt-2 text-sm text-navy/70">{r.excerpt}</p>
- </Link>
- ))}
- </div>
- </div>
- </section>
- )}
+      <section id="get-info" aria-labelledby="post-form-heading" className="scroll-mt-28 bg-navy-50 py-12 sm:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <h2 id="post-form-heading" className="m-0 mb-6 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+            Ready to find your home? Talk to Justin.
+          </h2>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
+            <LeadForm source={`blog-${post.slug}`} />
+          </div>
+        </div>
+      </section>
 
- <section className="bg-white py-14">
- <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
- <LeadForm
- title="Ready to find your home? Talk to Justin."
- source={`blog-${post.slug}`}
- />
- </div>
- </section>
- </>
- )
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="bg-white py-12 sm:py-14">
+          <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">
+            <h2 id="related-heading" className="m-0 text-2xl font-bold tracking-tight text-navy">
+              {t.blog.related}
+            </h2>
+            <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/blog/${r.slug}`} className="bmh-blog-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-red">
+                    <span className="block h-1.5 bg-gradient-to-r from-navy to-red" aria-hidden="true" />
+                    <span className="flex flex-1 flex-col gap-3 p-6">
+                      <span className="bmh-blog-card-title">{r.title}</span>
+                      <span className="text-[15px] leading-relaxed text-slate-600">{r.excerpt}</span>
+                      <span className="mt-auto pt-2 text-sm font-semibold text-red">Read the guide →</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
+  )
 }
