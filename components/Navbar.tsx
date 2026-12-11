@@ -165,7 +165,7 @@ export default function Navbar() {
           id="mobile-menu"
           ref={panelRef}
           hidden={!menuOpen}
-          className="fixed inset-x-0 bottom-0 top-16 z-30 flex flex-col overflow-y-auto bg-white lg:hidden"
+          className={`fixed inset-x-0 bottom-0 top-16 z-30 flex-col overflow-y-auto bg-white lg:hidden ${menuOpen ? 'flex' : 'hidden'}`}
         >
           <nav aria-label="Mobile" className="flex flex-col px-5 pt-2">
             {NAV_LINKS.map((link) => (

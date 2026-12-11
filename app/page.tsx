@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { fetchAllListings } from '@/lib/notion'
 import type { Listing } from '@/lib/sampleListings'
 import FeaturableReviews from '@/components/FeaturableReviews'
+import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import JsonLd from '@/components/JsonLd'
 import { graph, organizationNode, WEBSITE_ID, ORG_ID } from '@/lib/schema'
 import { SITE_ORIGIN } from '@/lib/launch'
@@ -310,13 +311,9 @@ export default async function HomePage() {
  </section>
 
  {/* ============ REVIEWS ============ */}
- <section className="py-16 sm:py-20">
- <div className={wrap}>
- <SectionHeading eyebrow="Reviews" title="What our Texas families are saying." className="mx-auto mb-8 text-center" />
- {/* Real Google reviews, loaded only as the visitor scrolls near them. */}
+ {/* The Featurable widget renders nothing while reviews are not connected, so the section is just the Google review link. */}
  <FeaturableReviews lazy />
- </div>
- </section>
+ <GoogleReviewLinks />
 
  {/* ============ FINAL CTA ============ */}
  <section className="bg-navy py-14 text-center text-white">
