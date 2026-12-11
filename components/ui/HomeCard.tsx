@@ -3,6 +3,8 @@ import Link from 'next/link'
 import type { Listing } from '@/lib/sampleListings'
 import ListingPrice from '@/components/ListingPrice'
 import Badge from '@/components/ui/Badge'
+import { CLEARANCE_LABEL, isClearance } from '@/lib/badges'
+import { isFeatured } from '@/lib/featured'
 
 /**
  * Inventory card shared by the homepage (and, in later passes, /browse).
@@ -27,6 +29,7 @@ export default function HomeCard({ listing, priority = false }: { listing: Listi
         )}
         <div className="absolute left-3 top-3 flex gap-1.5">
           <Badge>{type}</Badge>
+          {isClearance(listing.slug) ? <Badge tone="red">{CLEARANCE_LABEL}</Badge> : isFeatured(listing.slug) ? <Badge tone="red">Featured</Badge> : null}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">

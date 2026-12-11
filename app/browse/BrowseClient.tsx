@@ -1,357 +1,331 @@
 'use client'
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import type { Listing } from '@/lib/sampleListings'
-import ListingCard from '@/components/ListingCard'
+import HomeCard from '@/components/ui/HomeCard'
+import Button from '@/components/ui/Button'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
-import { featuredRank } from '@/lib/featured'
 import PriceModeToggle from '@/components/PriceModeToggle'
+import { featuredRank } from '@/lib/featured'
 import { usePriceMode } from '@/lib/priceModeClient'
-import type { PriceMode } from '@/lib/priceMode'
 
-type Filter = 'all' | 'single' | 'double'
+type Type = 'all' | 'single' | 'double'
+type Sort = 'featured' | 'price-asc' | 'price-desc' | 'size-desc'
 
-// The widest grid has 4 columns, so the first 4 card photos load eagerly
-// (the first row at any width); the rest stay lazy.
+const TYPES: { value: Type; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'single', label: 'Single-Wide' },
+  { value: 'double', label: 'Double-Wide' },
+]
+const BEDS = [
+  { value: '', label: 'Any' },
+  { value: '1', label: '1' },
+  { value: '2', label: '2' },
+  { value: '3', label: '3' },
+  { value: '4', label: '4+' },
+]
+const SORTS: { value: Sort; label: string }[] = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'price-asc', label: 'Price: low to high' },
+  { value: 'price-desc', label: 'Price: high to low' },
+  { value: 'size-desc', label: 'Largest first' },
+]
+// Same ceilings as the homepage search. Only those inside the inventory's price range are offered.
+const MAX_STEPS = [80000, 100000, 130000]
 const EAGER_CARDS = 4
 
-// Budget bands follow the price mode (CLAUDE.md "Cash price"). Payment bands
-// are the original ones. Cash bands were chosen from the 57 prices on
-// 2026-11-13 ($49k–$164k): 10 / 19 / 11 / 17 homes per band (11 / 18 / 11 / 17
-// since The Mineola went to $77,000 on 2026-11-18).
-const PAYMENT_BUDGET_OPTIONS = [
- { value: '', label: 'Any budget' },
- { value: '750-1000', label: '$750–$1,000/mo' },
- { value: '1000-1500', label: '$1,000–$1,500/mo' },
- { value: '1500-plus', label: '$1,500/mo+' },
-]
-const CASH_BUDGET_OPTIONS = [
- { value: '', label: 'Any budget' },
- { value: 'under-80k', label: 'Under $80,000' },
- { value: '80k-100k', label: '$80,000–$99,999' },
- { value: '100k-130k', label: '$100,000–$129,999' },
- { value: '130k-plus', label: '$130,000+' },
-]
-const budgetOptions = (mode: PriceMode) => (mode === 'payment' ? PAYMENT_BUDGET_OPTIONS : CASH_BUDGET_OPTIONS)
+const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
+const money = (n: number) => `$${n.toLocaleString('en-US')}`
+const shortMoney = (n: number) => `$${Math.round(n / 1000)}K`
 
-type Sort = 'featured' | 'price-asc' | 'price-desc' | 'size-desc'
-const SORT_OPTIONS: { value: Sort; label: string }[] = [
- { value: 'featured', label: 'Featured' },
- { value: 'price-asc', label: 'Lowest price' },
- { value: 'price-desc', label: 'Highest price' },
- { value: 'size-desc', label: 'Size (largest first)' },
-]
+function typeOf(l: Listing): Exclude<Type, 'all'> {
+  return l.wideType === 'Double Wide' ? 'double' : 'single'
+}
+const floorplanOnly = (l: Listing) => Boolean(l.floorplanUrl && l.images.length === 1 && l.images[0] === l.floorplanUrl)
 
-const BEDS_OPTIONS = [
- { value: '', label: 'Any' },
- { value: '1', label: '1 bedroom' },
- { value: '2', label: '2 bedrooms' },
- { value: '3', label: '3 bedrooms' },
- { value: '4', label: '4+ bedrooms' },
-]
-
-const BATHS_OPTIONS = [
- { value: '', label: 'Any' },
- { value: '1', label: '1 bathroom' },
- { value: '2', label: '2+ bathrooms' },
-]
-
-const selectStyle: CSSProperties = {
- height: 38,
- padding: '0 12px',
- border: '1px solid var(--color-hairline)',
- borderRadius: 'var(--radius-md)',
- background: 'var(--color-canvas)',
- font: 'var(--type-body-sm)',
- color: 'var(--color-ink)',
- cursor: 'pointer',
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${ring} ${
+        active ? 'border-navy bg-navy text-white' : 'border-slate-200 bg-white text-navy hover:border-navy'
+      }`}
+    >
+      {children}
+    </button>
+  )
 }
 
-function matchesBudget(listing: Listing, budget: string): boolean {
- if (!budget) return true
- const price = listing.price
- if (budget === 'under-80k') return price > 0 && price < 80000
- if (budget === '80k-100k') return price >= 80000 && price < 100000
- if (budget === '100k-130k') return price >= 100000 && price < 130000
- if (budget === '130k-plus') return price >= 130000
- const payment = listing.monthlyPayment
- if (!payment) return false
- if (budget === '750-1000') return payment >= 750 && payment <= 1000
- if (budget === '1000-1500') return payment > 1000 && payment <= 1500
- if (budget === '1500-plus') return payment > 1500
- return true
+type Controls = {
+  type: Type
+  setType: (t: Type) => void
+  beds: string
+  setBeds: (b: string) => void
+  max: string
+  setMax: (m: string) => void
+  sort: Sort
+  setSort: (s: Sort) => void
+  maxOptions: number[]
 }
 
-function matchesBeds(listing: Listing, beds: string): boolean {
- if (!beds) return true
- const min = Number(beds)
- return min >= 4 ? listing.beds >= 4 : listing.beds === min
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div role="group" aria-label={label} className="flex items-center gap-2">
+      <span className="w-14 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</span>
+      <div className="flex gap-2 overflow-x-auto py-1">{children}</div>
+    </div>
+  )
 }
 
-function matchesBaths(listing: Listing, baths: string): boolean {
- if (!baths) return true
- const min = Number(baths)
- return min >= 2 ? listing.baths >= 2 : listing.baths === min
+function ChipRows({ c }: { c: Controls }) {
+  return (
+    <>
+      <Row label="Price">
+        <Chip active={c.max === ''} onClick={() => c.setMax('')}>Any</Chip>
+        {c.maxOptions.map((m) => (
+          <Chip key={m} active={c.max === String(m)} onClick={() => c.setMax(String(m))}>
+            Under {shortMoney(m)}
+          </Chip>
+        ))}
+      </Row>
+      <Row label="Beds">
+        {BEDS.map((b) => (
+          <Chip key={b.value} active={c.beds === b.value} onClick={() => c.setBeds(b.value)}>{b.label}</Chip>
+        ))}
+      </Row>
+      <Row label="Type">
+        {TYPES.map((t) => (
+          <Chip key={t.value} active={c.type === t.value} onClick={() => c.setType(t.value)}>{t.label}</Chip>
+        ))}
+      </Row>
+    </>
+  )
 }
 
-function tagForListing(listing: Listing): Filter {
- if (listing.wideType === 'Double Wide') return 'double'
- return 'single'
-}
-
-/** True when the listing has no real photos — its only "image" is the floor plan. */
-function isFloorplanOnly(listing: Listing): boolean {
- return Boolean(
- listing.floorplanUrl &&
- listing.images.length === 1 &&
- listing.images[0] === listing.floorplanUrl
- )
+function SortSelect({ c, id }: { c: Controls; id: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <label htmlFor={id} className="text-sm font-semibold text-navy">Sort</label>
+      <select
+        id={id}
+        value={c.sort}
+        onChange={(e) => c.setSort(e.target.value as Sort)}
+        className={`h-10 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-navy ${ring}`}
+      >
+        {SORTS.map((s) => (
+          <option key={s.value} value={s.value}>{s.label}</option>
+        ))}
+      </select>
+    </div>
+  )
 }
 
 export default function BrowseClient({
- initialType,
- initialBudget = '',
- initialBeds = '',
- initialBaths = '',
- listings,
- promoActiveAtRender,
+  initialType,
+  initialMax = '',
+  initialBeds = '',
+  initialSort = '',
+  listings,
 }: {
- initialType: string
- initialBudget?: string
- initialBeds?: string
- initialBaths?: string
- listings: Listing[]
- promoActiveAtRender: boolean
+  initialType: string
+  initialMax?: string
+  initialBeds?: string
+  initialSort?: string
+  listings: Listing[]
+  promoActiveAtRender?: boolean
 }) {
- const validFilters: Filter[] = ['all', 'single', 'double']
- const init = validFilters.includes(initialType as Filter) ? (initialType as Filter) : 'all'
- const [activeFilter, setActiveFilter] = useState<Filter>(init)
- const mode = usePriceMode()
- const [budget, setBudget] = useState(
- // The server renders cash mode, so only cash bands are valid on first render.
- CASH_BUDGET_OPTIONS.some((o) => o.value === initialBudget) ? initialBudget : ''
- )
- const [sort, setSort] = useState<Sort>('featured')
- // Switching modes swaps the budget bands, so drop a band from the other mode.
- useEffect(() => {
- setBudget((b) => (budgetOptions(mode).some((o) => o.value === b) ? b : ''))
- }, [mode])
- const [beds, setBeds] = useState(
- BEDS_OPTIONS.some((o) => o.value === initialBeds) ? initialBeds : ''
- )
- const [baths, setBaths] = useState(
- BATHS_OPTIONS.some((o) => o.value === initialBaths) ? initialBaths : ''
- )
+  const mode = usePriceMode()
+  const prices = listings.map((l) => l.price).filter((p) => p > 0)
+  const lo = Math.min(...prices)
+  const hi = Math.max(...prices)
+  const maxOptions = useMemo(() => MAX_STEPS.filter((m) => m > lo && m < hi), [lo, hi])
 
- const filtered = listings
- .filter((l) => activeFilter === 'all' || tagForListing(l) === activeFilter)
- .filter((l) => matchesBudget(l, budget))
- .filter((l) => matchesBeds(l, beds))
- .filter((l) => matchesBaths(l, baths))
- .slice()
- .sort((a, b) => {
- if (sort === 'featured') {
- // Default order: featured homes (FEATURED in lib/featured.ts) first, in
- // list order; then homes with photos before floorplan-only ones;
- // otherwise the existing order. The same in both modes, so nothing
- // reorders when a saved "payment" choice loads.
- return (
- featuredRank(a.slug) - featuredRank(b.slug) ||
- Number(isFloorplanOnly(a)) - Number(isFloorplanOnly(b))
- )
- }
- if (sort === 'size-desc') return b.sqft - a.sqft
- // Price sorts use what's on screen: cash price, or the monthly payment.
- // In payment mode, homes with no payment ("Payment on request") go last
- // in both directions. The featured order doesn't apply after a sort.
- const val = (l: Listing) => (mode === 'payment' ? l.monthlyPayment : l.price)
- const va = val(a), vb = val(b)
- if (!va || !vb) return Number(!va) - Number(!vb)
- return sort === 'price-asc' ? va - vb : vb - va
- })
+  const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
+  const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
+  const [max, setMax] = useState(MAX_STEPS.map(String).includes(initialMax) ? initialMax : '')
+  const [sort, setSort] = useState<Sort>(SORTS.some((s) => s.value === initialSort) ? (initialSort as Sort) : 'featured')
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const openerRef = useRef<HTMLButtonElement>(null)
 
- const counts = {
- all: listings.length,
- single: listings.filter((l) => tagForListing(l) === 'single').length,
- double: listings.filter((l) => tagForListing(l) === 'double').length,
- }
+  // Keep the URL in step with the controls (no navigation, no server round trip).
+  useEffect(() => {
+    const q = new URLSearchParams()
+    if (type !== 'all') q.set('type', type)
+    if (beds) q.set('beds', beds)
+    if (max) q.set('max', max)
+    if (sort !== 'featured') q.set('sort', sort)
+    const qs = q.toString()
+    window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
+  }, [type, beds, max, sort])
 
- const filters: { key: Filter; label: string }[] = [
- { key: 'all', label: `All homes` },
- { key: 'single', label: 'Singlewide' },
- { key: 'double', label: 'Doublewide' },
- ]
+  const filtered = useMemo(() => {
+    const val = (l: Listing) => (mode === 'payment' ? l.monthlyPayment : l.price)
+    return listings
+      .filter((l) => type === 'all' || typeOf(l) === type)
+      .filter((l) => !beds || (beds === '4' ? l.beds >= 4 : l.beds === Number(beds)))
+      .filter((l) => !max || (l.price > 0 && l.price <= Number(max)))
+      .slice()
+      .sort((a, b) => {
+        if (sort === 'featured') return featuredRank(a.slug) - featuredRank(b.slug) || Number(floorplanOnly(a)) - Number(floorplanOnly(b))
+        if (sort === 'size-desc') return b.sqft - a.sqft
+        const va = val(a), vb = val(b)
+        if (!va || !vb) return Number(!va) - Number(!vb)
+        return sort === 'price-asc' ? va - vb : vb - va
+      })
+  }, [listings, type, beds, max, sort, mode])
 
- return (
- <div className="bmh-wide-inventory">
- {/* PAGE HEADER */}
- <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">{counts.all} homes available</span>
- <h1>
- Browse the <em>lot.</em>
- </h1>
- <p className="bmh-lead">
- Every home on our lot is priced to give Texas families more for their money.
- Filter by type, walk through the specs, and call us when you find the one —
- we&rsquo;ll handle delivery and setup from there.
- </p>
- <div className="bmh-spacer-md" />
- <PriceModeToggle placement="browse" />
- </div>
- </section>
+  const clear = useCallback(() => {
+    setType('all'); setBeds(''); setMax(''); setSort('featured')
+  }, [])
+  const activeCount = (type !== 'all' ? 1 : 0) + (beds ? 1 : 0) + (max ? 1 : 0)
 
- {/* FILTER BAR */}
- <div
- style={{
- padding: '32px 0',
- borderBottom: '1px solid var(--color-hairline)',
- background: 'var(--color-canvas)',
- }}
- >
- <div className="bmh-container">
- <div
- style={{
- display: 'flex',
- flexWrap: 'wrap',
- gap: 10,
- alignItems: 'center',
- justifyContent: 'space-between',
- }}
- >
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
- {filters.map(({ key, label }) => (
- <button
- key={key}
- className={`bmh-pill${activeFilter === key ? ' bmh-is-active' : ''}`}
- onClick={() => setActiveFilter(key)}
- >
- {label}
- {key === 'all' && (
- <span className="bmh-muted" style={{ marginLeft: 4 }}>
- {counts.all}
- </span>
- )}
- </button>
- ))}
- </div>
- <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
- <select
- style={{ ...selectStyle, width: 190 }}
- value={budget}
- onChange={(e) => setBudget(e.target.value)}
- aria-label="Budget"
- >
- {budgetOptions(mode).map((o) => (
- <option key={o.value} value={o.value}>
- {o.label}
- </option>
- ))}
- </select>
- <select
- style={selectStyle}
- value={beds}
- onChange={(e) => setBeds(e.target.value)}
- aria-label="Bedrooms"
- >
- {BEDS_OPTIONS.map((o) => (
- <option key={o.value} value={o.value}>
- {o.value === '' ? 'Any bedrooms' : o.label}
- </option>
- ))}
- </select>
- <select
- style={selectStyle}
- value={baths}
- onChange={(e) => setBaths(e.target.value)}
- aria-label="Bathrooms"
- >
- {BATHS_OPTIONS.map((o) => (
- <option key={o.value} value={o.value}>
- {o.value === '' ? 'Any bathrooms' : o.label}
- </option>
- ))}
- </select>
- <span className="bmh-caption bmh-muted">Sort by</span>
- <select
- style={selectStyle}
- value={sort}
- onChange={(e) => setSort(e.target.value as Sort)}
- aria-label="Sort by"
- >
- {SORT_OPTIONS.map((o) => (
- <option key={o.value} value={o.value}>
- {o.label}
- </option>
- ))}
- </select>
- </div>
- </div>
- </div>
- </div>
+  const controls: Controls = { type, setType, beds, setBeds, max, setMax, sort, setSort, maxOptions }
 
- {/* INVENTORY GRID */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-inv-grid">
- {filtered.map((listing, i) => (
- <ListingCard
- key={listing.id}
- listing={listing}
- promoActiveAtRender={promoActiveAtRender}
- priority={i < EAGER_CARDS}
- />
- ))}
- </div>
- {filtered.some(showsMonthlyPayment) && <PaymentFootnote />}
+  const closeSheet = useCallback(() => {
+    setSheetOpen(false)
+    openerRef.current?.focus()
+  }, [])
 
- <div className="bmh-spacer-lg" />
- <div
- style={{
- textAlign: 'center',
- padding: '32px 0',
- borderTop: '1px solid var(--color-hairline)',
- }}
- >
- <p className="bmh-lead" style={{ marginBottom: 20 }}>
- Don&rsquo;t see what you&rsquo;re looking for?
- <br />
- We can order any factory floor plan, in any size.
- </p>
- <Link href="/contact" className="bmh-btn bmh-btn-primary bmh-btn-lg">
- Talk to us about a custom order →
- </Link>
- </div>
- </div>
- </section>
+  // Bottom sheet: Esc closes, Tab stays inside, page behind doesn't scroll.
+  useEffect(() => {
+    if (!sheetOpen) return
+    const sheet = sheetRef.current
+    sheet?.querySelector<HTMLElement>('button')?.focus()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return closeSheet()
+      if (e.key !== 'Tab' || !sheet) return
+      const items = Array.from(sheet.querySelectorAll<HTMLElement>('button, select, a[href]'))
+      const first = items[0], last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [sheetOpen, closeSheet])
 
- {/* CORAL CALLOUT */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-callout-coral">
- <div>
- <span className="bmh-caps" style={{ color: 'rgba(255,255,255,0.8)' }}>
- Talk to a real person
- </span>
- <div className="bmh-spacer-sm" />
- <h2>
- Know what you can afford{' '}
- <em>before you fall in love</em> with a floor plan.
- </h2>
- </div>
- <div>
- <p>
- No obligation. Call (830) 381-1309 or send us a note, and we&rsquo;ll show
- you which homes on the lot fit your budget — and what your monthly payment looks like.
- </p>
- <div className="bmh-spacer-md" />
- <Link href="/contact" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
- Contact us →
- </Link>
- </div>
- </div>
- </div>
- </section>
- </div>
- )
+  const countLabel = `${filtered.length} ${filtered.length === 1 ? 'home' : 'homes'}`
+
+  return (
+    <div className="bmh-wide-inventory bg-white">
+      {/* Header band */}
+      <section className="bg-navy py-10 text-white sm:py-14">
+        <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{listings.length} homes available</p>
+          <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Browse the <em>lot.</em>
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            Every home on our lot is priced to give Texas families more for their money. Filter by type, walk through the
+            specs, and call us when you find the one — we&rsquo;ll handle delivery and setup from there.
+          </p>
+          <div className="mt-6">
+            <PriceModeToggle placement="browse" />
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky filter bar */}
+      <div className="sticky top-16 z-20 border-b border-slate-200 bg-white/95 backdrop-blur lg:top-20">
+        <div className="mx-auto w-full max-w-[1240px] px-5 py-3 lg:px-8">
+          <div className="flex items-center justify-between gap-3 lg:hidden">
+            <button
+              ref={openerRef}
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-haspopup="dialog"
+              className={`inline-flex h-11 items-center gap-2 rounded-full border border-navy/25 px-5 text-sm font-semibold text-navy ${ring}`}
+            >
+              Filter{activeCount > 0 ? ` (${activeCount})` : ''}
+            </button>
+            <p className="m-0 text-sm font-semibold text-navy" aria-live="polite">{countLabel}</p>
+            <SortSelect c={controls} id="sort-m" />
+          </div>
+          <div className="hidden flex-col gap-1 lg:flex">
+            <ChipRows c={controls} />
+            <div className="flex items-center justify-between pt-1">
+              <p className="m-0 text-sm font-semibold text-navy" aria-live="polite">{countLabel}</p>
+              <div className="flex items-center gap-4">
+                {activeCount > 0 && (
+                  <button type="button" onClick={clear} className={`rounded text-sm font-semibold text-red underline ${ring}`}>Clear filters</button>
+                )}
+                <SortSelect c={controls} id="sort-d" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile bottom sheet */}
+      {sheetOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-navy/50" onClick={closeSheet} aria-hidden="true" />
+          <div
+            ref={sheetRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter homes"
+            className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-2xl bg-white p-5 shadow-card-hover"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="m-0 text-lg font-bold text-navy">Filter</h2>
+              <button type="button" onClick={closeSheet} className={`h-10 rounded-full px-3 text-sm font-semibold text-navy ${ring}`}>Close</button>
+            </div>
+            <div className="flex flex-col gap-3 overflow-y-auto pb-4">
+              <ChipRows c={controls} />
+              <SortSelect c={controls} id="sort-s" />
+            </div>
+            <div className="flex gap-3 border-t border-slate-200 pt-4">
+              <button type="button" onClick={clear} className={`h-12 rounded-full border border-navy/25 px-5 text-sm font-semibold text-navy ${ring}`}>Clear filters</button>
+              <button type="button" onClick={closeSheet} className={`h-12 flex-1 rounded-full bg-red text-[15px] font-semibold text-white ${ring}`}>
+                Show {filtered.length} {filtered.length === 1 ? 'home' : 'homes'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Results */}
+      <section className="bg-slate-50 py-10" aria-label="Results">
+        <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">
+          {filtered.length > 0 ? (
+            <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filtered.map((l, i) => (
+                <li key={l.id}>
+                  <HomeCard listing={l} priority={i < EAGER_CARDS} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center">
+              <h2 className="m-0 text-xl font-bold text-navy">No homes match these filters</h2>
+              <p className="mt-2 text-slate-600">Price range in inventory: {money(lo)} to {money(hi)}.</p>
+              <button type="button" onClick={clear} className={`mt-4 h-11 rounded-full bg-red px-6 text-sm font-semibold text-white ${ring}`}>Clear filters</button>
+            </div>
+          )}
+          {filtered.some(showsMonthlyPayment) && <PaymentFootnote />}
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <section className="bg-white py-14 text-center">
+        <div className="mx-auto max-w-2xl px-5">
+          <p className="text-lg text-slate-600">
+            Don&rsquo;t see what you&rsquo;re looking for? We can order any factory floor plan, in any size.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Button href="/contact#get-info" size="lg">Get info</Button>
+            <Button href="tel:+18303811309" size="lg" variant="outline">Call (830) 381-1309</Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
