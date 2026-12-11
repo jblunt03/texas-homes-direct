@@ -1,52 +1,64 @@
 import type { Metadata } from 'next'
 import { fetchAllListings } from '@/lib/notion'
 import BrowseClient from './BrowseClient'
+import DealNotice from '@/components/DealNotice'
+import JsonLd from '@/components/JsonLd'
 import { isPromoActive } from '@/lib/promo'
+import { SITE_ORIGIN } from '@/lib/launch'
+import { breadcrumb, graph, orgRef } from '@/lib/schema'
 
 export const revalidate = 3000
 
-const TITLE = 'Browse Manufactured Homes for Sale in Texas | Texas Homes Direct'
+const TITLE = 'Browse Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
-  'Browse singlewides and doublewides. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
-const CANONICAL = 'https://www.texashomesdirect.com/browse'
+ 'Browse singlewides and doublewides. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
+const CANONICAL = `${SITE_ORIGIN}/browse`
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: CANONICAL },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: CANONICAL,
-    siteName: 'Texas Homes Direct',
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+ title: { absolute: TITLE },
+ description: DESCRIPTION,
+ alternates: { canonical: CANONICAL },
+ openGraph: {
+ title: TITLE,
+ description: DESCRIPTION,
+ url: CANONICAL,
+ siteName: 'Texas Mobile Home Co',
+ locale: 'en_US',
+ type: 'website',
+ },
+ twitter: {
+ card: 'summary_large_image',
+ title: TITLE,
+ description: DESCRIPTION,
+ },
 }
 
 export default async function BrowsePage({
-  searchParams,
+ searchParams,
 }: {
-  searchParams: { type?: string; budget?: string; beds?: string; baths?: string }
+ searchParams: { type?: string; budget?: string; beds?: string; baths?: string }
 }) {
-  const allListings = await fetchAllListings()
-  const listings = allListings.filter(
-    (l) => l.status === 'Active' || l.status === 'Repo Deal',
-  )
+ const allListings = await fetchAllListings()
+ const listings = allListings.filter(
+ (l) => l.status === 'Active' || l.status === 'Repo Deal',
+ )
 
-  return (
-    <BrowseClient
-      initialType={searchParams.type ?? 'all'}
-      initialBudget={searchParams.budget ?? ''}
-      initialBeds={searchParams.beds ?? ''}
-      initialBaths={searchParams.baths ?? ''}
-      listings={listings}
-      promoActiveAtRender={isPromoActive()}
-    />
-  )
+ return (
+ <>
+ <JsonLd data={graph([
+ orgRef(),
+ { '@type': 'CollectionPage', name: TITLE, description: DESCRIPTION, url: CANONICAL },
+ breadcrumb([{ name: 'Home', path: '/' }, { name: 'Inventory', path: '/browse' }]),
+ ])} />
+ <DealNotice />
+ <BrowseClient
+ initialType={searchParams.type ?? 'all'}
+ initialBudget={searchParams.budget ?? ''}
+ initialBeds={searchParams.beds ?? ''}
+ initialBaths={searchParams.baths ?? ''}
+ listings={listings}
+ promoActiveAtRender={isPromoActive()}
+ />
+ </>
+ )
 }

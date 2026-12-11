@@ -2,38 +2,38 @@ import { blogBatch1Posts } from '@/lib/blogBatch1'
 import { blogBatch2Posts } from '@/lib/blogBatch2'
 import { ANALYSIS_CTA, CREDIT_DOWN, DELIVERY_ANSWER, LAND_DOWN } from '@/lib/flaggedCopy'
 import {
-  LAND_ANSWER_FIRST,
-  LAND_POST_DESCRIPTION,
-  LAND_POST_FAQS,
-  LAND_POST_UPDATED,
+ LAND_ANSWER_FIRST,
+ LAND_POST_DESCRIPTION,
+ LAND_POST_FAQS,
+ LAND_POST_UPDATED,
 } from '@/lib/seoBatch4'
 
 export interface BlogPost {
-  slug: string
-  title: string
-  excerpt: string
-  date: string
-  readTime: string
-  author: string
-  content: string
-  faq?: { q: string; a: string; flagged?: string[]; html?: string }[]
-  /** Absolute or site-relative image. When set, Article JSON-LD also gets url and dateModified. */
-  image?: string
-  /** ISO date shown as "Updated" and written to Article dateModified. */
-  dateModified?: string
+ slug: string
+ title: string
+ excerpt: string
+ date: string
+ readTime: string
+ author: string
+ content: string
+ faq?: { q: string; a: string; flagged?: string[]; html?: string }[]
+ /** Absolute or site-relative image. When set, Article JSON-LD also gets url and dateModified. */
+ image?: string
+ /** ISO date shown as "Updated" and written to Article dateModified. */
+ dateModified?: string
 }
 
 export const blogPosts: BlogPost[] = [
-  {
-    slug: 'how-to-put-a-mobile-home-on-your-land-in-texas',
-    title: 'How to Put a Mobile Home on Your Land in Texas',
-    excerpt: LAND_POST_DESCRIPTION,
-    date: '2025-03-12',
-    dateModified: LAND_POST_UPDATED,
-    readTime: '8 min',
-    author: 'Justin',
-    faq: LAND_POST_FAQS,
-    content: `${LAND_ANSWER_FIRST}
+ {
+ slug: 'how-to-put-a-mobile-home-on-your-land-in-texas',
+ title: 'How to Put a Mobile Home on Your Land in Texas',
+ excerpt: LAND_POST_DESCRIPTION,
+ date: '2025-03-12',
+ dateModified: LAND_POST_UPDATED,
+ readTime: '8 min',
+ author: 'Justin',
+ faq: LAND_POST_FAQS,
+ content: `${LAND_ANSWER_FIRST}
 
 Putting a manufactured home on your own land in Texas is one of the most rewarding investments a family can make — but it also comes with a process most buyers are never walked through. Here is exactly what to expect, in the order it happens.
 
@@ -53,22 +53,22 @@ Utility costs vary depending on where in Texas your land is located, and on whet
 Before the home arrives, the ground needs to be cleared, leveled, and a compacted pad built. What that work costs depends on the site, including whether trees have to be cleared. We do not publish pad or site-prep prices here. A contractor bids the work after visiting the property.
 
 ## 6. Delivery and Set
-The home is delivered in one or two sections. A crew sets it on the foundation, mates the halves (for a double wide), and anchors it. Texas Homes Direct delivers new manufactured homes to almost every city in Texas with its own crew. Delivery is priced per mile and quoted separately from the home's cash price. We do not publish a per-mile rate. Send us the property address and we will confirm the plan for that site.
+The home is delivered in one or two sections. A crew sets it on the foundation, mates the halves (for a double wide), and anchors it. Texas Mobile Home Co delivers new manufactured homes to almost every city in Texas with its own crew. Delivery is priced per mile and quoted separately from the home's cash price. We do not publish a per-mile rate. Send us the property address and we will confirm the plan for that site.
 
 ## 7. Final Inspection and Move-In
 After the installer files the Notice of Installation, the Manufactured Housing Division of the Texas Department of Housing and Community Affairs may inspect the installation. Ask your city or county what local inspections or approvals, if any, apply to your property.
 
-Understanding the full cost picture upfront — home, site prep, utilities, permits — is the key to a smooth project. At Texas Homes Direct, we walk every buyer through all of it before any decisions are made, so there are no surprises down the road.`,
-  },
-  {
-    slug: 'what-is-sb-785-texas-mobile-home',
-    title: 'What Is Title Retirement and Why It Matters for Texas Mobile Home Buyers',
-    excerpt:
-      'The Texas law that lets you convert your manufactured home to real property — and what that means for your financing options.',
-    date: '2025-02-28',
-    readTime: '6 min',
-    author: 'Justin',
-    content: `If you own land and you are buying a manufactured home in Texas, title retirement under Texas Occupations Code Chapter 1201 is one of the most important things you should understand before you sign anything. Here is a plain-language explanation of what it is, what it does, and what questions to ask your lender and dealer about whether it applies to your situation.
+Understanding the full cost picture upfront — home, site prep, utilities, permits — is the key to a smooth project. At Texas Mobile Home Co, we walk every buyer through all of it before any decisions are made, so there are no surprises down the road.`,
+ },
+ {
+ slug: 'what-is-sb-785-texas-mobile-home',
+ title: 'What Is Title Retirement and Why It Matters for Texas Mobile Home Buyers',
+ excerpt:
+ 'The Texas law that lets you convert your manufactured home to real property — and what that means for your financing options.',
+ date: '2025-02-28',
+ readTime: '6 min',
+ author: 'Justin',
+ content: `If you own land and you are buying a manufactured home in Texas, title retirement under Texas Occupations Code Chapter 1201 is one of the most important things you should understand before you sign anything. Here is a plain-language explanation of what it is, what it does, and what questions to ask your lender and dealer about whether it applies to your situation.
 
 ## The Quick Version
 Texas Occupations Code Chapter 1201 allows a manufactured home in Texas to be officially converted from **personal property** (titled similarly to a vehicle) to **real property** (treated like a traditional house with land) when it is permanently affixed to land you own. Once that conversion happens, your home is generally treated by the tax assessor, lenders, and insurance companies the same as any site-built house.
@@ -107,17 +107,17 @@ Chapter 1201 conversion works in both directions. If you ever want to sell the h
 ## Is This Right for You?
 That depends on your land ownership, credit profile, timeline, and long-term plans. There is no single answer that fits every buyer. The best approach is to discuss it with your lender and dealer at the same time you are evaluating financing options — not after you have already committed to a loan type.
 
-At Texas Homes Direct, we work with lenders across all of these programs and can help you understand which financing paths are available to you based on your specific situation.`,
-  },
-  {
-    slug: 'hud-vs-state-certified-texas',
-    title: 'HUD vs State Certified: What Texas Buyers Need to Know',
-    excerpt:
-      'The red HUD label is the line between a financeable home and a cash-only purchase. Here is what to check.',
-    date: '2025-02-14',
-    readTime: '5 min',
-    author: 'Justin',
-    content: `Walk into any Texas manufactured home lot and you will hear two terms: "HUD-certified" and "state-certified." They are not the same thing, and understanding the difference will determine whether you can get a loan, how much insurance costs, and whether the home meets current installation requirements. Here is the clear version.
+At Texas Mobile Home Co, we work with lenders across all of these programs and can help you understand which financing paths are available to you based on your specific situation.`,
+ },
+ {
+ slug: 'hud-vs-state-certified-texas',
+ title: 'HUD vs State Certified: What Texas Buyers Need to Know',
+ excerpt:
+ 'The red HUD label is the line between a financeable home and a cash-only purchase. Here is what to check.',
+ date: '2025-02-14',
+ readTime: '5 min',
+ author: 'Justin',
+ content: `Walk into any Texas manufactured home lot and you will hear two terms: "HUD-certified" and "state-certified." They are not the same thing, and understanding the difference will determine whether you can get a loan, how much insurance costs, and whether the home meets current installation requirements. Here is the clear version.
 
 ## What HUD Certification Actually Means
 In 1976, the federal government created the HUD Manufactured Home Construction and Safety Standards — the build rules every manufactured home in America has had to meet ever since. Every home built to those standards gets a small **red metallic label** (called a "HUD tag" or "HUD label") attached to the rear exterior of each section. Single-wides have one. Double-wides have two.
@@ -150,17 +150,17 @@ Almost every lender writing manufactured home loans today — including all majo
 3. **Verify the TDI Statement of Ownership** — your dealer or a TX real estate attorney can pull this for you. Confirm there are no outstanding liens.
 4. **Match the serial numbers** — HUD label, data plate, and TDI record should all reference the same VIN/serial.
 
-At Texas Homes Direct, every home in our inventory is HUD-certified, fully documented, and title-clear before it is offered for sale. We pull this paperwork before you do.`,
-  },
-  {
-    slug: 'how-to-finance-mobile-home-on-family-land-texas',
-    title: 'How to Finance a Mobile Home on Family Land in Texas',
-    excerpt:
-      'Land-in-lieu, chattel, Chapter 1201 conversion — a plain-language overview of the financing programs available to Texas families.',
-    date: '2025-01-30',
-    readTime: '9 min',
-    author: 'Justin',
-    content: `One of the most common situations we see: a Texas family already owns land — maybe inherited, or purchased as raw acreage — and now they want to put a manufactured home on it. Owning land opens the door to a wider range of financing options than most buyers realize. This is a plain-language overview of each program, what it requires, and who it is generally designed for. Your lender is always the right source for current rates and terms specific to your profile.
+At Texas Mobile Home Co, every home in our inventory is HUD-certified, fully documented, and title-clear before it is offered for sale. We pull this paperwork before you do.`,
+ },
+ {
+ slug: 'how-to-finance-mobile-home-on-family-land-texas',
+ title: 'How to Finance a Mobile Home on Family Land in Texas',
+ excerpt:
+ 'Land-in-lieu, chattel, Chapter 1201 conversion — a plain-language overview of the financing programs available to Texas families.',
+ date: '2025-01-30',
+ readTime: '9 min',
+ author: 'Justin',
+ content: `One of the most common situations we see: a Texas family already owns land — maybe inherited, or purchased as raw acreage — and now they want to put a manufactured home on it. Owning land opens the door to a wider range of financing options than most buyers realize. This is a plain-language overview of each program, what it requires, and who it is generally designed for. Your lender is always the right source for current rates and terms specific to your profile.
 
 ## Option 1: Chattel Loan (Personal Property)
 The home is financed as personal property, secured by the home itself. Your land remains separate. Major lenders in Texas offering chattel loans include 21st Mortgage, Vanderbilt, Triad, and Cascade.
@@ -205,7 +205,7 @@ For buyers in USDA-eligible rural areas whose household income falls within USDA
 
 **Typical requirements:** Property must be in a USDA-eligible rural area (most of rural Texas outside major metros qualifies). Household income must be within county limits. The home must meet HUD and USDA property standards.
 
-**What to know:** USDA loans have specific property and income requirements. Check your area's eligibility at the USDA's online map and confirm income limits for your county before applying.
+**What to know:** USDA loans have specific property and income requirements. Check your area's eligibility at the USDA's map and confirm income limits for your county before applying.
 
 ## What Lenders Look At Across All Programs
 Regardless of which loan type you pursue, lenders will generally evaluate:
@@ -219,37 +219,37 @@ Regardless of which loan type you pursue, lenders will generally evaluate:
 ## Working Through Your Options
 Every buyer's situation is different — credit profile, land equity, timeline, long-term plans, and veteran status all factor into which programs are available and what the terms will look like. The best approach is to discuss all of these programs with a lender who specializes in manufactured home financing before committing to any path.
 
-At Texas Homes Direct, we work with the top manufactured home lenders in Texas and have access to competitive financing across all of these programs. We are not paid to steer you toward any single loan type — our goal is to match you with the program that fits your situation. Call us at (830) 381-1309 and we will walk you through every option you qualify for.`,
-    faq: [
-      {
-        q: 'Can I finance a manufactured home on family land in Texas?',
-        a: `Yes. Several loan paths can work when the home will sit on land the family already owns. The article above walks through chattel, land-in-lieu, real-property mortgages, and other programs. ${LAND_DOWN} Call (830) 381-1309 and Texas Homes Direct will help you sort through the options that fit your situation.`,
-        flagged: [LAND_DOWN],
-      },
-      {
-        q: 'What down payment should I expect?',
-        a: `${CREDIT_DOWN} The right figure still depends on the program and the file. Call (830) 381-1309 to talk it through.`,
-        flagged: [CREDIT_DOWN],
-      },
-      {
-        q: 'Who do I talk to about financing a home for family land?',
-        a: `Texas Homes Direct can walk you through it. ${ANALYSIS_CTA}`,
-      },
-      {
-        q: 'How is delivery priced, and how long does setup take in Texas?',
-        a: DELIVERY_ANSWER,
-      },
-    ],
-  },
-  {
-    slug: 'site-prep-costs-texas-well-septic-electric',
-    title: 'Site Prep Costs in Texas: Well, Septic, and Electric Explained',
-    excerpt:
-      'Real numbers for the three biggest costs of putting a manufactured home on raw Texas land.',
-    date: '2025-01-15',
-    readTime: '7 min',
-    author: 'Justin',
-    content: `If you are putting a manufactured home on raw Texas land, the home itself is rarely your biggest cost surprise. The three items that vary the most — and that can have the biggest impact on your total budget — are well drilling, septic installation, and electric service. Here are realistic cost ranges from recent Texas installs, broken down by region.
+At Texas Mobile Home Co, we work with the top manufactured home lenders in Texas and have access to competitive financing across all of these programs. We are not paid to steer you toward any single loan type — our goal is to match you with the program that fits your situation. Call us at (830) 381-1309 and we will walk you through every option you qualify for.`,
+ faq: [
+ {
+ q: 'Can I finance a manufactured home on family land in Texas?',
+ a: `Yes. Several loan paths can work when the home will sit on land the family already owns. The article above walks through chattel, land-in-lieu, real-property mortgages, and other programs. ${LAND_DOWN} Call (830) 381-1309 and Texas Mobile Home Co will help you sort through the options that fit your situation.`,
+ flagged: [LAND_DOWN],
+ },
+ {
+ q: 'What down payment should I expect?',
+ a: `${CREDIT_DOWN} The right figure still depends on the program and the file. Call (830) 381-1309 to talk it through.`,
+ flagged: [CREDIT_DOWN],
+ },
+ {
+ q: 'Who do I talk to about financing a home for family land?',
+ a: `Texas Mobile Home Co can walk you through it. ${ANALYSIS_CTA}`,
+ },
+ {
+ q: 'How is delivery priced, and how long does setup take in Texas?',
+ a: DELIVERY_ANSWER,
+ },
+ ],
+ },
+ {
+ slug: 'site-prep-costs-texas-well-septic-electric',
+ title: 'Site Prep Costs in Texas: Well, Septic, and Electric Explained',
+ excerpt:
+ 'Real numbers for the three biggest costs of putting a manufactured home on raw Texas land.',
+ date: '2025-01-15',
+ readTime: '7 min',
+ author: 'Justin',
+ content: `If you are putting a manufactured home on raw Texas land, the home itself is rarely your biggest cost surprise. The three items that vary the most — and that can have the biggest impact on your total budget — are well drilling, septic installation, and electric service. Here are realistic cost ranges from recent Texas installs, broken down by region.
 
 ## Well Drilling
 Texas well costs depend on how deep the water table is in your area, and that changes dramatically across the state.
@@ -309,8 +309,8 @@ For raw Texas land needing well, septic, and electric:
 
 If you are budgeting for a $75,000 home on raw land, plan for a total project cost of $100,000–$140,000 depending on your location and conditions. Having this number before you commit to a home is essential for accurate financing and budgeting.
 
-The single most useful step: get written quotes from a well driller, a septic installer, and the local electric utility before finalizing your home purchase. At Texas Homes Direct, we help our buyers put together the full cost picture upfront so the numbers are clear from the start.`,
-  },
-  ...blogBatch1Posts,
-  ...blogBatch2Posts,
+The single most useful step: get written quotes from a well driller, a septic installer, and the local electric utility before finalizing your home purchase. At Texas Mobile Home Co, we help our buyers put together the full cost picture upfront so the numbers are clear from the start.`,
+ },
+ ...blogBatch1Posts,
+ ...blogBatch2Posts,
 ]

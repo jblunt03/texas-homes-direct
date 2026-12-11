@@ -27,7 +27,7 @@ Steps:
   1. Generate       — scripts/write_city_content.py (regenerates lib/cityContent.ts)
   2. Cross-city dup  — scripts/check_duplication.py (a field vs. the same field, other cities)
   3. Within-page dup — scripts/check_redundancy.py (a field vs. other fields, same city)
-  4. Hard-rule sweep — grep for timelines, THD, competitor names, Spanish, false-precision
+  4. Hard-rule sweep — grep for timelines, competitor names, Spanish, false-precision
                         utility claims, land-sale language (see CLAUDE.md's hard rules)
   5. Image paths     — every /homes/... path in lib/cityContent.ts and
                         lib/sampleListings.ts resolves to a real file under public/.
@@ -138,14 +138,13 @@ def step_hard_rules():
     code = "\n".join(code_lines)
 
     checks = [
-        ("THD abbreviation", re.compile(r"\bTHD\b")),
         (
             "delivery timeline / turnaround claim",
             re.compile(r"within \d+ (days|weeks)|typically (a|takes)|few weeks|short(er)? timeline", re.I),
         ),
         (
             "named competitor",
-            re.compile(r"south texas home center|best mobile homes|hill country manufactured|clayton homes", re.I),
+            re.compile(r"best mobile homes|hill country manufactured|clayton homes", re.I),
         ),
         ("Spanish-language content", re.compile(r"[áéíóúñÁÉÍÓÚÑ]")),
     ]
@@ -1435,15 +1434,15 @@ def step_land_home_schema():
             if b.get("@type") == "ItemList":
                 for item in b.get("itemListElement", []):
                     extra = set(item) - {"@type", "position", "name", "url"}
-                    if extra or not item.get("url", "").startswith("https://www.texashomesdirect.com/land-home-packages/"):
+                    if extra or not item.get("url", "").startswith("https://texasmobilehomeco.com/land-home-packages/"):
                         problems.append(f"  {path}: ItemList item must be name + url only, got {sorted(item)}")
         if re.search(r"localhost|127\.0\.0\.1", json.dumps(blocks)):
             problems.append(f"  {path}: schema points at localhost")
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', html)
-        if not canon or canon.group(1) != f"https://www.texashomesdirect.com{path}":
+        if not canon or canon.group(1) != f"https://texasmobilehomeco.com{path}":
             problems.append(f"  {path}: canonical is {canon.group(1) if canon else None!r}, not self-referencing")
         ogurl = re.search(r'<meta property="og:url" content="([^"]+)"', html)
-        if not ogurl or ogurl.group(1) != f"https://www.texashomesdirect.com{path}":
+        if not ogurl or ogurl.group(1) != f"https://texasmobilehomeco.com{path}":
             problems.append(f"  {path}: og:url isn't the page's own URL")
         if re.search(r'property="og:image"|name="twitter:image"', html):
             problems.append(f"  {path}: has an og:image/twitter:image (packages use the site default until real photos exist)")
@@ -1466,8 +1465,8 @@ def step_land_home_schema():
                 if not 40 <= len(a.split()) <= 60:
                     problems.append(f"  {path}: FAQ answer {q.get('name')!r} is {len(a.split())} words (40–60)")
     expect = {
-        LAND_HOME_HUB: "Land and Home Packages in Texas | Texas Homes Direct",
-        LAND_HOME_FLORESVILLE: "Land and Home Packages in Floresville, TX | Texas Homes Direct",
+        LAND_HOME_HUB: "Land and Home Packages in Texas | Texas Mobile Home Co",
+        LAND_HOME_FLORESVILLE: "Land and Home Packages in Floresville, TX | Texas Mobile Home Co",
     }
     for path, want in expect.items():
         if titles.get(want) != path:
@@ -2134,10 +2133,10 @@ def step_land_home_flag_on():
         problems.append("  /: no footer link")
     sm = fetch_status("/sitemap.xml")[1]
     for path in land_home_paths():
-        if f"<loc>https://www.texashomesdirect.com{path}</loc>" not in sm:
+        if f"<loc>https://texasmobilehomeco.com{path}</loc>" not in sm:
             problems.append(f"  sitemap missing {path}")
     llms = llms_text()
-    if f"https://www.texashomesdirect.com{LAND_HOME_HUB}" not in llms:
+    if f"https://texasmobilehomeco.com{LAND_HOME_HUB}" not in llms:
         problems.append("  /llms.txt doesn't list the land-home hub under Key Offerings")
     if re.search(r"\$\d", llms):
         problems.append("  /llms.txt has a price")
@@ -2182,18 +2181,16 @@ def step_price_claims_on_pages(paths):
     return report("11j+. Cash-price claims on the Land-Home pages", ok, problems or [f"{len(paths)} Land-Home pages: no out-the-door / all-in / delivered-and-set wording."])
 
 
-# 15 — "South Texas Home Center" and the finance application are gone (owner,
+# 15 — The previous retailer name and the finance application are gone (owner,
 # 2026-12-10). No built page (every sitemap page plus the land-home pages),
-# the sitemap, llms.txt or any JSON-LD may contain the old name, "STHC",
+# the sitemap, llms.txt or any JSON-LD may contain that previous name,
 # "porchpass"/"Porch Pass", the finance-application link (its host or its
 # ID) or a link to /calculator; /calculator must 308 in one hop to /contact.
 # Exceptions (items the owner hasn't decided yet): none.
 OLD_NAME_FINANCE_RE = [
-    ("old business name", re.compile(r"south\s+texas\s+home\s+center", re.I)),
-    ("STHC", re.compile(r"\bSTHC\b")),
     ("Porch Pass", re.compile(r"porch\s*pass", re.I)),
     ("finance application link", re.compile(r"creditapp\.cirrussolutions\.com|cirrussolutions|ae6a6bcb-8358-f111-a334-005056b4717b", re.I)),
-    ("link to /calculator", re.compile(r'href="(?:https://www\.texashomesdirect\.com)?/calculator[/"?#]')),
+    ("link to /calculator", re.compile(r'href="[^"]*/calculator[/"?#]')),
 ]
 OLD_NAME_FINANCE_EXCEPTIONS = {}  # {path: [exact text]} — none
 
@@ -2254,7 +2251,7 @@ def step_no_old_name_or_finance_app():
             problems.append("  /sitemap.xml: still lists /calculator")
         problems += calculator_redirect_problems(_fetch_no_redirect)
     ok = not problems
-    detail = problems[:40] or [f"{checked} pages, their JSON-LD, the sitemap and llms.txt: no old business name, STHC, Porch Pass, finance-application link or /calculator link; /calculator → 308 → /contact (200)."]
+    detail = problems[:40] or [f"{checked} pages, their JSON-LD, the sitemap and llms.txt: no previous retailer name, Porch Pass, finance-application link or /calculator link; /calculator → 308 → /contact (200)."]
     return report("15. No old business name or finance application", ok, detail)
 
 

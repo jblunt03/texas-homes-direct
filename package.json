@@ -1,32 +1,32 @@
 {
-  "name": "texas-homes-direct",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "sync:images": "node --env-file=.env.local scripts/sync-notion-images.ts",
-    "sync:listings": "node --env-file=.env.local scripts/sync-listings.ts"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.27.0",
-    "@next/third-parties": "^14.2.5",
-    "@notionhq/client": "^5.22.0",
-    "next": "14.2.5",
-    "react": "^18",
-    "react-dom": "^18"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.5",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5"
-  }
+ "name": "texas-mobile-home-co",
+ "version": "0.1.0",
+ "private": true,
+ "scripts": {
+ "dev": "next dev",
+ "build": "next build",
+ "start": "next start",
+ "lint": "next lint",
+ "sync:images": "node --env-file=.env.local scripts/sync-notion-images.ts",
+ "sync:listings": "node --env-file=.env.local scripts/sync-listings.ts"
+ },
+ "dependencies": {
+ "@anthropic-ai/sdk": "^0.27.0",
+ "@next/third-parties": "^14.2.5",
+ "@notionhq/client": "^5.22.0",
+ "next": "14.2.5",
+ "react": "^18",
+ "react-dom": "^18"
+ },
+ "devDependencies": {
+ "@types/node": "^20",
+ "@types/react": "^18",
+ "@types/react-dom": "^18",
+ "autoprefixer": "^10.0.1",
+ "eslint": "^8",
+ "eslint-config-next": "14.2.5",
+ "postcss": "^8",
+ "tailwindcss": "^3.4.1",
+ "typescript": "^5"
+ }
 }

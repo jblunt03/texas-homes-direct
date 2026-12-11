@@ -25,7 +25,7 @@ word-shingle Jaccard technique as check_duplication.py, but with a
 6-word shingle (vs. 8) and lower threshold, calibrated against this
 batch's real findings: genuine restatement (the Bastrop/Burnet case,
 where gettingStarted[1] was a near copy of buying[1]) scored 0.24-0.83;
-ordinary shared domain vocabulary ("Texas Homes Direct", "manufactured
+ordinary shared domain vocabulary ("Texas Mobile Home Co", "manufactured
 home", "financing", the county name) stayed under 0.15 even between
 genuinely distinct sentences on the same page. That's not as sharp a
 separation as check_duplication.py gets with 8-grams across many pages,

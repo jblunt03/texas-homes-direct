@@ -10,7 +10,7 @@
  */
 export type PriceMode = 'cash' | 'payment'
 
-export const PRICE_MODE_KEY = 'thd-price-mode'
+export const PRICE_MODE_KEY = 'tmhc-price-mode'
 export const DEFAULT_PRICE_MODE: PriceMode = 'cash'
 
 /** Inline <head> script. Must stay tiny and must never throw. */

@@ -1,41 +1,18 @@
 /**
- * Site promo: a badge on specific listings (on /browse cards and on the
- * listing's own page). The /browse default order lives in lib/featured.ts.
- *
- * To end the promo early: set `endsAt` to a past time (or empty `slugs`).
- * To renew it: change `label`/`slugs` as needed and move `endsAt` forward.
- * Either way, commit and deploy.
- *
- * Expiry doesn't wait for a deploy. The server only renders the badge while
- * the promo is active (/browse and listing pages revalidate every 50 minutes),
- * and the badge itself re-checks the visitor's clock on load and every
- * minute, so it disappears at `endsAt` even on a page built earlier.
- *
- * Never put a price or dollar amount in `label`, never compute or show a
- * sale/"was"/strikethrough price (the badge applies to the list price as
- * shown), and never add the promo or a price to any schema (no
- * offers/price/discount).
+ * Per-listing promo badges are off. The only offer lines are the two
+ * sentences in components/DealNotice.tsx. This module stays so card code
+ * compiles without rendering another offer.
  */
 export const PROMO = {
-  label: '15% Off This Month',
-  slugs: [
-    'seguin-texas-3-bed-2-bath-single-wide', // The Seguin
-    'austin-texas-4-bed-2-bath-double-wide', // The Austin
-    'livingston-texas-3-bed-2-bath-single-wide', // The Livingston
-    'porter-texas-3-bed-2-bath-double-wide', // The Porter
-    'dayton-texas-3-bed-2-bath-double-wide', // The Dayton
-  ],
-  /**
-   * End of day 2026-10-31, Central time. Central is still on daylight time
-   * (UTC-5) on Oct 31, 2026, so the promo is active until midnight CDT.
-   */
-  endsAt: '2026-11-01T00:00:00-05:00',
+ label: '',
+ slugs: [] as string[],
+ endsAt: '2000-01-01T00:00:00Z',
 }
 
-export function isPromoActive(now: number = Date.now()): boolean {
-  return now < new Date(PROMO.endsAt).getTime()
+export function isPromoActive(_now: number = Date.now()): boolean {
+ return false
 }
 
 export function isPromoListing(slug: string): boolean {
-  return PROMO.slugs.includes(slug)
+ return PROMO.slugs.includes(slug)
 }

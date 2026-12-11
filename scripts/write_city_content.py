@@ -27,11 +27,11 @@ Hard rules — every city's copy must follow these:
   - No county-specific regulations, statistics, market claims, or soil
     conditions that weren't explicitly provided.
   - No competitor names or competitor pricing.
-  - Never state or imply whether Texas Homes Direct has a physical location.
-  - Always "Texas Homes Direct" — never the abbreviation "THD".
+  - Never state or imply whether Texas Mobile Home Co has a physical location.
+  - Always "Texas Mobile Home Co" — never abbreviate the company name.
   - No land sales or land-home packages — homes only. ("Family land, your
     own land, or a lot you're purchasing separately" describes the buyer's
-    own land, not something Texas Homes Direct sells.)
+    own land, not something Texas Mobile Home Co sells.)
   - No Spanish-language content.
 
 See CLAUDE.md at the repo root for the full content and SEO ruleset this
@@ -43,15 +43,15 @@ import json
 CITIES = [
     # slug, name, county, tier, meta, hero, heroAlt, sec, secAlt, nearby, popular
     ("austin", "Austin", "Travis", "metro",
-     "Looking for mobile homes for sale in Austin, TX? Texas Homes Direct offers new manufactured homes and honest, no-pressure financing. Get your free quote today.",
+     "Looking for mobile homes for sale in Austin, TX? Texas Mobile Home Co offers new manufactured homes and honest, no-pressure financing. Get your free quote today.",
      '/homes/the-brewster/Brewster-Body-1.jpg', "Single wide manufactured home exterior near Austin, TX",
      '/homes/the-chapman/Chapman-Hero.jpg', "Double wide manufactured home exterior available near Austin, TX",
      ["round-rock", "georgetown", "san-marcos"],
      ["marathon-loving-3bed-2bath-double-wide", "fleetwood-rattlesnake-3bed-2bath-single-wide", "fleetwood-moose-4bed-2bath-double-wide"]),
-    ("seguin", "Seguin", "Guadalupe", "small-town",
-     "Mobile homes for sale in Seguin, TX and Guadalupe County. Family-owned manufactured home dealer with honest, no-pressure financing. Get a free quote today.",
-     '/homes/the-brewster/Brewster-Body-1.jpg', "Compact single wide mobile home exterior near Seguin, TX",
-     '/homes/the-coleman/Coleman-Gallery-1.jpg', "Mobile home exterior available for delivery near Seguin, TX",
+    ("", "", "Guadalupe", "small-town",
+     "Mobile homes for sale in , TX and Guadalupe County. Family-owned manufactured home dealer with honest, no-pressure financing. Get a free quote today.",
+     '/homes/the-brewster/Brewster-Body-1.jpg', "Compact single wide mobile home exterior near , TX",
+     '/homes/the-coleman/Coleman-Gallery-1.jpg', "Mobile home exterior available for delivery near , TX",
      ["new-braunfels", "luling", "gonzales", "san-marcos"],
      ["fleetwood-axis-3bed-2bath-double-wide", "marathon-ranger-2bed-1bath-single-wide", "marathon-daniel-1bed-1bath-park-model"]),
     ("waco", "Waco", "McLennan", "metro",
@@ -236,31 +236,31 @@ CITIES = [
      "Mobile homes for sale in New Braunfels, TX and Comal County. New manufactured homes with honest, no-pressure financing — get your free quote from us today.",
      '/homes/the-chapman/Chapman-Hero.jpg', "Double wide manufactured home exterior near New Braunfels, TX",
      '/homes/the-terra/Terra-Hero.jpg', "Single wide manufactured home available for delivery near New Braunfels, TX",
-     ["seguin", "san-marcos", "boerne", "schertz"],
+     ["", "san-marcos", "boerne", "schertz"],
      ["marathon-terra-2bed-1bath-park-model", "marathon-kendall-3bed-2bath-double-wide", "marathon-mallard-4bed-2bath-double-wide"]),
     ("lockhart", "Lockhart", "Caldwell", "small-town",
      "Mobile homes for sale in Lockhart, TX and Caldwell County. HUD-certified manufactured homes with honest, no-pressure financing. Get a free quote today.",
      '/homes/the-chapman/Chapman-Hero.jpg', "Double wide manufactured home exterior near Lockhart, TX",
      '/homes/the-widgeon/2-Stonewall.jpg.jpeg', "Compact mobile home available for delivery near Lockhart, TX",
-     ["luling", "san-marcos", "bastrop", "seguin"],
+     ["luling", "san-marcos", "bastrop", ""],
      ["marathon-dawson-4bed-2bath-double-wide", "marathon-mesquite-3bed-2bath-single-wide", "marathon-fisher-3bed-2bath-double-wide"]),
     ("luling", "Luling", "Caldwell", "small-town",
      "Mobile homes for sale in Luling, TX and Caldwell County. New manufactured homes with honest, no-pressure financing — get your free quote from us today.",
      '/homes/the-chapman/Chapman-Hero.jpg', "Double wide manufactured home exterior near Luling, TX",
      '/homes/the-wood-duck/Wood-Duck-Hero.jpg', "Compact mobile home available for delivery near Luling, TX",
-     ["lockhart", "seguin", "gonzales", "san-marcos"],
+     ["lockhart", "", "gonzales", "san-marcos"],
      ["marathon-gadwall-3bed-2bath-double-wide", "marathon-abilene-2bed-1bath-single-wide", "marathon-redhead-3bed-2bath-double-wide"]),
     ("gonzales", "Gonzales", "Gonzales", "small-town",
      "Mobile homes for sale in Gonzales, TX and Gonzales County. Family-owned manufactured home dealer with honest, no-pressure financing. Free quote today.",
      '/homes/the-coleman/Coleman-Gallery-1.jpg', "Manufactured home exterior near Gonzales, TX",
      '/homes/the-brewster/Brewster-Body-1.jpg', "Double wide manufactured home available for delivery near Gonzales, TX",
-     ["luling", "seguin", "cuero", "yoakum"],
+     ["luling", "", "cuero", "yoakum"],
      ["marathon-coleman-3bed-2bath-double-wide", "marathon-conroe-2bed-2bath-single-wide", "marathon-kendall-3bed-2bath-double-wide"]),
     ("floresville", "Floresville", "Wilson", "small-town",
      "Mobile homes for sale in Floresville, TX and Wilson County. New manufactured homes with honest, no-pressure financing — get your free quote from us today.",
      '/homes/the-coleman/Coleman-Gallery-1.jpg', "Manufactured home exterior near Floresville, TX",
      '/homes/the-chapman/Chapman-Hero.jpg', "Double wide manufactured home available for delivery near Floresville, TX",
-     ["pleasanton", "seguin", "karnes-city", "san-antonio"],
+     ["pleasanton", "", "karnes-city", "san-antonio"],
      ["marathon-spoonbill-3bed-2bath-single-wide", "fleetwood-pronghorn-4bed-2bath-double-wide", "marathon-ranger-2bed-1bath-single-wide"]),
     ("smithville", "Smithville", "Bastrop", "small-town",
      "Mobile homes for sale in Smithville, TX and Bastrop County. New manufactured homes with honest, no-pressure financing — get your free quote from us today.",
@@ -679,7 +679,7 @@ CITIES = [
      ['hondo', 'castroville', 'bandera', 'devine'],
      ["jasper-4bed-2bath-double-wide", "jade-3bed-2bath-single-wide", "2876-5bed-3bath-double-wide"]),
     ("pearsall", "Pearsall", "Frio", "small-town",
-     'Shopping mobile homes in Pearsall, TX? Texas Homes Direct delivers new manufactured homes across Frio County with no-pressure financing. Free quote.',
+     'Shopping mobile homes in Pearsall, TX? Texas Mobile Home Co delivers new manufactured homes across Frio County with no-pressure financing. Free quote.',
      '/homes/the-mallard/213CCA81-EDC0-4C8C-8804-8B2ACE3E4731.jpg.jpeg', 'Black double wide manufactured home with wood steps on cleared land near Pearsall, TX',
      '/homes/the-javelina/hero.jpg', 'Single wide manufactured home with agave and limestone landscaping, available for Frio County buyers',
      ['devine', 'pleasanton', 'hondo', 'uvalde'],
@@ -721,7 +721,7 @@ CITIES = [
      ['hamilton', 'brownwood', 'stephenville', 'goldthwaite'],
      ["jasper-4bed-2bath-double-wide", "marathon-jackson-1bed-1bath-park-model", "fleetwood-javelina-1bed-1bath-single-wide"]),
     ("stephenville", "Stephenville", "Erath", "small-town",
-     'Mobile homes for sale in Stephenville, TX and Erath County. Browse new manufactured home floor plans online, then get a firm quote. No pressure.',
+     'Mobile homes for sale in Stephenville, TX and Erath County. Browse new manufactured home floor plans, then get a firm quote. No pressure.',
      '/homes/the-widgeon/2-Stonewall.jpg.jpeg', 'Double wide manufactured home with a lit front walkway at sunset near Stephenville, TX',
      '/homes/the-spoonbill/Spoonbill-Hero.jpg', 'Gray single wide manufactured home with a covered entry under live oaks, available for Erath County buyers',
      ['granbury', 'comanche', 'hamilton', 'weatherford'],
@@ -811,7 +811,7 @@ CITIES = [
      ['groesbeck', 'cameron', 'mexia', 'waco'],
      ["marathon-mallard-4bed-2bath-double-wide", "marathon-longview-3bed-2bath-single-wide", "2876-5bed-3bath-double-wide"]),
     ("gilmer", "Gilmer", "Upshur", "small-town",
-     'Mobile homes for sale in Gilmer, TX and Upshur County. Tour manufactured home floor plans online, then get a firm quote and honest financing.',
+     'Mobile homes for sale in Gilmer, TX and Upshur County. Tour manufactured home floor plans, then get a firm quote and honest financing.',
      '/homes/the-pronghorn/Image.jpeg', 'White double wide mobile home with black trim and a planted front yard near Gilmer, TX',
      '/homes/the-javelina/hero.jpg', 'Single wide manufactured home with agave and limestone landscaping, available for Upshur County buyers',
      ['longview', 'kilgore', 'gladewater', 'mount-pleasant'],
@@ -860,7 +860,7 @@ CITIES = [
      ['canyon', 'tulia', 'amarillo'],
      ["livingston-texas-3-bed-2-bath-single-wide", "chandler-texas-4-bed-2-bath-double-wide", "jacksonville-texas-2-bed-2-bath-single-wide"]),
     ("canyon", "Canyon", "Randall", "small-town",
-     'Mobile homes for sale in Canyon, TX and Randall County. Tour manufactured home floor plans online, then get a firm quote. No pressure.',
+     'Mobile homes for sale in Canyon, TX and Randall County. Tour manufactured home floor plans, then get a firm quote. No pressure.',
      '/homes/the-spoonbill/Spoonbill-Hero.jpg', 'Gray single wide manufactured home with a covered entry under live oaks near Canyon, TX',
      '/homes/the-pronghorn/Image.jpeg', 'White double wide mobile home with black trim and a planted front yard, available for Randall County buyers',
      ['amarillo', 'hereford', 'tulia'],
@@ -984,7 +984,7 @@ CITIES = [
 CITY_COPY = {
     # ─── Batch 3: Brazos Valley / Coastal Bend / Bell County corridor ───
     "columbus": {
-        "intro": "Columbus sits right on I-10, which means Texas Homes Direct can reach a Colorado County property from either the Houston side or the San Antonio side without a detour — delivery logistics that don't depend on which direction you're coming from.",
+        "intro": "Columbus sits right on I-10, which means Texas Mobile Home Co can reach a Colorado County property from either the Houston side or the San Antonio side without a detour — delivery logistics that don't depend on which direction you're coming from.",
         "buying": [
             "That two-direction access matters when a Columbus-area buyer is on a tighter schedule than most — there's no single choke point our trucks have to route through.",
             "Compared to site-built construction, a HUD-code manufactured home still runs meaningfully less for a Colorado County family, without a drop in construction quality.",
@@ -1015,7 +1015,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "sealy": {
-        "intro": "A lot of Sealy-area buyers have never actually seen how a manufactured home gets built, so Texas Homes Direct walks through the HUD code construction process in plain terms — what's inspected, when, and why it matters for a home you'll own for decades.",
+        "intro": "A lot of Sealy-area buyers have never actually seen how a manufactured home gets built, so Texas Mobile Home Co walks through the HUD code construction process in plain terms — what's inspected, when, and why it matters for a home you'll own for decades.",
         "buying": [
             "Every home is built to the same federal HUD code and passes factory inspection before it ships to an Austin County address — the same standard whether it's headed to Sealy or anywhere else in Texas.",
             "Understanding what that construction standard actually covers helps a Sealy-area buyer compare a manufactured home honestly against a site-built house, instead of guessing at the difference.",
@@ -1108,7 +1108,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "caldwell": {
-        "intro": "A good share of Caldwell-area land has been passed down through Burleson County families for a generation or more, and Texas Homes Direct treats that kind of property differently — not as a blank lot, but as land with its own history and its own quirks.",
+        "intro": "A good share of Caldwell-area land has been passed down through Burleson County families for a generation or more, and Texas Mobile Home Co treats that kind of property differently — not as a blank lot, but as land with its own history and its own quirks.",
         "buying": [
             "Family land near Caldwell sometimes comes with an old well, a partial fence line, or a structure that's been there for decades — we work around what's actually there instead of assuming a clean slate.",
             "A manufactured home built to current HUD code still costs meaningfully less than site-built construction, whether the land under it has been in the family for one year or fifty.",
@@ -1139,7 +1139,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "cameron": {
-        "intro": "Cameron-area families outgrowing a starter home usually need one thing above all: another bedroom, or two, without starting the whole search over. Texas Homes Direct carries floor plans built for exactly that kind of growth.",
+        "intro": "Cameron-area families outgrowing a starter home usually need one thing above all: another bedroom, or two, without starting the whole search over. Texas Mobile Home Co carries floor plans built for exactly that kind of growth.",
         "buying": [
             "A four-bedroom double wide gives a growing Milam County household real separation between bedrooms, not just more square footage crammed into the same layout.",
             "Moving up in floor plan doesn't mean a different financing process — a larger home near Cameron is quoted and financed the same straightforward way as a smaller one.",
@@ -1170,7 +1170,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "rockdale": {
-        "intro": "An older mobile home and a new HUD-code manufactured home don't run the same utility bill, and that gap is part of what brings a lot of Rockdale-area families to Texas Homes Direct in the first place.",
+        "intro": "An older mobile home and a new HUD-code manufactured home don't run the same utility bill, and that gap is part of what brings a lot of Rockdale-area families to Texas Mobile Home Co in the first place.",
         "buying": [
             "Current HUD code requires meaningfully better insulation and construction standards than older mobile homes were built to, which shows up directly in what a Milam County family pays to heat and cool their home.",
             "A new manufactured home near Rockdale still costs less upfront than comparable site-built construction, on top of the ongoing efficiency difference.",
@@ -1218,7 +1218,7 @@ CITY_COPY = {
         "faq": [
             {
                 "q": "Who do I talk to about financing near Taylor?",
-                "a": "Call Texas Homes Direct at (830) 381-1309 or send a request through our contact form, and we'll go over financing for your Williamson County purchase.",
+                "a": "Call Texas Mobile Home Co at (830) 381-1309 or send a request through our contact form, and we'll go over financing for your Williamson County purchase.",
             },
             {
                 "q": "Does Williamson County land need to be settled before we start?",
@@ -1232,7 +1232,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "georgetown": {
-        "intro": "A single-level floor plan with no stairs to manage is usually what brings a Georgetown-area buyer looking to downsize to Texas Homes Direct — less house to maintain, without giving up real living space.",
+        "intro": "A single-level floor plan with no stairs to manage is usually what brings a Georgetown-area buyer looking to downsize to Texas Mobile Home Co — less house to maintain, without giving up real living space.",
         "buying": [
             "A smaller single wide keeps upkeep simple for a Georgetown-area buyer who doesn't need the extra bedrooms anymore, while still meeting the same HUD construction standard as any other home we sell.",
             "Downsizing doesn't mean downgrading — every floor plan we offer near Georgetown, large or small, passes the same factory inspection before it ships.",
@@ -1325,7 +1325,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "yorktown": {
-        "intro": "A number of Yorktown-area buyers come to Texas Homes Direct after being told no somewhere else, and that's usually where the real conversation starts — a second look, not a repeat of the first rejection.",
+        "intro": "A number of Yorktown-area buyers come to Texas Mobile Home Co after being told no somewhere else, and that's usually where the real conversation starts — a second look, not a repeat of the first rejection.",
         "buying": [
             "Between financing directly and working with outside public and private lenders, a DeWitt County buyer who's been turned down before often still has a workable path with us.",
             "A DeWitt County family ends up paying noticeably less for a HUD-code manufactured home than for site-built construction, whatever the financing search has looked like so far.",
@@ -1356,7 +1356,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "goliad": {
-        "intro": "Goliad is one of the oldest towns in Texas, and the pace of a conversation with Texas Homes Direct matches that a little — no rush, no script, just an actual conversation about what a Goliad County family needs.",
+        "intro": "Goliad is one of the oldest towns in Texas, and the pace of a conversation with Texas Mobile Home Co matches that a little — no rush, no script, just an actual conversation about what a Goliad County family needs.",
         "buying": [
             "That unhurried approach matters most when a Goliad-area buyer has specific questions about their property or their timeline — a scripted answer doesn't hold up to real questions.",
             "Site-built construction runs well ahead of a comparable HUD-code manufactured home in cost, historic setting or not.",
@@ -1387,7 +1387,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "karnes-city": {
-        "intro": "A fair number of Karnes City-area buyers are new to the area entirely — relocating for work, for family, or just a fresh start — and don't have the local context a longtime resident would. Texas Homes Direct fills in that gap without making you feel behind.",
+        "intro": "A fair number of Karnes City-area buyers are new to the area entirely — relocating for work, for family, or just a fresh start — and don't have the local context a longtime resident would. Texas Mobile Home Co fills in that gap without making you feel behind.",
         "buying": [
             "We walk a new-to-the-area Karnes County buyer through the same process as anyone else, just with a little more explanation along the way about how things work locally.",
             "New to the area or not, a HUD-code manufactured home still gets a Karnes County family into a new home for meaningfully less than building from scratch.",
@@ -1418,7 +1418,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "kenedy": {
-        "intro": "A Kenedy-area buyer doesn't have to wait until their land purchase closes to lock in a home price with Texas Homes Direct — the two don't have to move in lockstep.",
+        "intro": "A Kenedy-area buyer doesn't have to wait until their land purchase closes to lock in a home price with Texas Mobile Home Co — the two don't have to move in lockstep.",
         "buying": [
             "Locking in a floor plan and price while a Karnes County land deal is still in progress gives a buyer one less variable to manage during closing.",
             "A HUD-code manufactured home puts a Karnes County family into a new home for noticeably less than site-built construction, whether your land deal has closed yet or not.",
@@ -1480,7 +1480,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "refugio": {
-        "intro": "Selling a current home while buying a new manufactured one is its own kind of logistics puzzle, and Texas Homes Direct works with Refugio-area buyers managing exactly that — two moving pieces, one plan.",
+        "intro": "Selling a current home while buying a new manufactured one is its own kind of logistics puzzle, and Texas Mobile Home Co works with Refugio-area buyers managing exactly that — two moving pieces, one plan.",
         "buying": [
             "We can lock in a floor plan and financing for a Refugio County buyer while a current home sale is still working through closing, so neither piece holds up the other.",
             "Mid-transition or fully settled, a HUD-code manufactured home still puts a Refugio County family into a new home for noticeably less than building new.",
@@ -1511,7 +1511,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "sinton": {
-        "intro": "San Patricio County stretches across a fair amount of ground, and Texas Homes Direct covers all of it from Sinton out to the smaller communities around it — delivery coverage that doesn't stop at the town line.",
+        "intro": "San Patricio County stretches across a fair amount of ground, and Texas Mobile Home Co covers all of it from Sinton out to the smaller communities around it — delivery coverage that doesn't stop at the town line.",
         "buying": [
             "Whether a Sinton-area buyer is close to town or out toward the county line, the same team and the same process apply — nothing changes based on distance within the county.",
             "No matter where in San Patricio County it's headed, a HUD-code manufactured home runs meaningfully under the cost of comparable site-built construction.",
@@ -1604,7 +1604,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "killeen": {
-        "intro": "With Fort Cavazos right next door, a lot of Killeen-area buyers are relocating on military orders, and Texas Homes Direct works with that reality directly — financing and timelines that account for a move you didn't fully control the timing of.",
+        "intro": "With Fort Cavazos right next door, a lot of Killeen-area buyers are relocating on military orders, and Texas Mobile Home Co works with that reality directly — financing and timelines that account for a move you didn't fully control the timing of.",
         "buying": [
             "A military family relocating to Bell County often has less lead time than a typical buyer, and we adjust the process to fit that reality rather than expecting you to fit ours.",
             "On orders or settled locally, a HUD-code manufactured home gets a Bell County family into a new home for noticeably less than comparable site-built construction.",
@@ -1666,7 +1666,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "belton": {
-        "intro": "Belton Lake draws a specific kind of buyer to the area — people looking for acreage near the water for a second property or a full-time home, not just an in-town lot. Texas Homes Direct works with exactly that kind of Bell County property.",
+        "intro": "Belton Lake draws a specific kind of buyer to the area — people looking for acreage near the water for a second property or a full-time home, not just an in-town lot. Texas Mobile Home Co works with exactly that kind of Bell County property.",
         "buying": [
             "Lake-adjacent acreage near Belton often has different access and utility conditions than an in-town lot, and we scope each site individually rather than assuming a standard package.",
             "Waterfront acreage or an in-town lot, a HUD-code manufactured home still runs meaningfully under the cost of comparable site-built construction near Belton.",
@@ -1697,7 +1697,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "temple": {
-        "intro": "Temple's medical center draws staff relocating from all over, and a fair number of them end up comparing a manufactured home against a new subdivision house before deciding — Texas Homes Direct lays out that comparison honestly.",
+        "intro": "Temple's medical center draws staff relocating from all over, and a fair number of them end up comparing a manufactured home against a new subdivision house before deciding — Texas Mobile Home Co lays out that comparison honestly.",
         "buying": [
             "A manufactured home built to current HUD code costs meaningfully less than a comparable new subdivision house near Temple, without stepping down in construction quality.",
             "Relocating for work doesn't have to mean rushing the decision — a Temple-area buyer gets the same unhurried comparison whether they're moving in a month or deciding a year out.",
@@ -1728,7 +1728,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "hamilton": {
-        "intro": "Hamilton County is one of the smaller counties Texas Homes Direct serves, and that doesn't change how much attention a Hamilton-area buyer gets — the same process, the same care, regardless of county size.",
+        "intro": "Hamilton County is one of the smaller counties Texas Mobile Home Co serves, and that doesn't change how much attention a Hamilton-area buyer gets — the same process, the same care, regardless of county size.",
         "buying": [
             "A smaller county doesn't mean fewer options for a Hamilton-area buyer — the same full range of floor plans and financing paths apply here as anywhere else we deliver.",
             "Small county or not, a HUD-code manufactured home still costs a Hamilton County family noticeably less than comparable site-built construction.",
@@ -1760,9 +1760,9 @@ CITY_COPY = {
     },
 
     "austin": {
-        "intro": "Austin-area families looking at manufactured homes usually want the same thing: a real price, a clear financing picture, and someone who won't disappear once the paperwork starts. Texas Homes Direct works with buyers throughout Travis County on new single wide and double wide homes, with financing built around what you can actually afford.",
+        "intro": "Austin-area families looking at manufactured homes usually want the same thing: a real price, a clear financing picture, and someone who won't disappear once the paperwork starts. Texas Mobile Home Co works with buyers throughout Travis County on new single wide and double wide homes, with financing built around what you can actually afford.",
         "buying": [
-            "A manufactured home costs meaningfully less than a comparable site-built house in the Austin area, without giving up HUD-code construction quality. Texas Homes Direct prices every home clearly upfront, so you're comparing real numbers instead of guessing.",
+            "A manufactured home costs meaningfully less than a comparable site-built house in the Austin area, without giving up HUD-code construction quality. Texas Mobile Home Co prices every home clearly upfront, so you're comparing real numbers instead of guessing.",
             "Travis County has room for a manufactured home whether you're placing it on family land, your own land, or a lot you're purchasing separately. We'll walk you through what your specific site needs before you commit to anything.",
         ],
         "pricingExplainer": [
@@ -1787,33 +1787,8 @@ CITY_COPY = {
             },
 ],
     },
-    "seguin": {
-        "intro": "A Guadalupe County buyer working with Texas Homes Direct deals with the same person from the first phone call through delivery — not a rotating cast of sales reps and a separate service department for setup.",
-        "buying": [
-            "That continuity matters most when something needs clarifying halfway through: a Seguin-area buyer isn't stuck explaining their situation over again to someone new every time they call.",
-            "Guadalupe County land conditions differ enough — some lots already have utilities, some don't — that we walk each site individually rather than quoting a standard package sight unseen.",
-        ],
-        "gettingStarted": [
-            "Two things come up on a first call near Seguin: where the home is actually going, and who you'll be talking to about it going forward.",
-            "Guadalupe County land shows up in every condition — utilities ready, or nothing run yet — and whichever describes yours, the same person stays on your purchase through delivery and setup, not a different department at each stage.",
-        ],
-        "pricingExplainer": [
-            'One quote, one number, no revisions — a Seguin-area buyer sees the complete cash price for the home before deciding anything, itemized above.',
-            "Utility hookup costs are the exception, simply because no two Guadalupe County properties sit the same way. We give a phone estimate to start and follow it with a contractor's exact bid once they've walked the land.",
-        ],
-        "localProof": "Guadalupe County families we've worked with have stayed in touch with the same point of contact from their first call through the day their home was set.",
-        "faq": [
-{"q": "Will I be working with different people at different stages of the process?",
-             "a": "No — one point of contact handles your Seguin-area purchase from the first conversation through setup, rather than passing you between departments."},
-{"q": "Before we talk floor plans, do I need Guadalupe County land?",
-             "a": "No. Some buyers already have a site, some are still shopping for one, and some are working with family property — we work with any of those starting points."},
-{"q": "How different is a single wide from a double wide, really?",
-             "a": "A single wide is one section and costs less upfront; a double wide is built from two joined sections and gives you meaningfully more space."},
-],
-        "lastModified": "2026-09-18",
-    },
     "waco": {
-        "intro": "If you're pricing out a manufactured home in the Waco area, the numbers usually make more sense than you'd expect compared to a traditional build. Texas Homes Direct works with McLennan County families on single wide and double wide homes with financing that's explained upfront, not buried in fine print.",
+        "intro": "If you're pricing out a manufactured home in the Waco area, the numbers usually make more sense than you'd expect compared to a traditional build. Texas Mobile Home Co works with McLennan County families on single wide and double wide homes with financing that's explained upfront, not buried in fine print.",
         "buying": [
             "McLennan County permitting and setup requirements aren't identical to every other county in Texas, and that's fine — it's our job to sort out, not yours. We coordinate the paperwork so you're not stuck chasing offices on your own.",
             "A double wide gives a Waco-area family more bedrooms and living space than a single wide, built from two sections joined on-site. A single wide costs less and sets up more simply. We'll help you weigh which one actually fits your household.",
@@ -1843,10 +1818,10 @@ CITY_COPY = {
 ],
     },
     "tyler": {
-        "intro": "Tyler-area buyers looking at manufactured homes often start with the same question: what's this actually going to cost each month? Texas Homes Direct gives Smith County families a real answer early, along with financing options that don't require guesswork.",
+        "intro": "Tyler-area buyers looking at manufactured homes often start with the same question: what's this actually going to cost each month? Texas Mobile Home Co gives Smith County families a real answer early, along with financing options that don't require guesswork.",
         "buying": [
             "Smith County families looking at the numbers usually find a manufactured home comes in well under what a comparable site-built house would cost, while still meeting the same HUD construction standards.",
-            "Some buyers already have utilities in place on their land; others are starting from scratch. Texas Homes Direct scopes the actual setup work your property needs rather than quoting a generic package that may not apply.",
+            "Some buyers already have utilities in place on their land; others are starting from scratch. Texas Mobile Home Co scopes the actual setup work your property needs rather than quoting a generic package that may not apply.",
         ],
         "pricingExplainer": [
             "The real monthly number a Tyler-area buyer gets upfront stays real all the way through closing — everything itemized above is already in it, nothing tacked on later.",
@@ -1859,7 +1834,7 @@ CITY_COPY = {
         "localProof": "We've set up both single wide and double wide homes for Smith County families, sized to fit each buyer's lot and budget rather than a one-size-fits-all approach.",
         "faq": [
 {"q": "Do I need to already own land?",
-             "a": "No. Whether it's family land, land you already own, or a lot you're purchasing separately, Texas Homes Direct can work with your situation."},
+             "a": "No. Whether it's family land, land you already own, or a lot you're purchasing separately, Texas Mobile Home Co can work with your situation."},
 {"q": "Can I see photos of available homes before deciding?",
              "a": "Yes — reach out and we'll go over photos and floor plans for homes that fit what you're looking for, so you know what you're getting before you commit."},
 {"q": "Do you sell used homes, or only new ones?",
@@ -1871,9 +1846,9 @@ CITY_COPY = {
 ],
     },
     "el-paso": {
-        "intro": "El Paso families exploring manufactured homes deal with a market that works a little differently than the rest of Texas, but the basics of getting a fair price and honest financing don't change. Texas Homes Direct works directly with El Paso County buyers on both single wide and double wide homes.",
+        "intro": "El Paso families exploring manufactured homes deal with a market that works a little differently than the rest of Texas, but the basics of getting a fair price and honest financing don't change. Texas Mobile Home Co works directly with El Paso County buyers on both single wide and double wide homes.",
         "buying": [
-            "Texas Homes Direct finances directly, and also works with a mix of public and private lenders — so buyers with less-than-perfect credit still typically have a path forward.",
+            "Texas Mobile Home Co finances directly, and also works with a mix of public and private lenders — so buyers with less-than-perfect credit still typically have a path forward.",
             "Some El Paso County buyers already know exactly where their home will go — family land, land they already own, or a lot they're purchasing separately — and some are still deciding. Either way, we'll go over what the specific site requires.",
         ],
         "pricingExplainer": [
@@ -1899,7 +1874,7 @@ CITY_COPY = {
 ],
     },
     "san-antonio": {
-        "intro": "Buying a manufactured home in San Antonio shouldn't feel like a negotiation game. Texas Homes Direct gives Bexar County buyers a real price upfront and financing that's explained plainly, whether you're looking at a single wide or a double wide.",
+        "intro": "Buying a manufactured home in San Antonio shouldn't feel like a negotiation game. Texas Mobile Home Co gives Bexar County buyers a real price upfront and financing that's explained plainly, whether you're looking at a single wide or a double wide.",
         "buying": [
             "A manufactured home built to current HUD code gets a Bexar County family into a new home for meaningfully less than comparable site-built construction, without sacrificing quality standards.",
             "Double wide homes arrive in two sections that are joined and finished on-site — a bigger undertaking than a single wide, but one our crews manage as part of your purchase. Either option is financed the same way.",
@@ -1931,9 +1906,9 @@ CITY_COPY = {
 ],
     },
     "laredo": {
-        "intro": "Webb County families looking at manufactured homes want two things upfront: an honest price and financing that makes sense for their budget. That's the whole approach at Texas Homes Direct — no runaround, no pressure, just real numbers for Laredo-area buyers.",
+        "intro": "Webb County families looking at manufactured homes want two things upfront: an honest price and financing that makes sense for their budget. That's the whole approach at Texas Mobile Home Co — no runaround, no pressure, just real numbers for Laredo-area buyers.",
         "buying": [
-            "Permitting and setup work differently from one Texas county to the next, and most buyers don't have the time to learn Webb County's specific process. Texas Homes Direct handles that coordination so you're not tracking down paperwork on your own.",
+            "Permitting and setup work differently from one Texas county to the next, and most buyers don't have the time to learn Webb County's specific process. Texas Mobile Home Co handles that coordination so you're not tracking down paperwork on your own.",
             "A single wide keeps your entry cost lower and your setup simpler; a double wide gives a growing Laredo family more bedrooms and square footage. Both are financed the same way, and we'll help you figure out which one fits.",
         ],
         "pricingExplainer": [
@@ -1947,7 +1922,7 @@ CITY_COPY = {
         "localProof": "Families across Webb County have worked with us on both single wide and double wide homes, matched to their lot size and monthly budget.",
         "faq": [
 {"q": "Can I get approved with less-than-perfect credit?",
-             "a": "Often, yes. Texas Homes Direct finances directly and also works with several outside lenders, which opens up options for buyers who wouldn't qualify through a single bank."},
+             "a": "Often, yes. Texas Mobile Home Co finances directly and also works with several outside lenders, which opens up options for buyers who wouldn't qualify through a single bank."},
 {"q": "Do I have to own land already?",
              "a": "No — some buyers already have land, some are buying a lot separately, and some are working with family property. Let us know where things stand and we'll go from there."},
 {"q": "Is delivery guaranteed anywhere in Webb County?",
@@ -1959,10 +1934,10 @@ CITY_COPY = {
 ],
     },
     "mcallen": {
-        "intro": "Manufactured homes give a lot of Rio Grande Valley families a realistic path to ownership that a traditional build often can't match on price. Texas Homes Direct works with Hidalgo County buyers directly, with financing explained in plain terms from the start.",
+        "intro": "Manufactured homes give a lot of Rio Grande Valley families a realistic path to ownership that a traditional build often can't match on price. Texas Mobile Home Co works with Hidalgo County buyers directly, with financing explained in plain terms from the start.",
         "buying": [
             'We quote setup up front, not as a surprise bill after delivery. If you finance, utility connections, the pad, underpinning, and skirting can be rolled into the same loan for McAllen-area buyers.',
-            "Whether you're working with land you already own in Hidalgo County, a lot you're buying separately, or family property, Texas Homes Direct can walk you through what your specific site will need.",
+            "Whether you're working with land you already own in Hidalgo County, a lot you're buying separately, or family property, Texas Mobile Home Co can walk you through what your specific site will need.",
         ],
         "pricingExplainer": [
             "Beyond the home itself, the rest of a McAllen-area quote is just as fixed — tax, title, license, and appliances are all itemized above and locked in with the number you're given.",
@@ -1989,9 +1964,9 @@ CITY_COPY = {
 ],
     },
     "victoria": {
-        "intro": "Victoria County has plenty of families deciding between a manufactured home and a traditional build, and cost is usually the deciding factor. Texas Homes Direct lays out real numbers early so you're not guessing at what a home in Victoria will actually run.",
+        "intro": "Victoria County has plenty of families deciding between a manufactured home and a traditional build, and cost is usually the deciding factor. Texas Mobile Home Co lays out real numbers early so you're not guessing at what a home in Victoria will actually run.",
         "buying": [
-            "A manufactured home built to current HUD code costs noticeably less than comparable site-built construction, without giving up on quality. Texas Homes Direct prices every home clearly so you can compare it honestly against other options.",
+            "A manufactured home built to current HUD code costs noticeably less than comparable site-built construction, without giving up on quality. Texas Mobile Home Co prices every home clearly so you can compare it honestly against other options.",
             "Some Victoria-area buyers already have a well, septic, and electric on their land; others are starting from raw ground. Either way, we scope the actual setup work your property needs rather than a one-size-fits-all package.",
         ],
         "pricingExplainer": [
@@ -2019,9 +1994,9 @@ CITY_COPY = {
 ],
     },
     "alice": {
-        "intro": "Alice-area families weighing a manufactured home against a traditional build usually start with one question: what's the real monthly cost? Texas Homes Direct answers that directly for Jim Wells County buyers, without a sales pitch attached.",
+        "intro": "Alice-area families weighing a manufactured home against a traditional build usually start with one question: what's the real monthly cost? Texas Mobile Home Co answers that directly for Jim Wells County buyers, without a sales pitch attached.",
         "buying": [
-            "There's more than one way to approach the land question in Jim Wells County — family property, land already owned, or a lot purchased separately all work with Texas Homes Direct. What matters is knowing what the specific site needs, which we'll cover once we know where things stand.",
+            "There's more than one way to approach the land question in Jim Wells County — family property, land already owned, or a lot purchased separately all work with Texas Mobile Home Co. What matters is knowing what the specific site needs, which we'll cover once we know where things stand.",
             "A single wide is a practical starting point for a smaller lot or tighter budget; a double wide suits a family that needs more room. Financing and setup work the same either way — it comes down to what fits your situation.",
         ],
         "pricingExplainer": [
@@ -2047,7 +2022,7 @@ CITY_COPY = {
 ],
     },
     "pleasanton": {
-        "intro": "You don't have to commit to anything to see what's available near Pleasanton. Texas Homes Direct will send real photos and floor plans for any model you're curious about, no pressure to decide on the spot.",
+        "intro": "You don't have to commit to anything to see what's available near Pleasanton. Texas Mobile Home Co will send real photos and floor plans for any model you're curious about, no pressure to decide on the spot.",
         "buying": [
             "Browsing at your own pace matters more with a purchase this size. An Atascosa County buyer can compare floor plans over a few days rather than a single conversation.",
             "For an Atascosa County family, going the HUD-code manufactured route instead of site-built construction usually means a noticeably smaller number at closing.",
@@ -2057,7 +2032,7 @@ CITY_COPY = {
             "Whenever you're ready to talk specifics, Atascosa County land comes up next: a lot already picked, family property, or nothing settled yet are all fine places to be at that point.",
         ],
         "pricingExplainer": [
-            "Once you've picked a floor plan, the number Texas Homes Direct quotes a Pleasanton-area buyer is complete — everything itemized above is already in it.",
+            "Once you've picked a floor plan, the number Texas Mobile Home Co quotes a Pleasanton-area buyer is complete — everything itemized above is already in it.",
             "We won't pretend to know your exact utility cost from a phone call \u2014 Atascosa County lots vary too much for that. What we can do is give a starting estimate right away, then send a contractor out to turn that into a firm bid follows from a contractor who's actually walked the land.",
         ],
         "localProof": "We've sent photos and floor plans to Atascosa County buyers who were still deciding, with no expectation they'd commit on the spot.",
@@ -2072,9 +2047,9 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "amarillo": {
-        "intro": "A manufactured home is one of the more realistic paths to ownership for Amarillo-area families, especially compared to the cost of building from scratch. Texas Homes Direct works directly with Potter County buyers on financing that's explained clearly from day one.",
+        "intro": "A manufactured home is one of the more realistic paths to ownership for Amarillo-area families, especially compared to the cost of building from scratch. Texas Mobile Home Co works directly with Potter County buyers on financing that's explained clearly from day one.",
         "buying": [
-            "Some Potter County buyers already have land ready to go; others are still working that part out. Texas Homes Direct works with buyers at either stage and is upfront about what each path involves.",
+            "Some Potter County buyers already have land ready to go; others are still working that part out. Texas Mobile Home Co works with buyers at either stage and is upfront about what each path involves.",
             "We finance directly, and we also work with outside public and private lenders — so most Amarillo-area buyers find a workable path regardless of their credit situation.",
         ],
         "pricingExplainer": [
@@ -2102,10 +2077,10 @@ CITY_COPY = {
 ],
     },
     "lubbock": {
-        "intro": "Lubbock County families comparing a manufactured home to a traditional build usually find the numbers make the decision easier than expected. Texas Homes Direct gives straight answers on both cost and financing before you commit to anything.",
+        "intro": "Lubbock County families comparing a manufactured home to a traditional build usually find the numbers make the decision easier than expected. Texas Mobile Home Co gives straight answers on both cost and financing before you commit to anything.",
         "buying": [
-            "Whether a home ends up on family land, land already owned, or a newly purchased lot, Lubbock County buyers get the same thing from Texas Homes Direct: a clear walkthrough of what that specific site will need.",
-            "Permitting and setup requirements aren't identical everywhere in Texas, and most buyers have no reason to already know Lubbock County's process. That's what Texas Homes Direct handles, so you're not chasing down paperwork.",
+            "Whether a home ends up on family land, land already owned, or a newly purchased lot, Lubbock County buyers get the same thing from Texas Mobile Home Co: a clear walkthrough of what that specific site will need.",
+            "Permitting and setup requirements aren't identical everywhere in Texas, and most buyers have no reason to already know Lubbock County's process. That's what Texas Mobile Home Co handles, so you're not chasing down paperwork.",
         ],
         "pricingExplainer": [
             "Once you've seen a Lubbock County quote, that number is the number — everything itemized above is already accounted for, no revisions later.",
@@ -2132,7 +2107,7 @@ CITY_COPY = {
 ],
     },
     "corpus-christi": {
-        "intro": "Corpus Christi-area families exploring manufactured homes want a price they can actually trust and financing that's explained plainly. That's the entire approach at Texas Homes Direct for Nueces County buyers — no games, no pressure.",
+        "intro": "Corpus Christi-area families exploring manufactured homes want a price they can actually trust and financing that's explained plainly. That's the entire approach at Texas Mobile Home Co for Nueces County buyers — no games, no pressure.",
         "buying": [
             "For a lot of Nueces County families, the appeal starts with the price gap between a manufactured home and building from the ground up — often a significant difference, without stepping down in construction quality since every home meets current HUD code.",
             "You can review photos and floor plans for available homes before committing to anything. We'd rather you know exactly what you're choosing than decide based on a sales pitch.",
@@ -2148,7 +2123,7 @@ CITY_COPY = {
         "localProof": "Nueces County buyers we've worked with have chosen everything from compact single-section homes to larger double wide layouts, depending on the lot and the budget.",
         "faq": [
 {"q": "Is owning land a requirement before we talk?",
-             "a": "No — land ownership isn't a requirement to get started. Whether you're using family property, land you already hold, or a lot you plan to buy separately, Texas Homes Direct can work with it."},
+             "a": "No — land ownership isn't a requirement to get started. Whether you're using family property, land you already hold, or a lot you plan to buy separately, Texas Mobile Home Co can work with it."},
 {"q": "Is financing realistic if my credit isn't great?",
              "a": "Usually, yes. Between financing directly and working with outside public and private lenders, most buyers find a workable path."},
 {"q": "Can delivery reach the whole of Nueces County?",
@@ -2160,10 +2135,10 @@ CITY_COPY = {
 ],
     },
     "dallas": {
-        "intro": "DFW-area families pricing out a manufactured home often find it's a more realistic path to ownership than they assumed. Texas Homes Direct works directly with Dallas County buyers, with financing explained in plain terms from the first conversation.",
+        "intro": "DFW-area families pricing out a manufactured home often find it's a more realistic path to ownership than they assumed. Texas Mobile Home Co works directly with Dallas County buyers, with financing explained in plain terms from the first conversation.",
         "buying": [
             "Every home we sell is built to current HUD code and inspected at the factory before it ever ships — the same baseline standard no matter where in Texas it ends up, Dallas County included.",
-            "Some Dallas-area buyers already have utilities in place; others are starting from raw land. Either way, Texas Homes Direct scopes the setup work your property actually needs instead of a generic package.",
+            "Some Dallas-area buyers already have utilities in place; others are starting from raw land. Either way, Texas Mobile Home Co scopes the setup work your property actually needs instead of a generic package.",
         ],
         "pricingExplainer": [
             "A Dallas County quote doesn't move once it's in your hands — everything itemized above is already accounted for, whichever DFW suburb you're technically in.",
@@ -2188,10 +2163,10 @@ CITY_COPY = {
 ],
     },
     "houston": {
-        "intro": "Houston-area families looking into manufactured homes usually want the same two things: a real price and financing they can actually follow. Texas Homes Direct gives Harris County buyers both, without pressure to decide before you're ready.",
+        "intro": "Houston-area families looking into manufactured homes usually want the same two things: a real price and financing they can actually follow. Texas Mobile Home Co gives Harris County buyers both, without pressure to decide before you're ready.",
         "buying": [
             "A single wide can be a practical choice for a smaller lot or tighter budget, while a double wide suits a Houston-area family that needs more room. Financing and setup work the same either way.",
-            "Some Harris County buyers already have a well, septic, and electric in place; others are starting from raw land. Texas Homes Direct scopes the setup work your property actually needs rather than a generic package.",
+            "Some Harris County buyers already have a well, septic, and electric in place; others are starting from raw land. Texas Mobile Home Co scopes the setup work your property actually needs rather than a generic package.",
         ],
         "pricingExplainer": [
             "A Harris County quote holds steady from the day you see it — everything itemized above is already priced in, whichever part of the Houston area you're in.",
@@ -2204,7 +2179,7 @@ CITY_COPY = {
         "localProof": "Harris County families we've worked with span a wide range of lot sizes and budgets, choosing everything from compact single wides to larger double wide layouts.",
         "faq": [
 {"q": "Is a Harris County property required before financing starts?",
-             "a": "Land ownership isn't a prerequisite here. Texas Homes Direct works with buyers who already have a site, buyers still shopping for one, and buyers planning to use family property."},
+             "a": "Land ownership isn't a prerequisite here. Texas Mobile Home Co works with buyers who already have a site, buyers still shopping for one, and buyers planning to use family property."},
 {"q": "What happens after I pick a home?",
              "a": "From there, we take over — coordinating the build, getting it delivered to your site, and finishing the full setup — and you'll hear from us along the way instead of being left to wonder."},
             {
@@ -2218,17 +2193,17 @@ CITY_COPY = {
 ],
     },
     "san-saba": {
-        "intro": "There's no reason to rush a decision this size. San Saba County buyers looking at a manufactured home get time to compare floor plans, ask questions, and see real financing numbers from Texas Homes Direct before committing to anything.",
+        "intro": "There's no reason to rush a decision this size. San Saba County buyers looking at a manufactured home get time to compare floor plans, ask questions, and see real financing numbers from Texas Mobile Home Co before committing to anything.",
         "buying": [
             "Single wide and double wide options both come standard with current HUD-code construction — the difference is mostly about square footage and where your budget lands. We'll walk through both with you.",
-            "Placing a home on family property, land you've already purchased, or a lot you're buying separately are all workable paths in San Saba County. Texas Homes Direct scopes what your particular site calls for.",
+            "Placing a home on family property, land you've already purchased, or a lot you're buying separately are all workable paths in San Saba County. Texas Mobile Home Co scopes what your particular site calls for.",
         ],
         "gettingStarted": [
             "A San Saba County buyer's first conversation with us is unhurried on purpose — floor plans, financing numbers, and questions get real time before anything moves forward.",
             "Whenever you're ready, family property, a lot you've already purchased, and land you're still buying are all workable starting points, and we'll go from wherever you actually are.",
         ],
         "pricingExplainer": [
-            "Ask ten different manufactured home dealers what's included in their price and you'll get ten different answers. At Texas Homes Direct, the number we quote for a San Saba-area home already accounts for everything above — it's not a starting point for negotiation.",
+            "Ask ten different manufactured home dealers what's included in their price and you'll get ten different answers. At Texas Mobile Home Co, the number we quote for a San Saba-area home already accounts for everything above — it's not a starting point for negotiation.",
             "Utility costs are the one piece that can't be pinned down over the phone, because every San Saba County lot is different. We'll give a solid estimate first, then send our own contractor out to your property for an exact bid — one you see and approve before anything moves forward.",
         ],
         "localProof": "San Saba County has seen us deliver everything from compact starter homes to larger four-bedroom double wides, depending on what each family needed.",
@@ -2243,9 +2218,9 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "lampasas": {
-        "intro": "Every dollar in a Texas Homes Direct quote for a Lampasas County buyer is itemized upfront — the home, the setup, the financing terms. Nothing shows up as a surprise once you've already committed.",
+        "intro": "Every dollar in a Texas Mobile Home Co quote for a Lampasas County buyer is itemized upfront — the home, the setup, the financing terms. Nothing shows up as a surprise once you've already committed.",
         "buying": [
-            "Site work is one of the most misunderstood parts of buying a manufactured home. In Lampasas County, that means coordinating utility connections, the foundation pad, and permitting — work Texas Homes Direct manages so you don't have to learn it yourself.",
+            "Site work is one of the most misunderstood parts of buying a manufactured home. In Lampasas County, that means coordinating utility connections, the foundation pad, and permitting — work Texas Mobile Home Co manages so you don't have to learn it yourself.",
             "Down payment amounts shift depending on the lender and loan type, so there isn't one number that applies to every Lampasas-area buyer. We'll go over what actually applies to your situation.",
         ],
         "gettingStarted": [
@@ -2260,7 +2235,7 @@ CITY_COPY = {
         "faq": [
 {"q": "Is the site prep bundled into the sale price?",
              "a": "It is. Rather than treating utilities, the pad, and skirting as a separate project, we quote and finance them together with the home itself."},
-{"q": "How do I start a financing conversation with Texas Homes Direct?",
+{"q": "How do I start a financing conversation with Texas Mobile Home Co?",
              "a": "Call (830) 381-1309 or send a request through the contact form, and we'll go over what financing could look like before you decide anything."},
 {"q": "Does Lampasas County fall within your delivery area?",
              "a": "It does. Once we have your address, we'll map out exactly what delivery looks like for your property."},
@@ -2270,7 +2245,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "llano": {
-        "intro": "Some Llano County families already have land that's been in the family for years; others are starting from a blank slate. Texas Homes Direct works with both, walking through real costs before any decision gets made.",
+        "intro": "Some Llano County families already have land that's been in the family for years; others are starting from a blank slate. Texas Mobile Home Co works with both, walking through real costs before any decision gets made.",
         "buying": [
             "The main tradeoff between a single wide and a double wide comes down to lot size and household needs — one keeps your upfront cost lower, the other gives a growing family more room to spread out.",
             "Every Texas county handles manufactured home permitting a little differently, and that includes Llano County. Rather than leaving you to figure out the paperwork, our team manages that piece directly.",
@@ -2280,7 +2255,7 @@ CITY_COPY = {
             "From there, Llano County's own permitting process is something our team manages rather than something you're left to figure out — one less thing to research before you're ready to decide.",
         ],
         "pricingExplainer": [
-            "Comparison shopping only works if the numbers mean the same thing. When Texas Homes Direct quotes a Llano County buyer, that number already includes everything listed above, so there's nothing hidden to compare against later.",
+            "Comparison shopping only works if the numbers mean the same thing. When Texas Mobile Home Co quotes a Llano County buyer, that number already includes everything listed above, so there's nothing hidden to compare against later.",
             "Soil, well depth, distance to power — all of it varies lot to lot around Llano, so a phone-only utility number would just be a guess dressed up as a fact. We start with an estimate, then have a contractor inspect the property and hand you a number you can actually rely on.",
         ],
         "localProof": "Homes we've delivered in Llano County have ranged from single-section layouts to larger four-bedroom double wides.",
@@ -2295,17 +2270,17 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "goldthwaite": {
-        "intro": "Building a house from scratch in Mills County costs more than most families expect, which is part of why manufactured homes keep coming up in the conversation. Texas Homes Direct gives Goldthwaite-area buyers the real cost comparison, not a sales pitch.",
+        "intro": "Building a house from scratch in Mills County costs more than most families expect, which is part of why manufactured homes keep coming up in the conversation. Texas Mobile Home Co gives Goldthwaite-area buyers the real cost comparison, not a sales pitch.",
         "buying": [
             "New HUD-code construction doesn't mean a lower standard — it means the same modern building code applied at a lower price point than a comparable site-built home in Mills County.",
-            "Whatever stage you're at with land — already own it, still shopping, or working through family property — Texas Homes Direct can map out what your specific site will require before you commit to a floor plan.",
+            "Whatever stage you're at with land — already own it, still shopping, or working through family property — Texas Mobile Home Co can map out what your specific site will require before you commit to a floor plan.",
         ],
         "gettingStarted": [
             "Most Goldthwaite-area buyers start by asking how this actually stacks up against building from scratch in Mills County, and the honest cost comparison is genuinely where we begin.",
             "After that, it's the property — already owned, still being shopped for, or family land in progress — and we map out what your specific site requires before any floor plan gets chosen.",
         ],
         "pricingExplainer": [
-            "Some dealerships quote a base price and let the extras pile up afterward. Texas Homes Direct doesn't work that way for Goldthwaite-area buyers — the number above is the complete number, full stop.",
+            "Some dealerships quote a base price and let the extras pile up afterward. Texas Mobile Home Co doesn't work that way for Goldthwaite-area buyers — the number above is the complete number, full stop.",
             "Utilities work differently than the rest of the price, because they genuinely can't be set from a phone call alone. We give Mills County buyers a solid phone estimate to start, then send a contractor to the actual property for an exact bid before anything is final.",
         ],
         "localProof": "Mills County buyers we've worked with have picked everything from a one-bedroom starter layout up to a spacious double wide.",
@@ -2320,9 +2295,9 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "brady": {
-        "intro": "McCulloch County buyers aren't limited to one lending path with Texas Homes Direct. In-house financing, public loan programs, and private lenders are all on the table for a Brady-area purchase, which opens up more room for different credit situations.",
+        "intro": "McCulloch County buyers aren't limited to one lending path with Texas Mobile Home Co. In-house financing, public loan programs, and private lenders are all on the table for a Brady-area purchase, which opens up more room for different credit situations.",
         "buying": [
-            "Whether your land already has a well, septic, and electric in place or you're starting from bare ground, Texas Homes Direct scopes the actual work your site needs rather than quoting a one-size package.",
+            "Whether your land already has a well, septic, and electric in place or you're starting from bare ground, Texas Mobile Home Co scopes the actual work your site needs rather than quoting a one-size package.",
             "In-house financing is only one option — we also connect Brady-area buyers with a range of public and private lenders, which widens the path forward for buyers with varying credit profiles.",
         ],
         "gettingStarted": [
@@ -2330,7 +2305,7 @@ CITY_COPY = {
             "Once that's sorted, we get into the property — a well, septic, and electric already in place, or bare ground to start from — and scope the real work from there.",
         ],
         "pricingExplainer": [
-            "It's fair to be skeptical of a \"final\" price in this industry. For McCulloch County buyers, the number Texas Homes Direct quotes already has everything above folded in — there's no revised total waiting at closing.",
+            "It's fair to be skeptical of a \"final\" price in this industry. For McCulloch County buyers, the number Texas Mobile Home Co quotes already has everything above folded in — there's no revised total waiting at closing.",
             "We won't tell a McCulloch County buyer we know their exact utility cost without ever seeing the land — that's not a real number, it's a guess. Instead, a phone estimate comes first, followed by an on-site contractor bid you review before it's locked in.",
         ],
         "localProof": "McCulloch County has seen us deliver both single wide and double wide homes, matched to each family's lot size and budget.",
@@ -2347,7 +2322,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "mason": {
-        "intro": "Every home Texas Homes Direct sells passes factory inspection before it ever leaves the plant, built to the same HUD standard whether it's headed to Mason County or anywhere else in Texas. That consistency is part of what buyers are paying for.",
+        "intro": "Every home Texas Mobile Home Co sells passes factory inspection before it ever leaves the plant, built to the same HUD standard whether it's headed to Mason County or anywhere else in Texas. That consistency is part of what buyers are paying for.",
         "buying": [
             "A smaller lot or a tighter budget often points a Mason-area buyer toward a single wide; a larger household usually leans toward a double wide for the extra bedrooms. Financing works the same regardless of which one you choose.",
             "We're not limited to a single lending option — in-house financing, public loan programs, and private lenders are all on the table, which gives Mason County buyers more than one path to approval.",
@@ -2372,10 +2347,10 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "junction": {
-        "intro": "Ask what's actually included in a manufactured home purchase near Junction, and the answer from Texas Homes Direct is everything: the base pad, utility hookups, underpinning, and skirting — not just the home itself showing up on a truck.",
+        "intro": "Ask what's actually included in a manufactured home purchase near Junction, and the answer from Texas Mobile Home Co is everything: the base pad, utility hookups, underpinning, and skirting — not just the home itself showing up on a truck.",
         "buying": [
             "A manufactured home meeting current HUD code typically runs well under the cost of an equivalent site-built house near Junction — construction quality doesn't drop, but the price does.",
-            "Kimble County land comes in all shapes — family property, a lot already purchased, or one you're still shopping for. Texas Homes Direct adjusts the setup plan to whichever applies to you.",
+            "Kimble County land comes in all shapes — family property, a lot already purchased, or one you're still shopping for. Texas Mobile Home Co adjusts the setup plan to whichever applies to you.",
         ],
         "gettingStarted": [
             "A Junction-area buyer's first real question is usually about the land itself — Kimble County properties take all shapes, and we adjust the plan to whichever applies, family property, a lot already bought, or one still being shopped for.",
@@ -2399,7 +2374,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "burnet": {
-        "intro": "Burnet County buyers deserve a price they can actually verify, not a number that changes after the fact. That's the whole premise behind how Texas Homes Direct operates — no games, no pressure to sign quickly.",
+        "intro": "Burnet County buyers deserve a price they can actually verify, not a number that changes after the fact. That's the whole premise behind how Texas Mobile Home Co operates — no games, no pressure to sign quickly.",
         "buying": [
             "The base pad, underpinning, and skirting are fixed costs we quote right alongside the home. Utility connections are the one variable — Burnet County land differs enough that those get an exact bid from our own contractor before anything is final.",
             "Double wides arrive in two sections that get joined and finished once they're on your property — more moving parts than a single wide, but work our crews manage as part of the sale either way.",
@@ -2424,7 +2399,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "blanco": {
-        "intro": "What does a manufactured home actually run per month? That's usually the first question a Blanco County buyer asks, and Texas Homes Direct answers it directly instead of steering the conversation elsewhere.",
+        "intro": "What does a manufactured home actually run per month? That's usually the first question a Blanco County buyer asks, and Texas Mobile Home Co answers it directly instead of steering the conversation elsewhere.",
         "buying": [
             "A HUD-code manufactured home puts a Blanco family into a new house for noticeably less than an equivalent site-built project, without any compromise on the construction standard.",
             "Some Blanco County land already has a well, septic system, and electric service ready to go; other lots are a blank canvas. We size up the actual site work required rather than assuming a default package.",
@@ -2434,7 +2409,7 @@ CITY_COPY = {
             "Once that's clear, we get into the numbers — floor plan pricing, financing terms, and what your monthly payment actually looks like, laid out plainly before you're asked to decide on anything.",
         ],
         "pricingExplainer": [
-            "Budgeting for a home only works if the number holds. Blanco County buyers get a quote from Texas Homes Direct that already includes everything above, so the number they plan around is the number they pay.",
+            "Budgeting for a home only works if the number holds. Blanco County buyers get a quote from Texas Mobile Home Co that already includes everything above, so the number they plan around is the number they pay.",
             "Where we're careful not to overpromise is utility costs. Every property is different, so a phone estimate comes first, and an exact bid follows from a contractor who's actually walked the land — a number you approve before it's locked in.",
         ],
         "localProof": "Families across Blanco County have worked with us on both single wide and double wide floor plans, chosen around their specific lot and household.",
@@ -2449,7 +2424,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "johnson-city": {
-        "intro": "Deciding between a single wide and a double wide is usually the first real choice a Johnson City buyer has to make, and it comes down to lot size and household needs more than anything else. Texas Homes Direct walks through both before you commit to either.",
+        "intro": "Deciding between a single wide and a double wide is usually the first real choice a Johnson City buyer has to make, and it comes down to lot size and household needs more than anything else. Texas Mobile Home Co walks through both before you commit to either.",
         "buying": [
             "A single wide keeps costs down for a smaller lot or tighter budget, while a double wide suits a Johnson City family that needs more bedrooms and living space. Either way, the financing process looks the same.",
             "Every home in our lineup meets current HUD construction code and goes through factory inspection before delivery — the same baseline standard no matter where in Blanco County it's headed.",
@@ -2472,17 +2447,17 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "comfort": {
-        "intro": "Manufactured home permitting works differently from one Texas county to the next, and most Comfort-area buyers have no reason to already know Kendall County's specific process. Texas Homes Direct handles that paperwork directly instead of leaving you to sort it out.",
+        "intro": "Manufactured home permitting works differently from one Texas county to the next, and most Comfort-area buyers have no reason to already know Kendall County's specific process. Texas Mobile Home Co handles that paperwork directly instead of leaving you to sort it out.",
         "buying": [
             "Kendall County land works in several configurations for a manufactured home — property already in the family, a lot you own outright, or one you're purchasing on your own. We'll scope your specific site once we know which applies.",
-            "Not every Texas county handles manufactured home permitting the same way, and Kendall County has its own process. Texas Homes Direct manages that coordination so a Comfort-area buyer isn't tracking down paperwork solo.",
+            "Not every Texas county handles manufactured home permitting the same way, and Kendall County has its own process. Texas Mobile Home Co manages that coordination so a Comfort-area buyer isn't tracking down paperwork solo.",
         ],
         "gettingStarted": [
             "You don't need to already understand Kendall County's permitting process to start near Comfort — that part is ours to manage once you're ready to move forward.",
             "Once that's settled, financing is next, and Kendall County permitting is something our team manages start to finish — not a process a Comfort-area buyer is expected to already understand.",
         ],
         "pricingExplainer": [
-            "Some quotes look attractive because they're missing pieces. Comfort-area buyers get the opposite from Texas Homes Direct: a number that already has everything above built in.",
+            "Some quotes look attractive because they're missing pieces. Comfort-area buyers get the opposite from Texas Mobile Home Co: a number that already has everything above built in.",
             "Kendall County land conditions vary enough that pretending to know utility costs without seeing the property wouldn't be honest. A phone estimate gets things started, and a contractor visit produces the exact bid, reviewed by you before it's final.",
         ],
         "localProof": "We've set up both single wide and double wide homes for families throughout Kendall County, sized to each buyer's actual needs.",
@@ -2491,16 +2466,16 @@ CITY_COPY = {
              "a": "Those depend on the specific property and current county rules, so it's best to check directly with Kendall County. We can point you toward the right office."},
 {"q": "My credit has some dings — can I still get approved?",
              "a": "In most cases, yes. Between in-house financing and a network of outside lenders, buyers with credit challenges typically still have workable options."},
-{"q": "After I settle on a home, what does Texas Homes Direct handle next?",
+{"q": "After I settle on a home, what does Texas Mobile Home Co handle next?",
              "a": "We take over coordinating the build schedule, arranging delivery, and managing the on-site setup, checking in with you as things progress."},
 ],
         "lastModified": "2026-09-10",
     },
     "bandera": {
-        "intro": "Texas Homes Direct doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are all handled by our own crews and rolled into the same financing as the home.",
+        "intro": "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are all handled by our own crews and rolled into the same financing as the home.",
         "buying": [
             "A manufactured home meeting current HUD code costs meaningfully less than comparable site-built construction around Bandera, without any compromise on how the home is actually built.",
-            "Some Bandera County properties already have utilities run; others are starting from raw land. Texas Homes Direct scopes exactly what your site needs instead of assuming a standard package applies.",
+            "Some Bandera County properties already have utilities run; others are starting from raw land. Texas Mobile Home Co scopes exactly what your site needs instead of assuming a standard package applies.",
         ],
         "gettingStarted": [
             "Worth knowing upfront near Bandera: our own crews handle the full setup — base pad, utility connections, underpinning, skirting — not a subcontractor you have to coordinate separately.",
@@ -2522,9 +2497,9 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "hondo": {
-        "intro": "A less-than-perfect credit history doesn't automatically rule out financing for a Hondo-area buyer. Between in-house terms and outside lending partners, Texas Homes Direct typically finds a workable path even when a single bank wouldn't approve it.",
+        "intro": "A less-than-perfect credit history doesn't automatically rule out financing for a Hondo-area buyer. Between in-house terms and outside lending partners, Texas Mobile Home Co typically finds a workable path even when a single bank wouldn't approve it.",
         "buying": [
-            "Between financing directly and partnering with outside public and private lenders, Texas Homes Direct typically has a path forward even for buyers whose credit isn't perfect.",
+            "Between financing directly and partnering with outside public and private lenders, Texas Mobile Home Co typically has a path forward even for buyers whose credit isn't perfect.",
             "A Medina County property can work whether it's family land, a lot already owned, or one being purchased separately. We'll cover what a specific site calls for once we know which situation applies.",
         ],
         "gettingStarted": [
@@ -2532,7 +2507,7 @@ CITY_COPY = {
             "Financing comes next, and it's rarely a dead end — between in-house terms and outside lending partners, most buyers find a workable path even when a single lender wouldn't approve them.",
         ],
         "pricingExplainer": [
-            "A quote that leaves things out isn't really a quote — it's an opening offer. Hondo-area buyers get a complete number from Texas Homes Direct, with everything above already included.",
+            "A quote that leaves things out isn't really a quote — it's an opening offer. Hondo-area buyers get a complete number from Texas Mobile Home Co, with everything above already included.",
             "Medina County properties vary enough that utility costs genuinely can't be known from a phone call alone. A solid estimate comes first, then our own contractor visits the land for an exact bid you see and approve before anything is finalized.",
         ],
         "localProof": "Hondo-area families we've worked with have landed on floor plans ranging from compact single-section homes to larger double wides.",
@@ -2547,17 +2522,17 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "devine": {
-        "intro": "Texas Homes Direct delivers throughout Medina County, not just to Devine itself, with the same pricing and setup process no matter where in the county your property sits.",
+        "intro": "Texas Mobile Home Co delivers throughout Medina County, not just to Devine itself, with the same pricing and setup process no matter where in the county your property sits.",
         "buying": [
             "Meeting current HUD code doesn't mean a lower-quality home — it means the same modern construction standard, priced well below an equivalent site-built house near Devine.",
-            "Some Medina County buyers near Devine already have a site picked out; others are still deciding between options. Texas Homes Direct works with buyers at either stage of that process.",
+            "Some Medina County buyers near Devine already have a site picked out; others are still deciding between options. Texas Mobile Home Co works with buyers at either stage of that process.",
         ],
         "gettingStarted": [
             "The first real question for a buyer near Devine is where things stand with the land — already picked out, or still being decided — and we work with buyers at either point before anything else gets settled.",
             "From there, pricing and setup work the same no matter where in Medina County the property sits, since delivery and service cover the whole county, not just Devine itself.",
         ],
         "pricingExplainer": [
-            "The price you see should be the price you owe. For Devine-area buyers, that's exactly how Texas Homes Direct works — everything listed above is already part of the number.",
+            "The price you see should be the price you owe. For Devine-area buyers, that's exactly how Texas Mobile Home Co works — everything listed above is already part of the number.",
             "Every property in Medina County is different, so we won't claim to know your exact utility cost sight unseen. A phone estimate comes first, then a contractor visits the land to build a precise bid — the real number, seen before you commit.",
         ],
         "localProof": "Families near Devine in Medina County have worked with us on floor plans sized to fit their specific lot and household.",
@@ -2566,7 +2541,7 @@ CITY_COPY = {
              "a": "No — some buyers already have a site lined up, some are still shopping, and some are working with family property. We meet you at whichever stage applies."},
 {"q": "Can setup expenses be folded into my monthly payment?",
              "a": "Yes — that's actually the more common path for our Devine-area buyers, rather than writing a second check once the home is on the ground."},
-{"q": "Does Texas Homes Direct serve all of Medina County?",
+{"q": "Does Texas Mobile Home Co serve all of Medina County?",
              "a": "It does. Share your address and we'll confirm the specifics of delivery for your property."},
 {"q": "Is the price you quote for a home near Devine the full cost?",
              "a": "That's correct. Once the number above is quoted, it stays the number — no revisions later."},
@@ -2574,7 +2549,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "castroville": {
-        "intro": "Texas Homes Direct is a family-owned, faith-based business, and that shapes how we work with Castroville-area buyers: straightforward pricing, no inflated numbers, and no pressure to sign before you're ready.",
+        "intro": "Texas Mobile Home Co is a family-owned, faith-based business, and that shapes how we work with Castroville-area buyers: straightforward pricing, no inflated numbers, and no pressure to sign before you're ready.",
         "buying": [
             "A double wide near Castroville gives a family more bedrooms and square footage than a single wide, built from two sections joined once on-site. A single wide costs less and goes up with a simpler process.",
             "The pad, underpinning, and skirting are quoted right alongside the home, no waiting required. Utility connections are the exception — Medina County land varies enough that those get an exact, contractor-verified bid before that cost is added to your financing.",
@@ -2584,7 +2559,7 @@ CITY_COPY = {
             "From there it's single wide versus double wide, mostly a matter of how much space your household actually needs, worked through at your own pace with no pressure to decide on the spot.",
         ],
         "pricingExplainer": [
-            "Trust in a price starts with what it actually includes. Castroville-area buyers get a number from Texas Homes Direct that already accounts for everything above, with nothing added after the fact.",
+            "Trust in a price starts with what it actually includes. Castroville-area buyers get a number from Texas Mobile Home Co that already accounts for everything above, with nothing added after the fact.",
             "Utility costs are the exception we're upfront about: they depend on the property, not a phone call. Castroville-area buyers get a starting estimate, then a contractor visit to the actual land for an exact bid reviewed before anything is finalized.",
         ],
         "localProof": "Medina County families near Castroville have worked with us across a range of budgets, from modest single-section homes to larger double wides.",
@@ -2599,7 +2574,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "new-braunfels": {
-        "intro": "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Homes Direct carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be on the lot.",
+        "intro": "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Mobile Home Co carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be on the lot.",
         "buying": [
             "A smaller floor plan keeps cost and setup simple for a New Braunfels-area buyer with a tighter lot; a larger double wide suits a family that needs the extra bedrooms. Both are financed the same way.",
             "Every floor plan we offer meets current HUD code and passes factory inspection before it ships — the range in size doesn't mean a range in construction standard.",
@@ -2624,7 +2599,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "lockhart": {
-        "intro": "Buying a manufactured home involves more paperwork than most Lockhart-area buyers expect — permits, utility applications, title work. Texas Homes Direct manages all of it, not just the permit piece.",
+        "intro": "Buying a manufactured home involves more paperwork than most Lockhart-area buyers expect — permits, utility applications, title work. Texas Mobile Home Co manages all of it, not just the permit piece.",
         "buying": [
             "A Caldwell County buyer doesn't need to learn the county's process to buy from us; we file what needs filing and coordinate what needs coordinating.",
             "Compared to site-built construction, a HUD-code manufactured home puts Caldwell County buyers into a new home at a noticeably lower price point, same quality standard.",
@@ -2639,7 +2614,7 @@ CITY_COPY = {
         ],
         "localProof": "We've walked Caldwell County families through permitting, utility applications, and title paperwork alongside their home purchase, not as a separate hassle.",
         "faq": [
-{"q": "What paperwork does Texas Homes Direct actually handle for a Lockhart purchase?",
+{"q": "What paperwork does Texas Mobile Home Co actually handle for a Lockhart purchase?",
              "a": "Permitting, utility coordination, and the documentation tied to setup — we manage the filing so you're not tracking down forms yourself."},
 {"q": "How do I know which floor plan size fits my property?",
              "a": "That's mostly about delivery access and setback rules, not just total acreage. We'll go over your specific site before recommending a floor plan."},
@@ -2651,10 +2626,10 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "luling": {
-        "intro": "If you're comparing quotes from more than one manufactured home dealer near Luling, ask each one the same question: what does this number cover, and what's quoted separately? Texas Homes Direct's answer is on this page, item by item.",
+        "intro": "If you're comparing quotes from more than one manufactured home dealer near Luling, ask each one the same question: what does this number cover, and what's quoted separately? Texas Mobile Home Co's answer is on this page, item by item.",
         "buying": [
             "A quote that leaves out setup, delivery, or utilities isn't actually cheaper — it's incomplete. We'd rather a Luling-area buyer see the full number upfront than get surprised comparing it to someone else's partial one.",
-            "Permitting requirements aren't identical from one Texas county to the next, and Caldwell County is no exception. Texas Homes Direct manages that coordination directly.",
+            "Permitting requirements aren't identical from one Texas county to the next, and Caldwell County is no exception. Texas Mobile Home Co manages that coordination directly.",
         ],
         "gettingStarted": [
             "A Luling-area buyer's first step is usually a numbers comparison — get quotes from more than one dealer, and check what each one covers and what it quotes separately.",
@@ -2671,7 +2646,7 @@ CITY_COPY = {
 {"q": "How much does a manufactured home cost near Luling?",
              "a": "It varies by floor plan and features; call us and we'll work out a number specific to your budget and situation."},
 {"q": "Do I have to have land lined up first?",
-             "a": "No. Family property, land you already own, or a lot you're purchasing separately all work with Texas Homes Direct."},
+             "a": "No. Family property, land you already own, or a lot you're purchasing separately all work with Texas Mobile Home Co."},
 {"q": "Can I see the home before deciding?",
              "a": "Absolutely \u2014 just tell us which models caught your eye and we'll send over photos and floor plans before you commit to anything."},
 ],
@@ -2680,7 +2655,7 @@ CITY_COPY = {
     "gonzales": {
         "intro": "A big down payment isn't always the barrier Gonzales County buyers assume it is. Down payment requirements shift depending on the loan program and your financial profile — there isn't one fixed number everyone has to hit.",
         "buying": [
-            "Texas Homes Direct works through several loan programs precisely because a single down payment threshold doesn't fit every Gonzales-area buyer's situation.",
+            "Texas Mobile Home Co works through several loan programs precisely because a single down payment threshold doesn't fit every Gonzales-area buyer's situation.",
             "A manufactured home built to current HUD code gets a Gonzales County family into a new home for meaningfully less than an equivalent site-built house.",
         ],
         "gettingStarted": [
@@ -2688,7 +2663,7 @@ CITY_COPY = {
             "From there, the property comes up, and we scope what your specific Gonzales County site actually needs before any numbers get finalized.",
         ],
         "pricingExplainer": [
-            "The price Texas Homes Direct quotes for a Gonzales-area home is complete from the start — everything itemized above is already in that number, regardless of which financing path you take.",
+            "The price Texas Mobile Home Co quotes for a Gonzales-area home is complete from the start — everything itemized above is already in that number, regardless of which financing path you take.",
             "We don't quote utilities off a phone call alone \u2014 Gonzales County land is too inconsistent for that to be honest. The number you get upfront is a placeholder, until our own contractor for an exact bid.",
         ],
         "localProof": "We've worked with Gonzales County buyers on a range of down payment structures, matched to what actually fit their financial situation.",
@@ -2697,7 +2672,7 @@ CITY_COPY = {
              "a": "It depends on the loan program — there isn't one number that applies to every buyer. We'll go over what actually applies to your situation."},
 {"q": "Do you expect Gonzales County land to already be owned?",
              "a": "It's not required. We've worked with buyers who already owned their land, others who bought a lot specifically for this, and some building on property that's been passed down."},
-{"q": "After choosing a home, what does Texas Homes Direct handle?",
+{"q": "After choosing a home, what does Texas Mobile Home Co handle?",
              "a": "After that, the logistics become our problem, not yours: build timeline, delivery, and setup, all managed by our team."},
 {"q": "Will costs get added after I've committed?",
              "a": "No. The quoted number already includes everything itemized above."},
@@ -2705,7 +2680,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "floresville": {
-        "intro": "Texas Homes Direct sells factory-direct, which means a Floresville-area buyer isn't paying for an extra layer of dealership markup stacked on top of the manufacturer's price.",
+        "intro": "Texas Mobile Home Co sells factory-direct, which means a Floresville-area buyer isn't paying for an extra layer of dealership markup stacked on top of the manufacturer's price.",
         "buying": [
             "That direct relationship is part of why a manufactured home costs a Wilson County family less than comparable site-built construction — there's one fewer hand in the pricing.",
             "Tighter budget or a smaller lot near Floresville? A single wide often makes more sense. Need more square footage for a growing household? That's where a double wide earns its keep.",
@@ -2721,7 +2696,7 @@ CITY_COPY = {
         "localProof": "Wilson County buyers we've worked with have asked directly about markup, and the honest answer is the home price reflects the factory number, not an added margin on top.",
         "faq": [
 {"q": "What does 'factory-direct' actually mean for pricing?",
-             "a": "It means Texas Homes Direct works directly with the manufacturer rather than through a separate dealership markup layer, which keeps the quoted price lower."},
+             "a": "It means Texas Mobile Home Co works directly with the manufacturer rather than through a separate dealership markup layer, which keeps the quoted price lower."},
 {"q": "How does permitting typically work for a Wilson County property?",
              "a": "Permitting steps track the property and current Wilson County requirements, not a fixed checklist \u2014 best confirmed with the county directly."},
 {"q": "Do you serve every part of Wilson County?",
@@ -2730,7 +2705,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "smithville": {
-        "intro": "Texas Homes Direct doesn't deal in used or salvage manufactured homes near Smithville — every home in our inventory is new and HUD-certified, built to the current construction code.",
+        "intro": "Texas Mobile Home Co doesn't deal in used or salvage manufactured homes near Smithville — every home in our inventory is new and HUD-certified, built to the current construction code.",
         "buying": [
             "That matters for financing as much as peace of mind: new HUD-certified homes qualify for loan programs that older or used units often can't.",
             "Site-built construction runs meaningfully higher than a comparable HUD-code manufactured home near Smithville \u2014 same construction standard, lower price tag.",
@@ -2755,7 +2730,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "elgin": {
-        "intro": "No two Elgin-area properties set up exactly the same way. Texas Homes Direct scopes each site individually rather than applying one generic setup plan across every Bastrop County lot.",
+        "intro": "No two Elgin-area properties set up exactly the same way. Texas Mobile Home Co scopes each site individually rather than applying one generic setup plan across every Bastrop County lot.",
         "buying": [
             "Some lots need more prep work than others — clearing, grading, longer utility runs. We account for the specific site rather than assuming a standard package covers it.",
             "A single wide can be a practical starting point for an Elgin-area buyer on a smaller lot or tighter budget, while a double wide suits a family that needs more room.",
@@ -2765,12 +2740,12 @@ CITY_COPY = {
             "Once we know what the site actually requires, sizing and financing follow, worked out against your Bastrop County lot rather than a generic package applied across the board.",
         ],
         "pricingExplainer": [
-            "Even though every site is different, the home price itself doesn't move once it's quoted — everything itemized above is already in the number Texas Homes Direct gives an Elgin-area buyer.",
+            "Even though every site is different, the home price itself doesn't move once it's quoted — everything itemized above is already in the number Texas Mobile Home Co gives an Elgin-area buyer.",
             "Guessing at a utility number before we've walked the property wouldn't be fair to an Elgin-area buyer. We open with a phone estimate, and the contractor's on-site figure is what actually counts.",
         ],
         "localProof": "We've adapted setup plans for Bastrop County properties ranging from cleared, level lots to more wooded sites near Elgin.",
         "faq": [
-{"q": "Does my lot need to be cleared before Texas Homes Direct can set up near Elgin?",
+{"q": "Does my lot need to be cleared before Texas Mobile Home Co can set up near Elgin?",
              "a": "Not necessarily — we assess the site first and scope what work is actually needed rather than assuming a fixed requirement."},
 {"q": "Am I required to have land before contacting you?",
              "a": "You're not. Elgin-area buyers come to us with family land, purchased lots, and land they're still looking for — we adjust to whichever applies."},
@@ -2780,7 +2755,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "bastrop": {
-        "intro": "Call Texas Homes Direct about a Bastrop-area property and you'll talk to someone who actually knows the answer, not a call center reading from a script.",
+        "intro": "Call Texas Mobile Home Co about a Bastrop-area property and you'll talk to someone who actually knows the answer, not a call center reading from a script.",
         "buying": [
             "That direct access matters when a Bastrop County buyer has a specific question about their lot, their financing, or their timeline for deciding — a scripted answer doesn't help much.",
             "A double wide arrives in two sections joined and finished on your property — a bigger project than a single wide, but one our crews handle as part of the purchase.",
@@ -2805,7 +2780,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "giddings": {
-        "intro": "A lot of Giddings-area buyers are looking at a manufactured home for the first time and aren't sure what to ask. Texas Homes Direct walks through the process step by step, not assuming you already know the terminology.",
+        "intro": "A lot of Giddings-area buyers are looking at a manufactured home for the first time and aren't sure what to ask. Texas Mobile Home Co walks through the process step by step, not assuming you already know the terminology.",
         "buying": [
             "There's no bad question for a Lee County first-time buyer — financing terms, site prep, permitting all get explained plainly before you're asked to decide anything.",
             "Lee County has room for a manufactured home whether it's going on family land, land already owned, or a lot purchased separately.",
@@ -2830,7 +2805,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "la-grange": {
-        "intro": "Every home Texas Homes Direct sells near La Grange goes through two separate inspections — one at the factory before it ships, and one on-site once it's set. Neither step gets skipped.",
+        "intro": "Every home Texas Mobile Home Co sells near La Grange goes through two separate inspections — one at the factory before it ships, and one on-site once it's set. Neither step gets skipped.",
         "buying": [
             "The factory inspection confirms the build meets HUD code; the on-site inspection confirms the setup itself was done correctly on your Fayette County property.",
             "A manufactured home can get a Fayette County family into a new home for a lot less than site-built construction, without cutting corners on quality.",
@@ -2853,7 +2828,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "schulenburg": {
-        "intro": "Whatever your land situation near Schulenburg — family property, a lot you already own, or one you're still deciding on — Texas Homes Direct starts there and builds a straightforward home purchase around it.",
+        "intro": "Whatever your land situation near Schulenburg — family property, a lot you already own, or one you're still deciding on — Texas Mobile Home Co starts there and builds a straightforward home purchase around it.",
         "buying": [
             "That starting point keeps things clear: a Fayette County buyer working with land they already have, or a lot they're buying on their own, gets the same straightforward home purchase either way.",
             "Site-built construction costs add up fast around Fayette County \u2014 a HUD-code manufactured home gets you the same quality build for meaningfully less.",
@@ -2878,7 +2853,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "flatonia": {
-        "intro": "The process for a Flatonia-area buyer breaks down into three parts: pick a floor plan, work out financing, and get it set up on your land. Texas Homes Direct manages the second and third parts so the first is the only real decision.",
+        "intro": "The process for a Flatonia-area buyer breaks down into three parts: pick a floor plan, work out financing, and get it set up on your land. Texas Mobile Home Co manages the second and third parts so the first is the only real decision.",
         "buying": [
             "Permitting rules for a manufactured home shift from one Texas county to another, and Fayette County has its own version. A Flatonia-area buyer doesn't have to learn it — we file what's required.",
             "Household size tends to settle the single-wide-versus-double-wide question more than anything else: more bedrooms needed usually means a double wide makes sense, while a smaller household can do well with a single wide's lower cost.",
@@ -2893,7 +2868,7 @@ CITY_COPY = {
         ],
         "localProof": "Homes we've delivered near Flatonia have moved through the same three-part process regardless of floor plan or lot size.",
         "faq": [
-{"q": "What are the actual steps in buying from Texas Homes Direct?",
+{"q": "What are the actual steps in buying from Texas Mobile Home Co?",
              "a": "Pick a floor plan, work through financing, and let us handle delivery and setup — three parts, and we manage two of them."},
 {"q": "Where do Fayette County's permitting rules come into play?",
              "a": "Before your home is set — we handle the filing so a Flatonia-area buyer doesn't have to navigate the county office directly."},
@@ -2905,7 +2880,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "cuero": {
-        "intro": "Renting and owning run on different math, and a lot of DeWitt County families haven't actually run the comparison for a manufactured home near Cuero. Texas Homes Direct will walk through what ownership actually looks like for your budget.",
+        "intro": "Renting and owning run on different math, and a lot of DeWitt County families haven't actually run the comparison for a manufactured home near Cuero. Texas Mobile Home Co will walk through what ownership actually looks like for your budget.",
         "buying": [
             "A monthly payment on a manufactured home works differently than rent — it goes toward something you keep, on land that's yours.",
             "Some DeWitt County buyers already have a well, septic, and electric in place on their land; others are starting from bare ground. We scope the actual site work needed.",
@@ -2930,7 +2905,7 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "fort-worth": {
-        "intro": "Fort Worth is big enough to have real dealer options, and Texas Homes Direct wants to be judged against them directly: same HUD-code construction, a price that's itemized instead of padded, and financing that doesn't require a credit score you don't have yet.",
+        "intro": "Fort Worth is big enough to have real dealer options, and Texas Mobile Home Co wants to be judged against them directly: same HUD-code construction, a price that's itemized instead of padded, and financing that doesn't require a credit score you don't have yet.",
         "buying": [
             "A Tarrant County buyer comparing us to a metro lot should ask the same question every time: what's actually included in that number, and does it change later. Ours doesn't.",
             'Dollar for dollar, a HUD-code manufactured home in Tarrant County buys more house than site-built construction does at the same budget.',
@@ -2955,7 +2930,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "arlington": {
-        "intro": 'Arlington sits squarely between Fort Worth and Dallas, which means most buyers here have already looked at both — Texas Homes Direct delivers to Arlington addresses without asking which metro you consider home.',
+        "intro": 'Arlington sits squarely between Fort Worth and Dallas, which means most buyers here have already looked at both — Texas Mobile Home Co delivers to Arlington addresses without asking which metro you consider home.',
         "buying": [
             'Because Arlington is one of the more built-up cities in this cluster, land is usually the first real question, not the last — where the home goes often shapes everything else about the plan.',
             "The construction code hasn't changed the math: Tarrant County buyers still get meaningfully more home for the money than a comparable site-built house.",
@@ -2980,7 +2955,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "weatherford": {
-        "intro": "Weatherford is the Parker County seat and the edge of where DFW's suburbs give way to real acreage, and Texas Homes Direct works with both kinds of buyer — tight suburban lots and wide-open Parker County land.",
+        "intro": "Weatherford is the Parker County seat and the edge of where DFW's suburbs give way to real acreage, and Texas Mobile Home Co works with both kinds of buyer — tight suburban lots and wide-open Parker County land.",
         "buying": [
             "A lot of Parker County land is genuinely rural, which usually means more site work up front — we scope the actual property instead of assuming it's already utility-ready.",
             'Site-built construction near Parker still runs well ahead of a HUD-code manufactured home on price, without giving up much on build quality.',
@@ -3005,7 +2980,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "granbury": {
-        "intro": 'Granbury draws buyers looking to slow down — lake property, retirement, a second home on family land — and Texas Homes Direct treats that differently than a straightforward first-home purchase in a denser market.',
+        "intro": 'Granbury draws buyers looking to slow down — lake property, retirement, a second home on family land — and Texas Mobile Home Co treats that differently than a straightforward first-home purchase in a denser market.',
         "buying": [
             "Whether the home is a full-time residence or a lake-area property you'll use part of the year, the same HUD-code construction and firm pricing apply either way.",
             'Hood County families comparing the two options usually find the manufactured route lands them in a bigger, newer home for less than site-built would cost.',
@@ -3030,7 +3005,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "cleburne": {
-        "intro": "Cleburne is the Johnson County seat, and a lot of the county's older agricultural land sits around it — Texas Homes Direct works with that land directly rather than assuming every lot looks the same.",
+        "intro": "Cleburne is the Johnson County seat, and a lot of the county's older agricultural land sits around it — Texas Mobile Home Co works with that land directly rather than assuming every lot looks the same.",
         "buying": [
             "Established agricultural or family land around Cleburne often already has a well or electric in place from a previous structure — we confirm what's actually usable before quoting site work.",
             'A new HUD-code home costs noticeably less to put on Johnson County land than a comparable site-built house would.',
@@ -3055,7 +3030,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "burleson": {
-        "intro": 'Burleson has grown fast enough that it now straddles Johnson and Tarrant counties in practice, and Texas Homes Direct treats it as one coverage area regardless of which county line your address falls on.',
+        "intro": 'Burleson has grown fast enough that it now straddles Johnson and Tarrant counties in practice, and Texas Mobile Home Co treats it as one coverage area regardless of which county line your address falls on.',
         "buying": [
             'New subdivision growth around Burleson means some buyers are looking at smaller, newer lots than the older acreage common elsewhere in Johnson County — we scope either kind the same way.',
             "Between a manufactured home and site-built construction, the price gap in Johnson County is real — and it isn't a quality tradeoff.",
@@ -3080,7 +3055,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "waxahachie": {
-        "intro": 'Waxahachie is the Ellis County seat, and the courthouse square at its center is the kind of landmark most of the county navigates around — Texas Homes Direct covers Waxahachie and works outward from there across Ellis County.',
+        "intro": 'Waxahachie is the Ellis County seat, and the courthouse square at its center is the kind of landmark most of the county navigates around — Texas Mobile Home Co covers Waxahachie and works outward from there across Ellis County.',
         "buying": [
             "Ennis and Midlothian buyers end up on Waxahachie's page as often as the other way around, and the quote tracks your actual property, not which town you searched first.",
             'Ellis County buyers pricing out both options generally find the manufactured home wins on cost without losing ground on construction standards.',
@@ -3105,7 +3080,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "midlothian": {
-        "intro": "Midlothian is one of the faster-growing cities on Ellis County's northern edge, and a lot of buyers here are landing on newly platted lots rather than older acreage — Texas Homes Direct scopes new-development land on its own terms.",
+        "intro": "Midlothian is one of the faster-growing cities on Ellis County's northern edge, and a lot of buyers here are landing on newly platted lots rather than older acreage — Texas Mobile Home Co scopes new-development land on its own terms.",
         "buying": [
             "A newer Midlothian-area subdivision lot often has less existing infrastructure than it looks like from the street — we confirm what's actually run before quoting anything.",
             'The same HUD code that governs every manufactured home also keeps the price well under site-built construction around Ellis County.',
@@ -3130,7 +3105,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "ennis": {
-        "intro": "Ennis sits along the I-45 corridor at Ellis County's southern edge, and it's noticeably more rural than Waxahachie or Midlothian to its north — Texas Homes Direct treats that as a real difference in what a typical property looks like, not just a shorter drive.",
+        "intro": "Ennis sits along the I-45 corridor at Ellis County's southern edge, and it's noticeably more rural than Waxahachie or Midlothian to its north — Texas Mobile Home Co treats that as a real difference in what a typical property looks like, not just a shorter drive.",
         "buying": [
             'Ennis-area land tends to run larger and less developed than the newer subdivisions further north in the county, which usually means a more involved site-work conversation.',
             'Compared side by side, a manufactured home in Ellis County typically costs less than site-built construction of similar size.',
@@ -3155,7 +3130,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "corsicana": {
-        "intro": "Corsicana is the Navarro County seat along I-45 between Dallas and Houston, and Texas Homes Direct delivers to Navarro County's mostly agricultural land as directly as it does anywhere closer to the metro.",
+        "intro": "Corsicana is the Navarro County seat along I-45 between Dallas and Houston, and Texas Mobile Home Co delivers to Navarro County's mostly agricultural land as directly as it does anywhere closer to the metro.",
         "buying": [
             'Navarro County farmland surrounding Corsicana rarely comes with a standard setup — soil, drainage, and access all shift from one parcel to the next, so we walk each property before quoting.',
             'For Navarro County buyers weighing the two paths, the manufactured option consistently comes out ahead on price for comparable square footage.',
@@ -3180,7 +3155,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "athens": {
-        "intro": 'Athens is the Henderson County seat and sits close enough to several area lakes that a fair number of buyers here are looking at part-time or eventual full-time lake property — Texas Homes Direct works with both.',
+        "intro": 'Athens is the Henderson County seat and sits close enough to several area lakes that a fair number of buyers here are looking at part-time or eventual full-time lake property — Texas Mobile Home Co works with both.',
         "buying": [
             'Lake-area Henderson County land can be more developed than buyers expect, or considerably less — we confirm the actual site condition before quoting anything.',
             'A site-built house near Henderson costs more to build than a HUD-code manufactured home of the same size — that gap is the whole reason a lot of buyers look at us first.',
@@ -3205,7 +3180,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "canton": {
-        "intro": "Canton is a small Van Zandt County town best known well beyond the county for First Monday Trade Days, and the rest of the month it's a quiet rural community Texas Homes Direct delivers to like any other.",
+        "intro": "Canton is a small Van Zandt County town best known well beyond the county for First Monday Trade Days, and the rest of the month it's a quiet rural community Texas Mobile Home Co delivers to like any other.",
         "buying": [
             'Outside the trade-days weekends, Canton-area land is mostly quiet, rural, and varies from fully serviced to raw — we scope the actual property either way.',
             'Van Zandt County land goes further with a manufactured home than it would financing site-built construction at the same budget.',
@@ -3230,7 +3205,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "terrell": {
-        "intro": "Terrell sits along I-20 east of Dallas, and Texas Homes Direct works with the same firm pricing and honest financing whether you're commuting into the metro or staying local to Kaufman County.",
+        "intro": "Terrell sits along I-20 east of Dallas, and Texas Mobile Home Co works with the same firm pricing and honest financing whether you're commuting into the metro or staying local to Kaufman County.",
         "buying": [
             "Terrell's position on I-20 makes it a common stop for buyers who work in Dallas but want more land than the closer suburbs offer — we scope that land the same as anywhere else.",
             'Manufactured construction under current HUD code still beats site-built on price throughout Kaufman County, without cutting corners on the build itself.',
@@ -3255,7 +3230,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "kaufman": {
-        "intro": 'Kaufman is the Kaufman County seat, closer to Dallas than Terrell to its east, and Texas Homes Direct covers the whole county the same way regardless of which town sits closer to your specific address.',
+        "intro": 'Kaufman is the Kaufman County seat, closer to Dallas than Terrell to its east, and Texas Mobile Home Co covers the whole county the same way regardless of which town sits closer to your specific address.',
         "buying": [
             'As the county seat, Kaufman draws buyers from smaller surrounding towns too — we quote based on your actual property, not which page brought you here.',
             'The price difference between manufactured and site-built holds in Kaufman County: buyers get more home per dollar going the manufactured route.',
@@ -3280,7 +3255,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "greenville": {
-        "intro": 'Greenville is the Hunt County seat and the largest town in a mostly agricultural stretch of blackland prairie northeast of Dallas — Texas Homes Direct works with that land the same way it works anywhere else in the county.',
+        "intro": 'Greenville is the Hunt County seat and the largest town in a mostly agricultural stretch of blackland prairie northeast of Dallas — Texas Mobile Home Co works with that land the same way it works anywhere else in the county.',
         "buying": [
             "Hunt County's blackland prairie soil is common around Greenville, and it factors into site work more than buyers sometimes expect — we confirm the actual conditions before quoting.",
             'In Hunt County, a comparable site-built home simply costs more than a new manufactured one built to the same HUD standards.',
@@ -3305,7 +3280,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "commerce": {
-        "intro": 'Commerce is smaller than Greenville to its west, and home to Texas A&M University-Commerce, which puts a different mix of buyers here than the surrounding farmland — Texas Homes Direct works with both the college-town side and the rural side of Hunt County.',
+        "intro": 'Commerce is smaller than Greenville to its west, and home to Texas A&M University-Commerce, which puts a different mix of buyers here than the surrounding farmland — Texas Mobile Home Co works with both the college-town side and the rural side of Hunt County.',
         "buying": [
             'Commerce-area land ranges from small in-town lots near the university to larger agricultural parcels further out — we scope each one on its own terms.',
             "Hunt County buyers pricing new construction against a manufactured home usually find the gap in the manufactured home's favor, not the other way around.",
@@ -3330,7 +3305,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "rockwall": {
-        "intro": 'Rockwall is the seat of the smallest county in Texas by land area, sitting right on Lake Ray Hubbard — and despite the tight geography, Texas Homes Direct still finds real options for manufactured-home buyers here.',
+        "intro": 'Rockwall is the seat of the smallest county in Texas by land area, sitting right on Lake Ray Hubbard — and despite the tight geography, Texas Mobile Home Co still finds real options for manufactured-home buyers here.',
         "buying": [
             "Because Rockwall County is so compact, available land can be harder to find than in a larger rural county — we help buyers think through what's realistic for their budget and timeline.",
             'A manufactured home holds its price advantage over site-built construction in Rockwall County, dollar for dollar and square foot for square foot.',
@@ -3355,7 +3330,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "royse-city": {
-        "intro": 'Royse City is one of the fastest-growing towns next to Rockwall, with newer subdivisions filling in what used to be open county land — Texas Homes Direct scopes that new-development land on its own terms.',
+        "intro": 'Royse City is one of the fastest-growing towns next to Rockwall, with newer subdivisions filling in what used to be open county land — Texas Mobile Home Co scopes that new-development land on its own terms.',
         "buying": [
             "A newer Royse City-area lot often has less infrastructure in place than it appears — we confirm what's actually run to the property before quoting anything.",
             'Cost is where manufactured homes still separate from site-built construction near Rockwall — same code, meaningfully lower price.',
@@ -3380,7 +3355,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "sherman": {
-        "intro": 'Sherman is the Grayson County seat near Lake Texoma and the Red River, and Texas Homes Direct covers it with the same firm pricing whether your property is close to the lake or further into the county.',
+        "intro": 'Sherman is the Grayson County seat near Lake Texoma and the Red River, and Texas Mobile Home Co covers it with the same firm pricing whether your property is close to the lake or further into the county.',
         "buying": [
             'As the larger of the two Grayson County seats-adjacent cities, Sherman draws buyers from a wide radius — we quote based on your specific property, not proximity to town.',
             'For the same money, Grayson County buyers typically get a larger, newer manufactured home than site-built construction would deliver.',
@@ -3405,7 +3380,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "denison": {
-        "intro": 'Denison sits just north of Sherman, closer to the Red River and Lake Texoma itself, and Texas Homes Direct treats it as its own market rather than an extension of its larger neighbor.',
+        "intro": 'Denison sits just north of Sherman, closer to the Red River and Lake Texoma itself, and Texas Mobile Home Co treats it as its own market rather than an extension of its larger neighbor.',
         "buying": [
             "Denison's proximity to the river and lake means some properties here deal with different drainage and access conditions than land further from the water — we confirm the specifics before quoting.",
             'Site-built construction around Grayson carries a real cost premium over a HUD-code manufactured home of comparable size.',
@@ -3430,7 +3405,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "bonham": {
-        "intro": 'Bonham is the Fannin County seat, quieter and more rural than Sherman and Denison to its west, and best known well beyond the county as the hometown of Sam Rayburn — Texas Homes Direct delivers to its farmland the same as anywhere else.',
+        "intro": 'Bonham is the Fannin County seat, quieter and more rural than Sherman and Denison to its west, and best known well beyond the county as the hometown of Sam Rayburn — Texas Mobile Home Co delivers to its farmland the same as anywhere else.',
         "buying": [
             'Fannin County land around Bonham is mostly agricultural and tends to run larger than lots closer to the Sherman-Denison area — we scope the actual acreage before quoting.',
             'Fannin County families sizing up new construction find manufactured homes consistently priced below the site-built equivalent.',
@@ -3455,7 +3430,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "sulphur-springs": {
-        "intro": 'Sulphur Springs is the Hopkins County seat, a rural stretch of blackland prairie and dairy country between Greenville and the Piney Woods — Texas Homes Direct delivers here the same as anywhere closer to the metro.',
+        "intro": 'Sulphur Springs is the Hopkins County seat, a rural stretch of blackland prairie and dairy country between Greenville and the Piney Woods — Texas Mobile Home Co delivers here the same as anywhere closer to the metro.',
         "buying": [
             'Hopkins County land around Sulphur Springs runs agricultural more often than not, and site conditions vary enough that we confirm each property individually.',
             "The value gap between manufactured and site-built hasn't closed in Hopkins County — a manufactured home still costs less for comparable space.",
@@ -3480,7 +3455,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "mount-pleasant": {
-        "intro": 'Mount Pleasant is the Titus County seat, further into the East Texas Piney Woods than the Hopkins County towns to its west — Texas Homes Direct treats the wooded terrain here as its own set of site conditions.',
+        "intro": 'Mount Pleasant is the Titus County seat, further into the East Texas Piney Woods than the Hopkins County towns to its west — Texas Mobile Home Co treats the wooded terrain here as its own set of site conditions.',
         "buying": [
             "Piney Woods land around Mount Pleasant often needs clearing that flatter blackland-prairie counties don't — we scope that work specifically rather than assuming a standard site.",
             'Buyers in Titus County comparing quotes side by side usually see the manufactured home come in under a site-built equivalent.',
@@ -3505,7 +3480,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "gainesville": {
-        "intro": 'Gainesville sits on I-35 at the Oklahoma border, a genuine crossing point rather than just another Cooke County town, and Texas Homes Direct works with buyers on both sides of that border traffic.',
+        "intro": 'Gainesville sits on I-35 at the Oklahoma border, a genuine crossing point rather than just another Cooke County town, and Texas Mobile Home Co works with buyers on both sides of that border traffic.',
         "buying": [
             'Cooke County land near Gainesville ranges from smaller in-town lots to larger rural acreage further from the interstate — we scope each on its own terms.',
             'Cooke County land paired with a manufactured home stretches further than the same land paired with site-built construction.',
@@ -3530,7 +3505,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "decatur": {
-        "intro": "Decatur is the Wise County seat where DFW's suburban growth starts thinning into genuinely rural ranch land — Texas Homes Direct covers both ends of that transition without treating either as the exception.",
+        "intro": "Decatur is the Wise County seat where DFW's suburban growth starts thinning into genuinely rural ranch land — Texas Mobile Home Co covers both ends of that transition without treating either as the exception.",
         "buying": [
             'Wise County land around Decatur ranges from established in-town lots to larger ranch acreage further out — we scope the actual property rather than assuming one or the other.',
             'A HUD-code manufactured home remains the more affordable route into new construction throughout Wise County.',
@@ -3555,7 +3530,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "bowie": {
-        "intro": 'Bowie sits in Montague County near the Red River and the Oklahoma line, well outside the DFW growth ring — Texas Homes Direct still delivers here with the same firm pricing as closer to the metro.',
+        "intro": 'Bowie sits in Montague County near the Red River and the Oklahoma line, well outside the DFW growth ring — Texas Mobile Home Co still delivers here with the same firm pricing as closer to the metro.',
         "buying": [
             'Ranch country surrounds Bowie on every side, and Montague County acreage rarely arrives with the same well, fencing, or access setup twice — each parcel gets its own look.',
             'Price is the clearest difference between the two options in Montague County — manufactured construction comes in under site-built, same code standard.',
@@ -3580,7 +3555,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "jacksboro": {
-        "intro": 'Jacksboro is the Jack County seat, home to the historic Fort Richardson site, and about as far from the DFW growth ring as this batch of cities gets — Texas Homes Direct still covers it with the same process as anywhere closer in.',
+        "intro": 'Jacksboro is the Jack County seat, home to the historic Fort Richardson site, and about as far from the DFW growth ring as this batch of cities gets — Texas Mobile Home Co still covers it with the same process as anywhere closer in.',
         "buying": [
             'Jack County land around Jacksboro is almost entirely rural, and larger parcels are the norm rather than the exception — we scope acreage on its own terms.',
             'Jack County buyers who run the numbers on both paths typically land on manufactured, since it costs less for the same size home.',
@@ -3605,7 +3580,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "palestine": {
-        "intro": 'Palestine is the Anderson County seat deep in the East Texas Piney Woods, and Texas Homes Direct treats wooded East Texas land as its own category of site work rather than a variation on open prairie.',
+        "intro": 'Palestine is the Anderson County seat deep in the East Texas Piney Woods, and Texas Mobile Home Co treats wooded East Texas land as its own category of site work rather than a variation on open prairie.',
         "buying": [
             'Wooded Anderson County land around Palestine often needs clearing before a home can go in — we scope that work specifically rather than assuming a standard site.',
             'New construction near Anderson costs more site-built than it does manufactured, for a comparable HUD-code home.',
@@ -3630,7 +3605,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "jacksonville": {
-        "intro": 'Jacksonville is the largest town in Cherokee County, though Rusk to its south is the actual county seat — Texas Homes Direct covers both the same way regardless of which one holds the courthouse.',
+        "intro": 'Jacksonville is the largest town in Cherokee County, though Rusk to its south is the actual county seat — Texas Mobile Home Co covers both the same way regardless of which one holds the courthouse.',
         "buying": [
             'As the larger of the two main Cherokee County towns, Jacksonville draws buyers from a wide radius — we quote based on your actual property, not which town is closer.',
             'The cost advantage manufactured homes have over site-built construction holds up in Cherokee County the same as anywhere else we deliver.',
@@ -3655,7 +3630,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "rusk": {
-        "intro": "Rusk is the Cherokee County seat, smaller than Jacksonville to its north but home to the courthouse and the county's administrative center — Texas Homes Direct works from Rusk outward across the same county either way.",
+        "intro": "Rusk is the Cherokee County seat, smaller than Jacksonville to its north but home to the courthouse and the county's administrative center — Texas Mobile Home Co works from Rusk outward across the same county either way.",
         "buying": [
             "Being the county seat doesn't mean Rusk-area land is more developed than Jacksonville's — Cherokee County's Piney Woods terrain shapes site work throughout, courthouse town or not.",
             'Cherokee County buyers get a meaningfully lower price going manufactured over site-built, without sacrificing HUD-code construction standards.',
@@ -3680,7 +3655,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "henderson": {
-        "intro": "Henderson is the Rusk County seat in the heart of East Texas oil country, and Texas Homes Direct delivers to Rusk County's wooded and formerly-industrial land with the same firm pricing as anywhere else.",
+        "intro": "Henderson is the Rusk County seat in the heart of East Texas oil country, and Texas Mobile Home Co delivers to Rusk County's wooded and formerly-industrial land with the same firm pricing as anywhere else.",
         "buying": [
             'Some Rusk County land around Henderson was previously used for oil production, which can mean site conditions that need a closer look than typical wooded acreage — we confirm before quoting.',
             'Manufactured construction keeps its price edge over site-built in Rusk County — the same home costs less built this way.',
@@ -3705,7 +3680,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "kilgore": {
-        "intro": 'Kilgore is a Gregg County town still known for its downtown oil derricks, and Texas Homes Direct works with the same mix of wooded and formerly-industrial land here as anywhere else in East Texas oil country.',
+        "intro": 'Kilgore is a Gregg County town still known for its downtown oil derricks, and Texas Mobile Home Co works with the same mix of wooded and formerly-industrial land here as anywhere else in East Texas oil country.',
         "buying": [
             'Some Kilgore-area land carries the same prior-industrial-use questions as elsewhere in the East Texas oil patch — we confirm site conditions before quoting rather than assuming.',
             'A comparable site-built home near Gregg costs more than a new HUD-code manufactured home, which is the whole reason this comparison keeps coming up.',
@@ -3730,7 +3705,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "longview": {
-        "intro": 'Longview is the Gregg County seat and the largest town in this stretch of East Texas, drawing buyers from Kilgore and Gladewater alike — Texas Homes Direct covers the whole county from here outward.',
+        "intro": 'Longview is the Gregg County seat and the largest town in this stretch of East Texas, drawing buyers from Kilgore and Gladewater alike — Texas Mobile Home Co covers the whole county from here outward.',
         "buying": [
             "Kilgore and Gladewater buyers moving toward more in-town options often land in Longview, and the quote follows the property either way, not the relocation story.",
             'Gregg County buyers pricing a new home find manufactured construction wins on cost against site-built, size for size.',
@@ -3755,7 +3730,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "gladewater": {
-        "intro": "Gladewater is the quietest of the three Gregg County towns we cover, smaller than Longview and without Kilgore's oil-derrick landmarks — Texas Homes Direct treats it as its own market, not an afterthought to its bigger neighbors.",
+        "intro": "Gladewater is the quietest of the three Gregg County towns we cover, smaller than Longview and without Kilgore's oil-derrick landmarks — Texas Mobile Home Co treats it as its own market, not an afterthought to its bigger neighbors.",
         "buying": [
             "Gladewater-area land tends to be quieter and more residential than Kilgore's mix of in-town and formerly-industrial lots — we scope each property on its own terms regardless.",
             'The math still favors manufactured construction in Gregg County — a HUD-code home costs less than a site-built equivalent.',
@@ -3780,7 +3755,7 @@ CITY_COPY = {
         "lastModified": '2026-09-28',
     },
     "paris": {
-        "intro": 'Paris is the Lamar County seat and the largest town in this corner of Northeast Texas, best known outside the county for its own scaled Eiffel Tower replica downtown — Texas Homes Direct delivers here the same as anywhere closer to the metro.',
+        "intro": 'Paris is the Lamar County seat and the largest town in this corner of Northeast Texas, best known outside the county for its own scaled Eiffel Tower replica downtown — Texas Mobile Home Co delivers here the same as anywhere closer to the metro.',
         "buying": [
             "Bonham, Commerce, and the smaller Lamar County towns around Paris all route through the same team, and your quote reflects your property, not which of those pages you clicked first.",
             'A manufactured home built to current HUD code costs Lamar County buyers less than site-built construction, without a corresponding drop in quality.',
@@ -3806,7 +3781,7 @@ CITY_COPY = {
     },
     # ─── Batch 5 (2026-10-26): fresh copy, one lead concept per city ───
     "uvalde": {
-        "intro": "Uvalde County land you already own is where Texas Homes Direct starts. Whether it's a few acres or a corner of family property waiting for a house, we build the whole conversation around that existing ground, matching a new manufactured home to the land you have instead of the other way around.",
+        "intro": "Uvalde County land you already own is where Texas Mobile Home Co starts. Whether it's a few acres or a corner of family property waiting for a house, we build the whole conversation around that existing ground, matching a new manufactured home to the land you have instead of the other way around.",
         "buying": [
             'Owning the land changes what matters. Instead of shopping for a lot, an Uvalde buyer is mostly deciding where on the property the home should face, how far it sits from the road, and which floor plan suits the people moving in.',
             "Inherited or shared family acreage can come with title questions between relatives. Those don't stop a quote, but sorting them out early keeps the financing side of a purchase moving without surprises.",
@@ -3833,7 +3808,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "pearsall": {
-        "intro": 'Texas Homes Direct plans every Frio County delivery around the route a truck will actually take to your gate, whether the home is headed to an address in Pearsall or to land out on a rural county road.',
+        "intro": 'Texas Mobile Home Co plans every Frio County delivery around the route a truck will actually take to your gate, whether the home is headed to an address in Pearsall or to land out on a rural county road.',
         "buying": [
             'The highway gets a home to the county, but the last few miles decide how setup goes. If your route includes a gravel road, a low-water crossing or a tight gate, it gets looked at before your quote is final, so nothing about delivery is left to guesswork.',
             'Pricing a manufactured home against site-built construction is worth doing before you commit. We lay out the full home price so you can see how much of your Frio County budget remains for land improvements, fencing or a barn.',
@@ -3860,7 +3835,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "cotulla": {
-        "intro": "Texas Homes Direct doesn't treat an imperfect credit file as the end of the conversation in La Salle County. In Cotulla we start with where your credit actually stands, then look for the financing route that fits it.",
+        "intro": "Texas Mobile Home Co doesn't treat an imperfect credit file as the end of the conversation in La Salle County. In Cotulla we start with where your credit actually stands, then look for the financing route that fits it.",
         "buying": [
             "We can finance a home ourselves and also work with outside public and private lenders, which gives a Cotulla buyer more than one door to try. A no from one source doesn't settle the question for every source.",
             "If your income is variable, your job is new or your credit history is thin, tell us at the start. We'd rather match the real picture to a lender than chase an approval that falls apart later.",
@@ -3887,7 +3862,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "carrizo-springs": {
-        "intro": "Texas Homes Direct gives Carrizo Springs buyers the same straight answers by phone that anyone closer to a city would get. We handle a Dimmit County purchase by call, text and email, with no pressure to decide on anyone's schedule but yours.",
+        "intro": "Texas Mobile Home Co gives Carrizo Springs buyers the same straight answers by phone that anyone closer to a city would get. We handle a Dimmit County purchase by call, text and email, with no pressure to decide on anyone's schedule but yours.",
         "buying": [
             "Being far from a city doesn't change what you get from us. We give Dimmit County buyers the full floor plan list, the real price, and a clear explanation of every step.",
             "Because there's no sales pitch involved, you can take a quote home, share it with family, and come back with questions whenever you're ready. Nobody calls to push a deadline.",
@@ -3914,7 +3889,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "kerrville": {
-        "intro": "In Kerrville, Texas Homes Direct handles the site work along with the house. We coordinate the pad, utilities, blocking, tie downs and skirting for your Kerr County property, so the setup isn't a second project you have to manage.",
+        "intro": "In Kerrville, Texas Mobile Home Co handles the site work along with the house. We coordinate the pad, utilities, blocking, tie downs and skirting for your Kerr County property, so the setup isn't a second project you have to manage.",
         "buying": [
             'A flat lot and a sloped, rocky parcel need different site preparation. Whatever your Kerr County land looks like, the site is assessed in person so the setup plan fits the actual ground.',
             "With us handling the schedule, you aren't the one lining up a dirt crew, a plumber and an electrician around each other. Our team sequences the work and keeps you informed at each stage.",
@@ -3930,7 +3905,7 @@ CITY_COPY = {
         "localProof": 'Kerr County properties, in Kerrville and out on rural roads, all get the same in-person site assessment before setup.',
         "faq": [
             {"q": 'Who coordinates site work for a new home in Kerrville?',
-             "a": "We do. Texas Homes Direct schedules and manages the pad, utilities, blocking, tie downs and skirting, so you aren't coordinating separate crews yourself."},
+             "a": "We do. Texas Mobile Home Co schedules and manages the pad, utilities, blocking, tie downs and skirting, so you aren't coordinating separate crews yourself."},
             {"q": 'Can you set a home on a sloped Kerr County lot?',
              "a": 'It can, depending on the specific grade. Our site visit determines what pad preparation your property needs before the home is placed.'},
             {"q": 'Do you cover Kerr County beyond Kerrville itself?',
@@ -3941,7 +3916,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "fredericksburg": {
-        "intro": "Texas Homes Direct sets manufactured homes across Gillespie County, and each one is built to the federal HUD code, inspected at the plant while it's assembled, and labeled before it leaves. Around Fredericksburg, we put the construction details in front of you before you choose a model.",
+        "intro": "Texas Mobile Home Co sets manufactured homes across Gillespie County, and each one is built to the federal HUD code, inspected at the plant while it's assembled, and labeled before it leaves. Around Fredericksburg, we put the construction details in front of you before you choose a model.",
         "buying": [
             "Our homes are built in a plant, where framing, wiring and plumbing are assembled indoors and inspected as each section moves down the line. Ask, and we'll explain what that process covers for the model you like.",
             "Fredericksburg buyers can look closely at wall construction, insulation, windows and roofing on each model before choosing. We'll walk through the spec sheet line by line if that's how you like to compare.",
@@ -3968,7 +3943,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "brownwood": {
-        "intro": 'In Brownwood, the conversation with Texas Homes Direct can begin with a monthly payment you can live with. From that number we work backward to the Brown County homes and financing that fit it.',
+        "intro": 'In Brownwood, the conversation with Texas Mobile Home Co can begin with a monthly payment you can live with. From that number we work backward to the Brown County homes and financing that fit it.',
         "buying": [
             'Working from a monthly figure keeps the shopping honest. Instead of falling for a floor plan and stretching to afford it, you see which homes land comfortably inside your budget before you get attached to one.',
             'Loan term, down payment and the financing source all move that monthly number, so we lay out a few combinations side by side. Brownwood buyers can see exactly what changes when one piece changes.',
@@ -3995,7 +3970,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "comanche": {
-        "intro": 'Single wide or double wide is a decision Texas Homes Direct helps Comanche County buyers make early. We lay both out honestly, comparing footprint, room layout and price, so you pick the size that fits your household and your lot.',
+        "intro": 'Single wide or double wide is a decision Texas Mobile Home Co helps Comanche County buyers make early. We lay both out honestly, comparing footprint, room layout and price, so you pick the size that fits your household and your lot.',
         "buying": [
             'A single wide fits narrower lots and smaller budgets and works well for one or two people, a starter home, or a place on family land. A double wide opens up wider living rooms, bigger kitchens and more bedroom separation.',
             "Neither is the right answer for every Comanche family. We'll measure your intended site against each footprint and show what each size really costs before you lean either way.",
@@ -4022,7 +3997,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "stephenville": {
-        "intro": "Texas Homes Direct puts floor plans, photos and 3D tours online so Erath County buyers can study homes before calling anyone. When you do call from Stephenville, it's to get a firm quote on homes you've already shortlisted.",
+        "intro": "Texas Mobile Home Co shares floor plans, photos and 3D tours so Erath County buyers can study homes before calling anyone. When you do call from Stephenville, it's to get a firm quote on homes you've already shortlisted.",
         "buying": [
             'Browsing first means the first conversation is about specifics: this kitchen layout, that bedroom count, whether a given model fits your lot. It saves Erath County buyers from sitting through a generic sales pitch.',
             "Each listing shows bedrooms, bathrooms, square footage and photos, and several include a 3D walkthrough. If something isn't clear from the page, ask and we'll fill in the details.",
@@ -4037,7 +4012,7 @@ CITY_COPY = {
         ],
         "localProof": 'Erath County buyers in Stephenville and on rural land toward Dublin and Lingleville can do all their comparison shopping on our listings before the first call.',
         "faq": [
-            {"q": 'Can I browse manufactured homes for Stephenville online first?',
+            {"q": 'Can I browse manufactured homes for Stephenville first?',
              "a": 'Yes. Floor plans, photos and specs are on our site, and many homes include a 3D tour, so you can shortlist before calling.'},
             {"q": "Will you quote the exact homes I've shortlisted for Erath County?",
              "a": "We will. Send the home names and your property location, and we'll confirm availability and pricing for each."},
@@ -4049,7 +4024,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "meridian": {
-        "intro": 'Meridian is the Bosque County seat, and Texas Homes Direct helps you sort out deed restrictions, road frontage and local requirements for your parcel before a home is ever ordered.',
+        "intro": 'Meridian is the Bosque County seat, and Texas Mobile Home Co helps you sort out deed restrictions, road frontage and local requirements for your parcel before a home is ever ordered.',
         "buying": [
             "Requirements for placing a manufactured home vary by county, by whether you're inside a town's limits, and by what's written in your deed. We don't assume; we help you check what governs your specific Bosque County land.",
             "Answering those questions first prevents the worst kind of surprise, a home chosen and financed for a site where it can't actually go. It also tells you which paperwork to gather early.",
@@ -4076,7 +4051,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "glen-rose": {
-        "intro": 'Texas Homes Direct is a family-owned business, and in Glen Rose that means honest pricing, straight answers and help that continues after your Somervell County home is set.',
+        "intro": 'Texas Mobile Home Co is a family-owned business, and in Glen Rose that means honest pricing, straight answers and help that continues after your Somervell County home is set.',
         "buying": [
             'Being family-owned shows up in how we work: your questions get straight answers even when the answer is no, and nobody pushes you toward a bigger home than you asked about.',
             'Whether your Somervell County property is an in-town lot or open acreage, it gets the same attention to the details of the site.',
@@ -4089,7 +4064,7 @@ CITY_COPY = {
             "Call or message with your Somervell County address and a rough budget. You'll hear back from someone who can actually answer questions, not a call center.",
             "We'll take you through homes that fit, explain financing options, and set up a property visit when you're ready.",
         ],
-        "localProof": 'Somervell County buyers in Glen Rose and across the county deal with Texas Homes Direct directly, from the first call through setup.',
+        "localProof": 'Somervell County buyers in Glen Rose and across the county deal with Texas Mobile Home Co directly, from the first call through setup.',
         "faq": [
             {"q": 'Who will I actually talk to about a Glen Rose home?',
              "a": 'Our own family-owned business. You can reach us by phone or text at any stage, and questions after setup are welcome too.'},
@@ -4103,7 +4078,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "mineral-wells": {
-        "intro": 'Mineral Wells sits on the line between Palo Pinto and Parker counties. Texas Homes Direct confirms which side your parcel is on before anything else, because that answer sets whose requirements your home has to meet.',
+        "intro": 'Mineral Wells sits on the line between Palo Pinto and Parker counties. Texas Mobile Home Co confirms which side your parcel is on before anything else, because that answer sets whose requirements your home has to meet.',
         "buying": [
             'Two properties a few miles apart can fall under different county offices, and a parcel inside city limits adds another layer. We help you confirm which jurisdiction governs your land before any paperwork starts.',
             "Beyond the county question, the site work is planned for the property you actually have, whether that's a city lot or open acreage outside town.",
@@ -4130,7 +4105,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "wharton": {
-        "intro": "Texas Homes Direct walks Wharton County buyers through what happens between saying yes and moving in, one step at a time, so you always know what's done and what's next.",
+        "intro": "Texas Mobile Home Co walks Wharton County buyers through what happens between saying yes and moving in, one step at a time, so you always know what's done and what's next.",
         "buying": [
             'The sequence runs roughly like this: confirm the property, choose a floor plan, settle financing, complete the site visit and utility bid, then delivery and setup. Each step has a clear owner, and you get updates as each one finishes.',
             "Knowing the order ahead of time helps a Wharton County buyer plan around everything else in life, like selling a current house, ending a lease or coordinating family who'll help move.",
@@ -4157,7 +4132,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "el-campo": {
-        "intro": "If you're replacing an older mobile home on a Wharton County lot you already own near El Campo, Texas Homes Direct helps plan that swap, from the old home's removal to the new one's setup on the same spot.",
+        "intro": "If you're replacing an older mobile home on a Wharton County lot you already own near El Campo, Texas Mobile Home Co helps plan that swap, from the old home's removal to the new one's setup on the same spot.",
         "buying": [
             'Replacing a home on an existing lot raises its own questions: can the current utility connections be reused, does the new footprint fit, and what has to happen to the old unit first. We look at all of it before quoting.',
             'A newer manufactured home also brings modern insulation, windows and layouts compared with a decades-old unit, which can make a difference in comfort and upkeep.',
@@ -4184,7 +4159,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "edna": {
-        "intro": "Texas Homes Direct carries smaller floor plans for Jackson County buyers who don't need a big house, whether it's a compact home for one or two people or a place for an aging parent on family land near Edna.",
+        "intro": "Texas Mobile Home Co carries smaller floor plans for Jackson County buyers who don't need a big house, whether it's a compact home for one or two people or a place for an aging parent on family land near Edna.",
         "buying": [
             'Our smaller single wides and park models still include a full kitchen, bath and bedroom, at a lower price and on a smaller footprint. For one or two people in Jackson County, that can be plenty of home.',
             "If you're adding a second home to land that already has one, local rules about multiple dwellings can apply. We help you check what's allowed on your Jackson County parcel first.",
@@ -4211,7 +4186,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "port-lavaca": {
-        "intro": 'Texas Homes Direct gives Port Lavaca and Calhoun County buyers an itemized home price, so you know what the cash price covers before you commit. The list of what it covers is right on this page, so nothing hides in the fine print.',
+        "intro": 'Texas Mobile Home Co gives Port Lavaca and Calhoun County buyers an itemized home price, so you know what the cash price covers before you commit. The list of what it covers is right on this page, so nothing hides in the fine print.',
         "buying": [
             "An itemized home price makes comparing easy. Instead of guessing what a base figure leaves out, a Port Lavaca buyer reads what the cash price covers, item by item, and what's quoted on its own.",
             'Whether your Calhoun County property is an in-town lot or rural land, the home price stays the same; only the site-specific utility work varies.',
@@ -4238,7 +4213,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "hearne": {
-        "intro": 'Texas Homes Direct walks first-time buyers in Hearne through a manufactured home purchase one piece at a time, in plain language. Ask anything about a Robertson County home, however basic it seems.',
+        "intro": 'Texas Mobile Home Co walks first-time buyers in Hearne through a manufactured home purchase one piece at a time, in plain language. Ask anything about a Robertson County home, however basic it seems.',
         "buying": [
             'Before you decide anything, we go over the home price versus utility costs, how financing works, and what setup involves.',
             "Whether your Robertson County land is an older in-town lot or rural acreage, we look at the property you have, or help you think through what to look for if you don't have any yet.",
@@ -4265,7 +4240,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "madisonville": {
-        "intro": "If you're moving from city life onto rural Madison County land for the first time, Texas Homes Direct helps you think through what changes when the home goes on acreage near Madisonville instead of a subdivision lot.",
+        "intro": "If you're moving from city life onto rural Madison County land for the first time, Texas Mobile Home Co helps you think through what changes when the home goes on acreage near Madisonville instead of a subdivision lot.",
         "buying": [
             'In a city, water, sewer and power are already at the curb. On rural Madison County land, a well, a septic system and an electric run may all be part of the project, so understanding those pieces early avoids surprises.',
             "Rural driveways, gates and clearings also affect how a home gets delivered. We look at the property's access before quoting so the plan fits the land you bought.",
@@ -4292,7 +4267,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "crockett": {
-        "intro": "Crockett is the Houston County seat, and if your land has trees, a long driveway or soft ground, Texas Homes Direct plans access and clearing around what's actually there before your home is delivered.",
+        "intro": "Crockett is the Houston County seat, and if your land has trees, a long driveway or soft ground, Texas Mobile Home Co plans access and clearing around what's actually there before your home is delivered.",
         "buying": [
             'Wooded property can be beautiful and tricky at once. A driveway through trees, overhanging limbs and soft shoulders all affect delivery, so on Houston County land we look at access and the cleared area before your quote is final.',
             'Some buyers have already cleared a homesite; others still have standing trees where the home will go. Either is fine, as long as we plan the clearing and pad together before the home is ordered.',
@@ -4319,7 +4294,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "fairfield": {
-        "intro": 'In Fairfield, Texas Homes Direct can start with financing before land. We help Freestone County buyers learn what they can afford first, so the land search and the home search both start from a real number.',
+        "intro": 'In Fairfield, Texas Mobile Home Co can start with financing before land. We help Freestone County buyers learn what they can afford first, so the land search and the home search both start from a real number.',
         "buying": [
             "Knowing your financing range early keeps you from buying land that leaves too little room for the home, or falling for a floor plan the budget can't carry. Settling the budget first avoids that second-guessing.",
             'We can finance homes ourselves and also work with outside lenders, so a Fairfield buyer gets a realistic picture of options rather than a single yes or no.',
@@ -4346,7 +4321,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "mexia": {
-        "intro": "Whether you're weighing an in-town Mexia lot or a few acres outside it, Texas Homes Direct covers both, explaining how a home on a city lot differs from one on rural Limestone County land.",
+        "intro": "Whether you're weighing an in-town Mexia lot or a few acres outside it, Texas Mobile Home Co covers both, explaining how a home on a city lot differs from one on rural Limestone County land.",
         "buying": [
             "Inside Mexia city limits, utilities may be close by, but local requirements and lot dimensions can narrow which homes fit. Out in the county, you'd have more room but more site work. We help you weigh the trade-off honestly.",
             'Whichever direction you lean, we look at the specific property, including setbacks, access and existing connections, before recommending floor plans for it.',
@@ -4373,7 +4348,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "groesbeck": {
-        "intro": 'Groesbeck is the Limestone County seat, and Texas Homes Direct delivers to rural properties around it, where the route to the homesite matters as much as the home itself.',
+        "intro": 'Groesbeck is the Limestone County seat, and Texas Mobile Home Co delivers to rural properties around it, where the route to the homesite matters as much as the home itself.',
         "buying": [
             'If the way in includes a county road, a gate, a creek crossing or a long private drive, we map that path from the highway to your pad before quoting, so the delivery plan fits your land.',
             'Every parcel brings its own setup questions about placement and utilities, and we answer them for the property you actually have instead of a generic lot.',
@@ -4400,7 +4375,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "marlin": {
-        "intro": "If you're watching your budget closely in Marlin, you can still get a new home. Texas Homes Direct carries smaller, lower-cost manufactured homes for Falls County buyers who want something modern and reliable without paying for space they won't use.",
+        "intro": "If you're watching your budget closely in Marlin, you can still get a new home. Texas Mobile Home Co carries smaller, lower-cost manufactured homes for Falls County buyers who want something modern and reliable without paying for space they won't use.",
         "buying": [
             'Our more affordable single wides still come with full kitchens, modern insulation and new appliances. The right home is the one that fits your budget comfortably, not the largest one available.',
             'Whether your Falls County land is an older town lot or rural acreage, a smaller footprint fits more lots easily.',
@@ -4427,7 +4402,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "gilmer": {
-        "intro": 'Gilmer buyers can tour many of our homes online before they ever pick up the phone. Texas Homes Direct posts floor plans, photos and, for many models, full 3D walkthroughs, so Upshur County shoppers can explore rooms and layouts from home.',
+        "intro": 'Gilmer buyers can tour many of our homes before they ever pick up the phone. Texas Mobile Home Co posts floor plans, photos and, for many models, full 3D walkthroughs, so Upshur County shoppers can explore rooms and layouts from home.',
         "buying": [
             "A 3D tour shows how rooms connect, how the kitchen opens to the living area, and how much space the bedrooms really have. It answers questions a flat floor plan can't.",
             "Once you've found a home you like, we look at how that footprint fits your specific Upshur County site and its access, whether the land is open, wooded or rolling.",
@@ -4437,16 +4412,16 @@ CITY_COPY = {
             'The utility portion is priced separately: an estimate by phone, then an exact bid after our contractor visits your property, approved by you before work begins.',
         ],
         "gettingStarted": [
-            "Tour a few homes online and note what you like or don't about each. Those notes make the first call much more productive.",
+            "Tour a few homes and note what you like or don't about each. Those notes make the first call much more productive.",
             "We'll then confirm the homes are available, check them against your Upshur County land, and walk through financing.",
         ],
-        "localProof": 'Upshur County buyers from Gilmer to Ore City and Big Sandy can walk through our tour-equipped homes online before choosing which ones to ask about.',
+        "localProof": 'Upshur County buyers from Gilmer to Ore City and Big Sandy can walk through our tour-equipped homes before choosing which ones to ask about.',
         "faq": [
             {"q": 'Can I take a virtual tour of homes for Gilmer before calling?',
              "a": 'Yes. Many of our homes have 3D tours, and every listing has photos and floor plans you can review on our site.'},
             {"q": 'Do you deliver to wooded Upshur County property?',
              "a": 'Yes. We review driveway access and the homesite on wooded land before finalizing your quote.'},
-            {"q": 'Is the home in the online tour what gets delivered to Gilmer?',
+            {"q": 'Is the home in the tour what gets delivered to Gilmer?',
              "a": "You get the same model and floor plan. Finishes can vary by build, so we'll confirm the details on the specific home you choose."},
             {"q": 'Do I need land in Upshur County before requesting a quote?',
              "a": "No. You can get pricing while you're still looking for land, then confirm site details once you have it."},
@@ -4454,7 +4429,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "clarksville": {
-        "intro": "Texas Homes Direct prices homes for Clarksville and the rest of Red River County the same as homes headed closer to a city. Distance doesn't add a premium to the house itself.",
+        "intro": "Texas Mobile Home Co prices homes for Clarksville and the rest of Red River County the same as homes headed closer to a city. Distance doesn't add a premium to the house itself.",
         "buying": [
             "You won't find a distance surcharge built into our price. With us, the home price is the home price; any differences come from the specific site work your land needs, not your zip code.",
             'Whether your Red River County land is a town lot in Clarksville or rural acreage, each property gets reviewed for access before a quote is finalized.',
@@ -4482,7 +4457,7 @@ CITY_COPY = {
     },
     # ─── Batch 7 (2026-11-12): fresh copy, one lead concept per city ───
     "levelland": {
-        "intro": 'Levelland is the Hockley County seat, and if you already hold a deed to land around it, Texas Homes Direct starts from that parcel. We fit a new manufactured home to the ground you own instead of asking you to shop for a lot first.',
+        "intro": 'Levelland is the Hockley County seat, and if you already hold a deed to land around it, Texas Mobile Home Co starts from that parcel. We fit a new manufactured home to the ground you own instead of asking you to shop for a lot first.',
         "buying": [
             'With the land settled, the decisions narrow to placement and plan: which way the front door faces, how far the pad sits from the road, and how many bedrooms the household actually needs.',
             'When a parcel is held by several relatives or was inherited, the names on the title shape the financing paperwork. Clearing that up early keeps a Hockley County purchase moving once a floor plan is picked.',
@@ -4509,7 +4484,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "littlefield": {
-        "intro": 'Texas Homes Direct lays a single wide and a double wide side by side for Littlefield properties: footprint, room layout and price, so the size fits both the Lamb County lot and the household.',
+        "intro": 'Texas Mobile Home Co lays a single wide and a double wide side by side for Littlefield properties: footprint, room layout and price, so the size fits both the Lamb County lot and the household.',
         "buying": [
             'A single wide suits a narrower lot or a tighter budget and can hold two or three bedrooms comfortably. A double wide spreads out into a wider living room, a larger kitchen and more separation between bedrooms.',
             'We measure your intended site against each footprint before you lean one way, so the comparison reflects your actual Lamb County land instead of a brochure.',
@@ -4536,7 +4511,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "muleshoe": {
-        "intro": 'You can buy a home from Muleshoe without driving anywhere. Texas Homes Direct handles a Bailey County purchase by phone, text and email, from the first floor plan you look at to the paperwork that closes it.',
+        "intro": 'You can buy a home from Muleshoe without driving anywhere. Texas Mobile Home Co handles a Bailey County purchase by phone, text and email, from the first floor plan you look at to the paperwork that closes it.',
         "buying": [
             'Floor plans, photos and quotes arrive in writing, so you can compare them at the kitchen table and share them with family before deciding. Questions can come by call, text or email, whichever suits you.',
             "Distance doesn't trim the service. A Bailey County buyer sees the same homes, the same prices and the same explanation of each step as someone next door to a metro.",
@@ -4563,7 +4538,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "plainview": {
-        "intro": 'Plainview is the Hale County seat, and Texas Homes Direct gives every buyer there an itemized number for the home. The checklist on this page shows what the cash price covers, so nothing is hidden in fine print.',
+        "intro": 'Plainview is the Hale County seat, and Texas Mobile Home Co gives every buyer there an itemized number for the home. The checklist on this page shows what the cash price covers, so nothing is hidden in fine print.',
         "buying": [
             "An itemized figure makes comparing homes simple. You see what the cash price covers and what's quoted on its own, so the number on the quote means the same thing from home to home.",
             'Hale County properties vary from in-town lots to open acreage, but the home price stays the same across them. Only the site-specific utility work changes from one address to the next.',
@@ -4590,7 +4565,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "tulia": {
-        "intro": 'Tulia is the Swisher County seat, and a quote from Texas Homes Direct comes with no deadline attached. You can take it home, think it over and come back with questions on your own schedule, with no pressure to sign.',
+        "intro": 'Tulia is the Swisher County seat, and a quote from Texas Mobile Home Co comes with no deadline attached. You can take it home, think it over and come back with questions on your own schedule, with no pressure to sign.',
         "buying": [
             "If a smaller or less expensive home suits Swisher County land better, we'll say so, even when it's the lower sale.",
             "A quote stays with you as long as you need it. If you want to compare it with other homes, revisit your budget or talk it through with family, there's no reminder call pushing a date.",
@@ -4617,7 +4592,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "hereford": {
-        "intro": "Hereford is the Deaf Smith County seat, and Texas Homes Direct opens more than one financing door there. We finance homes ourselves and work with outside public and private lenders, so one decline doesn't end the conversation.",
+        "intro": "Hereford is the Deaf Smith County seat, and Texas Mobile Home Co opens more than one financing door there. We finance homes ourselves and work with outside public and private lenders, so one decline doesn't end the conversation.",
         "buying": [
             'Different lenders weigh income, credit history and down payment differently. Trying the right source for your situation matters more than trying the first one available.',
             'We start with an honest look at where your finances stand, then match you to the programs most likely to approve, rather than submitting everywhere and hoping.',
@@ -4644,22 +4619,22 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "canyon": {
-        "intro": "Canyon is the Randall County seat, and you can study most of Texas Homes Direct's floor plans before you ever call. Every listing shows photos, specs and square footage, and many include a 3D walkthrough, so the first conversation is about homes you've already picked out.",
+        "intro": "Canyon is the Randall County seat, and you can study most of Texas Mobile Home Co's floor plans before you ever call. Every listing shows photos, specs and square footage, and many include a 3D walkthrough, so the first conversation is about homes you've already picked out.",
         "buying": [
             "Walking through a home in 3D shows the flow from entry to kitchen to bedrooms in a way a printed floor plan can't, including how open the living space feels.",
             'Browsing first keeps the phone call short and specific: this layout, that bedroom count, and whether a given model fits your Randall County lot.',
         ],
         "pricingExplainer": [
-            'When you ask about a home you toured online, the Canyon quote covers that home and everything on the list above, fixed once accepted.',
+            'When you ask about a home you toured, the Canyon quote covers that home and everything on the list above, fixed once accepted.',
             'Utilities are the one piece priced afterward: a phone estimate, then an exact bid from our contractor after visiting your Randall County property, for you to approve.',
         ],
         "gettingStarted": [
             "Save the listings you like and send us their names. We'll confirm availability and pricing on that shortlist right away.",
             'After that, we check the homes against your property and go over financing for each.',
         ],
-        "localProof": 'Randall County homesites around Canyon, and those toward Amarillo and Hereford, can start with our online listings and 3D tours before the first call.',
+        "localProof": 'Randall County homesites around Canyon, and those toward Amarillo and Hereford, can start with our listings and 3D tours before the first call.',
         "faq": [
-            {"q": 'Can I tour Canyon-area homes online before calling you?',
+            {"q": 'Can I tour Canyon-area homes before calling you?',
              "a": 'Yes. Listings include photos, floor plans and specs, and many have a 3D tour you can walk through from home.'},
             {"q": "Will you quote homes I've shortlisted for Randall County?",
              "a": "We will. Name the homes and say roughly where your Randall County land sits; we'll come back with availability and pricing for each one."},
@@ -4671,7 +4646,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "dumas": {
-        "intro": "Dumas is the Moore County seat, and Texas Homes Direct lays out a Moore County purchase as a written sequence of steps, so at any point you know what's finished and what comes next, with updates at each stage.",
+        "intro": "Dumas is the Moore County seat, and Texas Mobile Home Co lays out a Moore County purchase as a written sequence of steps, so at any point you know what's finished and what comes next, with updates at each stage.",
         "buying": [
             'You get updates at each stage, so you know where the financing, the site visit and the delivery plan stand without having to chase anyone for news.',
             'Seeing the sequence early makes it easier to plan everything around it, such as a lease ending, a current house to sell, or family lining up to help with the move.',
@@ -4698,7 +4673,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "borger": {
-        "intro": "If an older mobile home already sits on your Borger-area lot, Texas Homes Direct can plan its replacement. We work through the old unit's removal and the new home's setup on the same Hutchinson County spot as one project.",
+        "intro": "If an older mobile home already sits on your Borger-area lot, Texas Mobile Home Co can plan its replacement. We work through the old unit's removal and the new home's setup on the same Hutchinson County spot as one project.",
         "buying": [
             'Replacing a home raises its own questions: whether existing water, septic and electric connections can be reused, whether a new footprint fits, and what must happen to the old unit first. We look at each before quoting.',
             'A new home also brings current insulation, windows and layouts, which is a noticeable change from a unit built decades ago.',
@@ -4725,7 +4700,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "pampa": {
-        "intro": "Pampa is the Gray County seat, and Texas Homes Direct helps buyers there start from the monthly payment instead of the sticker price. Name a range you're comfortable with, and we work backward to the homes and financing that land inside it.",
+        "intro": "Pampa is the Gray County seat, and Texas Mobile Home Co helps buyers there start from the monthly payment instead of the sticker price. Name a range you're comfortable with, and we work backward to the homes and financing that land inside it.",
         "buying": [
             'Starting from a payment keeps the search honest. You see which floor plans fit before you get attached to one that would stretch the budget.',
             "The home's price, your down payment, the loan term and the lender all move that monthly figure. We lay out a few combinations side by side so you can see what each lever changes.",
@@ -4752,7 +4727,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "perryton": {
-        "intro": "Perryton is the Ochiltree County seat, and a home delivered there costs the same as one delivered closer to a city. Texas Homes Direct doesn't add a distance surcharge to the house itself; the price follows the home you choose.",
+        "intro": "Perryton is the Ochiltree County seat, and a home delivered there costs the same as one delivered closer to a city. Texas Mobile Home Co doesn't add a distance surcharge to the house itself; the price follows the home you choose.",
         "buying": [
             'The home price is the home price. Any difference between two Ochiltree County addresses comes from the site work each property needs, not from how far it is from anywhere.',
             "Land here ranges from town lots to open acreage, and each property's access is reviewed before a quote is finalized.",
@@ -4779,7 +4754,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "spearman": {
-        "intro": 'Spearman is the Hansford County seat, and before a home is ordered, Texas Homes Direct helps you check what applies to your parcel: deed restrictions, city limits and county requirements, which can differ from one piece of land to the next.',
+        "intro": 'Spearman is the Hansford County seat, and before a home is ordered, Texas Mobile Home Co helps you check what applies to your parcel: deed restrictions, city limits and county requirements, which can differ from one piece of land to the next.',
         "buying": [
             "Rules for placing a manufactured home vary by county, by whether the land is inside a town's limits, and by what the deed says. We help you confirm what governs your Hansford County land rather than assuming.",
             "Checking first avoids the worst surprise, a home chosen and financed for a site where it can't actually go, and tells you which documents to gather early.",
@@ -4806,7 +4781,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "dalhart": {
-        "intro": 'Dalhart sits in both Dallam and Hartley counties, so which side of the line your land falls on decides whose requirements apply. Texas Homes Direct checks that first, before any paperwork for your home begins.',
+        "intro": 'Dalhart sits in both Dallam and Hartley counties, so which side of the line your land falls on decides whose requirements apply. Texas Mobile Home Co checks that first, before any paperwork for your home begins.',
         "buying": [
             'Two Dalhart-area properties can fall under different county offices, and land inside city limits adds another layer. We help you confirm the jurisdiction for your parcel before choosing a home.',
             'Beyond that question, the home price is the same on either side of the line; only the site work for your particular property changes.',
@@ -4833,7 +4808,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "canadian": {
-        "intro": 'Texas Homes Direct carries compact floor plans for Hemphill County, including one-bedroom tiny homes and smaller single wides, alongside full-size double wides for Canadian buyers who want more room.',
+        "intro": 'Texas Mobile Home Co carries compact floor plans for Hemphill County, including one-bedroom tiny homes and smaller single wides, alongside full-size double wides for Canadian buyers who want more room.',
         "buying": [
             'A smaller home keeps the footprint and the price down while still including a full kitchen, bath and bedroom. For one or two people, that can be all the space worth maintaining.',
             "If the home would join another dwelling on the same property, rules about multiple homes on one parcel can apply. We help you check what's allowed on your Hemphill County land first.",
@@ -4860,7 +4835,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "shamrock": {
-        "intro": "A credit history with bumps in it doesn't disqualify you in Shamrock. Texas Homes Direct looks at where your credit actually stands in Wheeler County, then searches for a financing route that fits it.",
+        "intro": "A credit history with bumps in it doesn't disqualify you in Shamrock. Texas Mobile Home Co looks at where your credit actually stands in Wheeler County, then searches for a financing route that fits it.",
         "buying": [
             'Thin credit files, past late payments and recent job changes are each treated differently from one lender to the next. Hearing the real picture early lets us aim for the program most likely to work.',
             'Between our own financing and outside public and private lenders, one decline is rarely the final word.',
@@ -4887,7 +4862,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "clarendon": {
-        "intro": 'Clarendon is the Donley County seat, and Texas Homes Direct is family-owned. Buyers there can reach us by call, text or email at every step, from the first question through setup.',
+        "intro": 'Clarendon is the Donley County seat, and Texas Mobile Home Co is family-owned. Buyers there can reach us by call, text or email at every step, from the first question through setup.',
         "buying": [
             "Being family-owned shows up in small ways: the person who answered your first call knows your file, and answers come straight even when they're no.",
             'Donley County properties range from town lots to open land, and each one gets the same attention to its own site details.',
@@ -4903,7 +4878,7 @@ CITY_COPY = {
         "localProof": 'Donley County homesites around Clarendon, and toward Shamrock and Amarillo, work with our family-owned business from start to finish.',
         "faq": [
             {"q": 'Who will I talk to about a Clarendon home?',
-             "a": 'Texas Homes Direct itself, by call, text or email, from your first question to the day the home is set.'},
+             "a": 'Texas Mobile Home Co itself, by call, text or email, from your first question to the day the home is set.'},
             {"q": 'Is all of Donley County within reach for delivery?',
              "a": 'It is. With your address in hand, we work out the route in and how setup will go on that property.'},
             {"q": 'Can I reach you after my Clarendon home is set?',
@@ -4914,7 +4889,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "brownfield": {
-        "intro": 'Brownfield is the Terry County seat, and every Texas Homes Direct quote there is backed by an in-person site visit. Our own contractor walks your property before utility work is priced, so the plan matches the actual ground.',
+        "intro": 'Brownfield is the Terry County seat, and every Texas Mobile Home Co quote there is backed by an in-person site visit. Our own contractor walks your property before utility work is priced, so the plan matches the actual ground.',
         "buying": [
             'The visit looks at where the pad will go, how a delivery truck reaches it, and how far the property sits from existing water, septic and electric connections.',
             'What the contractor finds becomes an exact utility bid you can read and approve, instead of a figure guessed from a map.',
@@ -4941,7 +4916,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "seminole": {
-        "intro": 'Seminole is the Gaines County seat, and with Texas Homes Direct the financing conversation can come before the land search. Knowing what you can afford first lets the lot and the home both start from a real number.',
+        "intro": 'Seminole is the Gaines County seat, and with Texas Mobile Home Co the financing conversation can come before the land search. Knowing what you can afford first lets the lot and the home both start from a real number.',
         "buying": [
             "A financing range set early keeps you from buying land that leaves too little for the home, or choosing a floor plan the budget can't carry.",
             'We finance homes ourselves and work with outside lenders, so a Gaines County buyer gets a realistic view of options rather than a single yes or no.',
@@ -4968,7 +4943,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "lamesa": {
-        "intro": "If you've never bought a manufactured home, Texas Homes Direct explains each part of a Dawson County purchase in plain language, from Lamesa outward. There's no jargon, and no question is too basic.",
+        "intro": "If you've never bought a manufactured home, Texas Mobile Home Co explains each part of a Dawson County purchase in plain language, from Lamesa outward. There's no jargon, and no question is too basic.",
         "buying": [
             'We walk a first purchase through three topics before asking for any decision: how the home price differs from utility costs, how approval for a manufactured home loan works, and what setup covers.',
             "Whether you already own a Dawson County lot or haven't started looking, we can begin, and we'll point out what to check on any land you're considering.",
@@ -4995,7 +4970,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "slaton": {
-        "intro": "Slaton shares Lubbock County with Lubbock, and whether your property sits inside Slaton's city limits or out in the county changes what applies to a new home. Texas Homes Direct sorts that out with you before a floor plan is chosen.",
+        "intro": "Slaton shares Lubbock County with Lubbock, and whether your property sits inside Slaton's city limits or out in the county changes what applies to a new home. Texas Mobile Home Co sorts that out with you before a floor plan is chosen.",
         "buying": [
             'On an in-town Slaton lot, services may already be close, though lot dimensions and local requirements can limit which homes fit. Land in the county gives you more room and calls for more site work.',
             'Whichever it is, setbacks, access and any existing service lines on that exact property guide which floor plans we suggest.',
@@ -5022,7 +4997,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "post": {
-        "intro": 'Post is the Garza County seat, and Texas Homes Direct puts every quote there in writing, so you can lay several homes next to each other and compare complete numbers instead of remembering phone conversations.',
+        "intro": 'Post is the Garza County seat, and Texas Mobile Home Co puts every quote there in writing, so you can lay several homes next to each other and compare complete numbers instead of remembering phone conversations.',
         "buying": [
             "A written quote lists the home, its price and what's included. Two or three of them side by side make differences in size and value easy to see.",
             'Writing things down also helps when family members are part of the decision; everyone reads the same figures.',
@@ -5049,7 +5024,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "big-spring": {
-        "intro": 'Big Spring is the Howard County seat, and each HUD-code manufactured home Texas Homes Direct sells there is built to that federal standard, inspected during construction and labeled before it leaves the plant.',
+        "intro": 'Big Spring is the Howard County seat, and each HUD-code manufactured home Texas Mobile Home Co sells there is built to that federal standard, inspected during construction and labeled before it leaves the plant.',
         "buying": [
             'Factory building means framing, wiring and plumbing come together indoors, out of the weather, under a consistent inspection process.',
             "You can compare wall construction, insulation, windows and roofing between models before choosing, and we'll go through the spec sheet line by line if that's how you like to decide.",
@@ -5076,7 +5051,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "andrews": {
-        "intro": "Andrews is the Andrews County seat, and Texas Homes Direct plans the route to your homesite before anything else. How a delivery truck reaches the pad matters as much as the home that's on it.",
+        "intro": "Andrews is the Andrews County seat, and Texas Mobile Home Co plans the route to your homesite before anything else. How a delivery truck reaches the pad matters as much as the home that's on it.",
         "buying": [
             'County roads, long private drives, gates and low spots all affect how a home arrives. We review the path from the nearest highway to your pad so the delivery plan fits the land.',
             'Each property gets its own look at placement and utilities, rather than being treated as a generic lot.',
@@ -5103,7 +5078,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "monahans": {
-        "intro": 'Monahans is the Ward County seat. Buy a home there through Texas Homes Direct and we coordinate the entire install, from leveling the pad to the last piece of skirting, rather than handing you a list of contractors to manage.',
+        "intro": 'Monahans is the Ward County seat. Buy a home there through Texas Mobile Home Co and we coordinate the entire install, from leveling the pad to the last piece of skirting, rather than handing you a list of contractors to manage.',
         "buying": [
             "The order matters on an install: dirt work before blocking, blocking before tie-downs, utilities before skirting closes everything in. We set that order for your Ward County site and tell you as each piece is done.",
             'None of it is planned from a map. Someone from our side looks at the ground in person before the setup plan is written.',
@@ -5116,7 +5091,7 @@ CITY_COPY = {
             'A few phone photos of the planned homesite, showing the ground, any brush and the way in, let us prepare before the in-person assessment.',
             'After that, a floor plan is matched to the homesite, financing is lined up, and the assessment visit goes on the calendar.',
         ],
-        "localProof": 'Ward County properties in Monahans and out toward Pecos have every part of setup coordinated by Texas Homes Direct.',
+        "localProof": 'Ward County properties in Monahans and out toward Pecos have every part of setup coordinated by Texas Mobile Home Co.',
         "faq": [
             {"q": 'Do I have to hire my own crews for site work in Monahans?',
              "a": 'No. We schedule and oversee the pad, utility connections, blocking, tie-downs and skirting ourselves.'},
@@ -5130,7 +5105,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "pecos": {
-        "intro": 'Pecos is the Reeves County seat, and Texas Homes Direct spells out what a home includes before you sign: the cash-price checklist and the setup checklist on this page show it item by item.',
+        "intro": 'Pecos is the Reeves County seat, and Texas Mobile Home Co spells out what a home includes before you sign: the cash-price checklist and the setup checklist on this page show it item by item.',
         "buying": [
             "Knowing what's included matters most when comparing quotes. Ours lists every item in the cash price, from AC to title, so the comparison is fair.",
             'The setup checklist also shows the work our crew handles on site, from the base pad to the skirting, so you can see what happens between delivery and move-in.',
@@ -5200,9 +5175,9 @@ out.append("""/**
  *   - No county-specific regulations, statistics, market claims, or soil
  *     conditions that weren't explicitly provided.
  *   - No competitor names or competitor pricing.
- *   - Never state or imply whether Texas Homes Direct has a physical
+ *   - Never state or imply whether Texas Mobile Home Co has a physical
  *     location.
- *   - Always "Texas Homes Direct" — never "THD".
+ *   - Always "Texas Mobile Home Co" — never abbreviate the company name.
  *   - No land sales or land-home packages — homes only.
  *   - No Spanish-language content.
  *   - Land placement phrasing, when used, stays consistent: "family land,

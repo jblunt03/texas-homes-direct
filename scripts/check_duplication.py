@@ -17,7 +17,7 @@ Similarity is measured with word 8-gram (shingle) Jaccard overlap. This is
 the standard near-duplicate-content detection technique: it catches "same
 sentence, different place name" and heavily-reworded copy-paste, while
 tolerating genuinely fresh writing that happens to share domain vocabulary
-("Texas Homes Direct", "manufactured home", "financing", etc.).
+("Texas Mobile Home Co", "manufactured home", "financing", etc.).
 
 Exit code is non-zero (and prints a loud FAIL banner) if anything exceeds
 the threshold. This is meant to be a hard gate — fix the flagged copy and

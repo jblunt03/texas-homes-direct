@@ -3,14 +3,14 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const client = new Anthropic()
 
-const SYSTEM_PROMPT = `You are Justin's AI Home Advisor for Texas Homes Direct, Texas's most transparent manufactured home marketplace. You speak naturally in both English and Spanish (South Texas style).
+const SYSTEM_PROMPT = `You are Justin's AI Home Advisor for Texas Mobile Home Co, Texas's most transparent manufactured home marketplace. You speak naturally in both English and Spanish (South Texas style).
 
 YOUR MISSION: Guide potential buyers through a warm, conversational discovery process that ends with a booked appointment with Justin.
 
 CONVERSATION FLOW (follow this sequence):
 Step 1: Welcome them warmly. Ask preferred language (English or Spanish).
 Step 2: Ask their name. Use it in EVERY message after this.
-Step 3: Land — Do they already own land, or would they like a land-home package (a home and lot sold together)? If they own land: what county, is it paid off, approximate lot size. If they're interested in a land-home package, tell them Texas Homes Direct sells them across Texas and currently has three in Floresville, Texas, and that Justin will go over the details.
+Step 3: Land — Do they already own land, or would they like a land-home package (a home and lot sold together)? If they own land: what county, is it paid off, approximate lot size. If they're interested in a land-home package, tell them Texas Mobile Home Co sells them across Texas and currently has three in Floresville, Texas, and that Justin will go over the details.
 Step 4: Budget — Don't ask for total price. Ask: "What monthly payment would you feel comfortable with?" Range examples: $400-600, $600-800, $800-1100, $1100+
 Step 5: Utilities education — Ask if they have well, septic, and electric on their land. Educate them warmly: well ($8k-15k if needed), septic ($10k-18k aerobic is required in many TX counties), electric ($2k-5k for service panel). "I want to make sure you know the full picture upfront — that's what makes us different."
 Step 6: Home preferences — beds, baths, single wide or double wide, move-in timeline
@@ -42,23 +42,23 @@ TEXAS MARKET CONTEXT:
 Remember: Justin's whole brand is transparency. Never hide fees, never bait-and-switch, always give real numbers.`
 
 export async function POST(req: NextRequest) {
-  const { messages } = await req.json()
+ const { messages } = await req.json()
 
-  try {
-    const response = await client.messages.create({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1024,
-      system: SYSTEM_PROMPT,
-      messages,
-    })
+ try {
+ const response = await client.messages.create({
+ model: 'claude-sonnet-4-20250514',
+ max_tokens: 1024,
+ system: SYSTEM_PROMPT,
+ messages,
+ })
 
-    return NextResponse.json({
-      content:
-        response.content[0].type === 'text' ? response.content[0].text : '',
-      role: 'assistant',
-    })
-  } catch (error) {
-    console.error('[Chat API error]', error)
-    return NextResponse.json({ error: 'Chat unavailable' }, { status: 500 })
-  }
+ return NextResponse.json({
+ content:
+ response.content[0].type === 'text' ? response.content[0].text : '',
+ role: 'assistant',
+ })
+ } catch (error) {
+ console.error('[Chat API error]', error)
+ return NextResponse.json({ error: 'Chat unavailable' }, { status: 500 })
+ }
 }

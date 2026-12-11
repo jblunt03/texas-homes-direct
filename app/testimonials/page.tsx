@@ -10,187 +10,187 @@ import { googleReviewUrl } from '@/lib/googleReview'
 // quotes, no star averages or review counts, and no Review/AggregateRating
 // schema.
 
-const SITE_URL = 'https://www.texashomesdirect.com'
+const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/testimonials`
 const TITLE = 'Customer Reviews from Google'
 const DESCRIPTION =
-  'Read Texas Homes Direct reviews from our Google Business Profile, learn how to leave your own, and request a free quote.'
+ 'Read Texas Mobile Home Co reviews from our Google Business Profile, learn how to leave your own, and request a free quote.'
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
+ title: TITLE,
+ description: DESCRIPTION,
+ alternates: { canonical: PAGE_URL },
 }
 
 const STEPS = [
-  'Open our Google review page with the button below.',
-  'Sign in to your Google account and choose a star rating.',
-  'Write a few words about your experience and post it.',
+ 'Open our Google review page with the button below.',
+ 'Sign in to your Google account and choose a star rating.',
+ 'Write a few words about your experience and post it.',
 ]
 
 function reviewFaq(reviewUrl: string | null) {
-  return [
-  {
-    q: 'Where do the reviews on this page come from?',
-    a: 'They come from the Texas Homes Direct Google Business Profile. The widget on this page loads them from Google, so they read the way customers posted them there.',
-  },
-  {
-    q: 'How do I leave a review for Texas Homes Direct?',
-    a: reviewUrl
-      ? 'Use the “Leave a Google review” button on this page. It opens our Google review form, where you sign in to a Google account, pick a star rating and write about your experience.'
-      : 'The reviews on this page come from the Texas Homes Direct Google Business Profile. A link to write a review is not shown on this page yet.',
-  },
-  {
-    q: 'Where can I see your homes?',
-    a: 'Every home we offer is on our Browse page. Each listing has photos or a floor plan, its exact square footage, and a 3D tour where one is available.',
-  },
-  {
-    q: 'How do I get a quote?',
-    a: 'Request a delivery quote through our contact form or call (830) 381-1309.',
-  },
-  ]
+ return [
+ {
+ q: 'Where do the reviews on this page come from?',
+ a: 'They come from the Texas Mobile Home Co Google Business Profile. The widget on this page loads them from Google, so they read the way customers posted them there.',
+ },
+ {
+ q: 'How do I leave a review for Texas Mobile Home Co?',
+ a: reviewUrl
+ ? 'Use the “Leave a Google review” button on this page. It opens our Google review form, where you sign in to a Google account, pick a star rating and write about your experience.'
+ : 'The reviews on this page come from the Texas Mobile Home Co Google Business Profile. A link to write a review is not shown on this page yet.',
+ },
+ {
+ q: 'Where can I see your homes?',
+ a: 'Every home we offer is on our Browse page. Each listing has photos or a floor plan, its exact square footage, and a 3D tour where one is available.',
+ },
+ {
+ q: 'How do I get a quote?',
+ a: 'Request a delivery quote through our contact form or call (830) 381-1309.',
+ },
+ ]
 }
 
 export default function TestimonialsPage() {
-  const reviewUrl = googleReviewUrl()
-  const FAQ = reviewFaq(reviewUrl)
-  const breadcrumbJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Reviews', item: PAGE_URL },
-    ],
-  }
+ const reviewUrl = googleReviewUrl()
+ const FAQ = reviewFaq(reviewUrl)
+ const breadcrumbJsonLd = {
+ '@context': 'https://schema.org',
+ '@type': 'BreadcrumbList',
+ itemListElement: [
+ { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+ { '@type': 'ListItem', position: 2, name: 'Reviews', item: PAGE_URL },
+ ],
+ }
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  }
+ const faqJsonLd = {
+ '@context': 'https://schema.org',
+ '@type': 'FAQPage',
+ mainEntity: FAQ.map((item) => ({
+ '@type': 'Question',
+ name: item.q,
+ acceptedAnswer: { '@type': 'Answer', text: item.a },
+ })),
+ }
 
-  const webPageJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': PAGE_URL,
-    url: PAGE_URL,
-    name: TITLE,
-    description: DESCRIPTION,
-    dateModified: '2026-11-10',
-    speakable: {
-      '@type': 'SpeakableSpecification',
-      cssSelector: ['.bmh-faq-speakable', '.bmh-explainer-lead'],
-    },
-  }
+ const webPageJsonLd = {
+ '@context': 'https://schema.org',
+ '@type': 'WebPage',
+ '@id': PAGE_URL,
+ url: PAGE_URL,
+ name: TITLE,
+ description: DESCRIPTION,
+ dateModified: '2026-11-10',
+ speakable: {
+ '@type': 'SpeakableSpecification',
+ cssSelector: ['.bmh-faq-speakable', '.bmh-explainer-lead'],
+ },
+ }
 
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
+ return (
+ <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
 
-      {/* BREADCRUMBS */}
-      <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
-        <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
-          <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
-          <span aria-hidden="true">/</span>
-          <span>Reviews</span>
-        </div>
-      </nav>
+ {/* BREADCRUMBS */}
+ <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
+ <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
+ <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
+ <span aria-hidden="true">/</span>
+ <span>Reviews</span>
+ </div>
+ </nav>
 
-      {/* PAGE HEADER */}
-      <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
-        <div className="bmh-container">
-          <span className="bmh-eyebrow">Reviews</span>
-          <h1>
-            What Texas families
-            <br />
-            <em>are saying.</em>
-          </h1>
-          <p className="bmh-lead bmh-explainer-lead">
-            The reviews below come straight from the Texas Homes Direct Google Business Profile, shown
-            the way customers posted them on Google.
-          </p>
-        </div>
-      </section>
+ {/* PAGE HEADER */}
+ <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
+ <div className="bmh-container">
+ <span className="bmh-eyebrow">Reviews</span>
+ <h1>
+ What Texas families
+ <br />
+ <em>are saying.</em>
+ </h1>
+ <p className="bmh-lead bmh-explainer-lead">
+ The reviews below come straight from the Texas Mobile Home Co Google Business Profile, shown
+ the way customers posted them on Google.
+ </p>
+ </div>
+ </section>
 
-      {/* GOOGLE REVIEWS (Featurable widget) */}
-      <div style={{ padding: '32px 0', borderBottom: '1px solid var(--color-hairline)', background: 'var(--color-canvas)' }}>
-        <div className="bmh-container">
-          <FeaturableReviews />
-        </div>
-      </div>
+ {/* GOOGLE REVIEWS (Featurable widget) */}
+ <div style={{ padding: '32px 0', borderBottom: '1px solid var(--color-hairline)', background: 'var(--color-canvas)' }}>
+ <div className="bmh-container">
+ <FeaturableReviews />
+ </div>
+ </div>
 
-      {/* HOW TO LEAVE A REVIEW — button only when a Place ID is configured */}
-      {reviewUrl && (
-      <section className="bmh-section bmh-surface-card">
-        <div className="bmh-container-narrow">
-          <span className="bmh-eyebrow">Already a customer?</span>
-          <div className="bmh-spacer-sm" />
-          <h2 className="bmh-city-h2">How to Leave a Review</h2>
-          <div className="bmh-spacer-md" />
-          <ol className="bmh-lead" style={{ paddingLeft: 22, display: 'grid', gap: 8, listStyle: 'decimal' }}>
-            {STEPS.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-          <div className="bmh-spacer-lg" />
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <a
-              href={reviewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bmh-btn bmh-btn-primary bmh-btn-lg"
-            >
-              Leave a Google review →
-            </a>
-            <Link href="/contact" className="bmh-btn bmh-btn-secondary bmh-btn-lg">
-              Send us a note
-            </Link>
-          </div>
-        </div>
-      </section>
-      )}
+ {/* HOW TO LEAVE A REVIEW — button only when a Place ID is configured */}
+ {reviewUrl && (
+ <section className="bmh-section bmh-surface-card">
+ <div className="bmh-container-narrow">
+ <span className="bmh-eyebrow">Already a customer?</span>
+ <div className="bmh-spacer-sm" />
+ <h2 className="bmh-city-h2">How to Leave a Review</h2>
+ <div className="bmh-spacer-md" />
+ <ol className="bmh-lead" style={{ paddingLeft: 22, display: 'grid', gap: 8, listStyle: 'decimal' }}>
+ {STEPS.map((s) => (
+ <li key={s}>{s}</li>
+ ))}
+ </ol>
+ <div className="bmh-spacer-lg" />
+ <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+ <a
+ href={reviewUrl}
+ target="_blank"
+ rel="noopener noreferrer"
+ className="bmh-btn bmh-btn-primary bmh-btn-lg"
+ >
+ Leave a Google review →
+ </a>
+ <Link href="/contact" className="bmh-btn bmh-btn-secondary bmh-btn-lg">
+ Send us a note
+ </Link>
+ </div>
+ </div>
+ </section>
+ )}
 
-      {/* WE HANDLE IT ALL */}
-      <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
-        <div className="bmh-container">
-          <TurnkeyChecklist />
-        </div>
-      </section>
+ {/* WE HANDLE IT ALL */}
+ <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
+ <div className="bmh-container">
+ <TurnkeyChecklist />
+ </div>
+ </section>
 
-      {/* CTA */}
-      <section className="bmh-surface-card" style={{ padding: '48px 0' }}>
-        <div className="bmh-container" style={{ textAlign: 'center' }}>
-          <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
-            Ready to see what fits your budget?
-          </h2>
-          <div className="bmh-spacer-lg" />
-          <CtaRow center />
-        </div>
-      </section>
+ {/* CTA */}
+ <section className="bmh-surface-card" style={{ padding: '48px 0' }}>
+ <div className="bmh-container" style={{ textAlign: 'center' }}>
+ <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
+ Ready to see what fits your budget?
+ </h2>
+ <div className="bmh-spacer-lg" />
+ <CtaRow center />
+ </div>
+ </section>
 
-      {/* FAQ */}
-      <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
-        <div className="bmh-container">
-          <div className="bmh-city-prose bmh-faq-speakable">
-            <h2 className="bmh-city-h2">Frequently Asked Questions</h2>
-            <div className="bmh-spacer-sm" />
-            <FaqAccordion items={FAQ} defaultOpen={0} />
-          </div>
-        </div>
-      </section>
+ {/* FAQ */}
+ <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
+ <div className="bmh-container">
+ <div className="bmh-city-prose bmh-faq-speakable">
+ <h2 className="bmh-city-h2">Frequently Asked Questions</h2>
+ <div className="bmh-spacer-sm" />
+ <FaqAccordion items={FAQ} defaultOpen={0} />
+ </div>
+ </div>
+ </section>
 
-      {/* RELATED LINKS */}
-      <section className="bmh-surface-card" style={{ padding: '32px 0' }}>
-        <div className="bmh-container">
-          <RelatedLinks />
-        </div>
-      </section>
-    </>
-  )
+ {/* RELATED LINKS */}
+ <section className="bmh-surface-card" style={{ padding: '32px 0' }}>
+ <div className="bmh-container">
+ <RelatedLinks />
+ </div>
+ </section>
+ </>
+ )
 }
