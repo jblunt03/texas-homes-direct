@@ -175,7 +175,9 @@ export default function ContactPage() {
  we&rsquo;ll get back the same day, often within the hour.
  </p>
  <div className="bmh-spacer-lg" />
+ <div id="get-info" className="scroll-mt-28">
  <ContactForm />
+ </div>
  </div>
 
  {/* RIGHT: hours */}

@@ -1,12 +1,11 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { Listing } from '@/lib/sampleListings'
 import PromoBadge from '@/components/PromoBadge'
 import { isPromoListing } from '@/lib/promo'
 import { CLEARANCE_LABEL, isClearance, listingBadge } from '@/lib/badges'
-import CardTag from '@/components/CardTag'
 import { isTinyHome } from '@/lib/tinyHomes'
 import dynamic from 'next/dynamic'
 import { VIDEOS_ARCHIVED } from '@/lib/archived'
@@ -15,6 +14,9 @@ import PriceModeToggle from '@/components/PriceModeToggle'
 import { CASH_DELIVERY_NOTE, INCLUDED_HEADING, isDeliveryOrSetup } from '@/lib/includedItems'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
 import GhlForm from '@/components/GhlForm'
+import HomeCard from '@/components/ui/HomeCard'
+import Badge from '@/components/ui/Badge'
+import Button from '@/components/ui/Button'
 import DealNotice from '@/components/DealNotice'
 
 // Loaded only while listing videos aren't archived (lib/archived.json
@@ -23,659 +25,364 @@ const ListingVideoPanel = VIDEOS_ARCHIVED
  ? null
  : dynamic(() => import('@/components/ListingVideo').then((m) => m.ListingVideoPanel))
 
-/* ── Sidebar lead form ───────────────────────────────────── */
-function SidebarForm() {
- return (
- <div
- style={{
- background: 'var(--color-canvas)',
- border: '1px solid var(--color-hairline)',
- borderRadius: 'var(--radius-lg)',
- padding: 28,
- }}
- >
- <h3
- style={{
- fontFamily: 'var(--font-serif)',
- fontSize: 26,
- fontWeight: 400,
- letterSpacing: '-0.4px',
- color: 'var(--color-ink)',
- margin: '0 0 4px',
- }}
- >
- Ask about this home
- </h3>
- <p className="bmh-caption bmh-muted" style={{ margin: '0 0 24px' }}>
- No obligation — we&rsquo;ll answer every question.
- </p>
- <GhlForm />
- <p className="bmh-caption bmh-muted" style={{ textAlign: 'center', margin: '16px 0 0' }}>
- Or call{' '}
- <a href="tel:+18303811309" style={{ color: 'var(--color-primary)' }}>
- (830) 381-1309
- </a>
- </p>
- </div>
- )
+const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
+
+/* ── Gallery: large main image + thumbnail strip ─────────── */
+function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }) {
+  const [idx, setIdx] = useState(0)
+  const thumbs = useRef<(HTMLButtonElement | null)[]>([])
+  const n = listing.images.length
+  const go = useCallback(
+    (next: number) => {
+      const i = (next + n) % n
+      setIdx(i)
+      thumbs.current[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    },
+    [n],
+  )
+  const onKey = (e: React.KeyboardEvent) => {
+    if (n < 2) return
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
+  }
+  const src = listing.images[idx]
+  const isPlan = Boolean(listing.floorplanUrl && src === listing.floorplanUrl)
+  const arrow = `absolute top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-card hover:bg-white ${ring}`
+
+  return (
+    <div onKeyDown={onKey}>
+      <div
+        className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-navy-50"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={`${listing.title} photos`}
+      >
+        {src ? (
+          <Image
+            src={src}
+            alt={`${listing.title} — ${specLabel}, photo ${idx + 1} of ${n}`}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className={isPlan ? 'bg-white object-contain p-6' : 'object-cover'}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-sm text-slate-600">{listing.title} · exterior</div>
+        )}
+        {n > 1 && (
+          <>
+            <button type="button" aria-label="Previous photo" onClick={() => go(idx - 1)} className={`${arrow} left-3`}>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button type="button" aria-label="Next photo" onClick={() => go(idx + 1)} className={`${arrow} right-3`}>
+              <span aria-hidden="true">›</span>
+            </button>
+            <p className="absolute bottom-3 right-3 m-0 rounded-full bg-navy/80 px-3 py-1 text-xs font-semibold text-white" aria-live="polite">
+              {idx + 1} / {n}
+            </p>
+          </>
+        )}
+      </div>
+
+      {n > 1 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Photo thumbnails">
+          {listing.images.map((t, i) => (
+            <button
+              key={i}
+              ref={(el) => { thumbs.current[i] = el }}
+              type="button"
+              onClick={() => setIdx(i)}
+              aria-label={`View image ${i + 1} of ${n}`}
+              aria-current={i === idx ? 'true' : undefined}
+              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 sm:h-20 sm:w-28 ${ring} ${
+                i === idx ? 'border-red' : 'border-transparent opacity-80 hover:opacity-100'
+              }`}
+            >
+              <Image src={t} alt="" fill sizes="112px" className="object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
-/* ── Related listing card (matches browse page) ──────────── */
-function RelatedCard({ listing }: { listing: Listing }) {
- const isDouble = listing.wideType === 'Double Wide'
- const subText = [
- listing.wideType ?? 'Singlewide',
- listing.year.toString(),
- listing.manufacturer ?? '',
- ]
- .filter(Boolean)
- .join(' · ')
-
- return (
- <div className="bmh-inv-card bmh-inv-card-stretch">
- {listing.images[0] ? (
- <div className="bmh-ratio-3x2 bmh-inv-card-media" style={{ position: 'relative' }}>
- <CardTag slug={listing.slug} />
- <Image
- src={listing.images[0]}
- alt={`${listing.title} exterior`}
- fill
- style={
- listing.floorplanUrl && listing.images[0] === listing.floorplanUrl
- ? { objectFit: 'contain', background: '#fff', padding: 12 }
- : { objectFit: 'cover' }
- }
- sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
- />
- </div>
- ) : (
- <div className="bmh-ph bmh-ratio-3x2 bmh-inv-card-media">
- <CardTag slug={listing.slug} />
- <span className="bmh-ph-label">{listing.title} · exterior</span>
- </div>
- )}
- <div className="bmh-inv-card-body">
- <h3 className="bmh-inv-card-title" style={{ fontSize: 20 }}>
- <Link href={`/homes/${listing.slug}`} className="bmh-card-link">
- {listing.title}
- </Link>
- </h3>
- <p className="bmh-inv-card-sub">{subText}</p>
- <div className="bmh-inv-card-specs">
- <span className="bmh-spec"><strong>{listing.beds}</strong> bd</span>
- <span className="bmh-spec"><strong>{listing.baths}</strong> ba</span>
- <span className="bmh-spec"><strong>{listing.sqft.toLocaleString()}</strong> sqft</span>
- </div>
- <div className="bmh-inv-card-footer">
- <span className="bmh-inv-card-price">
- <ListingPrice price={listing.price} monthlyPayment={listing.monthlyPayment} />
- </span>
- <span className="bmh-inv-card-link">View →</span>
- </div>
- </div>
- </div>
- )
-}
+const card = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-card'
+const h2 = 'm-0 mb-4 text-xl font-bold text-navy'
 
 /* ── Main component ──────────────────────────────────────── */
 export default function ListingDetail({
- listing,
- related,
- featuredInCities,
- promoActiveAtRender,
+  listing,
+  related,
+  featuredInCities,
+  promoActiveAtRender,
 }: {
- listing: Listing
- related: Listing[]
- featuredInCities: { name: string; slug: string }[]
- promoActiveAtRender: boolean
+  listing: Listing
+  related: Listing[]
+  featuredInCities: { name: string; slug: string }[]
+  promoActiveAtRender: boolean
 }) {
- const [mainImg, setMainImg] = useState(0)
- const specLabel = `${listing.beds} bed ${listing.baths} bath ${listing.wideType ?? 'manufactured'} home`
- // A listing with no photos yet carries its floorplan as its only image. The
- // gallery already shows it, so the floor plan panel below is skipped and the
- // full-size link moves under the gallery — the floorplan appears once.
- const floorplanOnly =
- Boolean(listing.floorplanUrl) && listing.images.length === 1 && listing.images[0] === listing.floorplanUrl
- const showFloorplanPanel = Boolean(listing.floorplanUrl) && !floorplanOnly
+  const specLabel = `${listing.beds} bed ${listing.baths} bath ${listing.wideType ?? 'manufactured'} home`
+  // A listing with no photos yet carries its floorplan as its only image. The
+  // gallery already shows it, so the floor plan panel below is skipped and the
+  // full-size link moves under the gallery — the floorplan appears once.
+  const floorplanOnly =
+    Boolean(listing.floorplanUrl) && listing.images.length === 1 && listing.images[0] === listing.floorplanUrl
+  const showFloorplanPanel = Boolean(listing.floorplanUrl) && !floorplanOnly
+  const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
 
- return (
- <div style={{ background: 'var(--color-canvas)' }}>
- <DealNotice />
+  return (
+    <div className="bg-white">
+      <DealNotice />
 
- {/* ── BREADCRUMBS ───────────────────────────────────── */}
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
- <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
- <span aria-hidden="true">/</span>
- <Link href="/browse" style={{ color: 'inherit', textDecoration: 'none' }}>Inventory</Link>
- <span aria-hidden="true">/</span>
- <span>{listing.title}</span>
- </div>
- </nav>
+      {/* ── BREADCRUMB ── */}
+      <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-[1240px] px-5 pt-5 lg:px-8">
+        <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm text-slate-600">
+          <li><Link href="/" className="text-slate-600 hover:text-navy">Home</Link></li>
+          <li aria-hidden="true">/</li>
+          <li><Link href="/browse" className="text-slate-600 hover:text-navy">Inventory</Link></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="font-semibold text-navy">{listing.title}</li>
+        </ol>
+      </nav>
 
- {/* ── HEADER ────────────────────────────────────────── */}
- <section
- style={{
- background: 'var(--color-canvas)',
- borderBottom: '1px solid var(--color-hairline)',
- padding: '24px 0 32px',
- }}
- >
- <div className="bmh-container">
- {/* badge row */}
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
- {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
- {isClearance(listing.slug) && (
- <span className="bmh-clearance-badge" data-clearance="">{CLEARANCE_LABEL}</span>
- )}
- {listingBadge(listing.slug) && (
- <span className="bmh-listing-badge">{listingBadge(listing.slug)}</span>
- )}
- {isTinyHome(listing) && <span className="bmh-badge-caps">Tiny Home</span>}
- <span className="bmh-badge-caps bmh-badge-coral">New</span>
- {listing.hudCertified && (
- <span className="bmh-badge-caps">HUD Certified</span>
- )}
- <span className="bmh-badge-caps">{listing.region}</span>
- </div>
+      {/* Mobile: gallery, sidebar, details. Desktop: gallery + details left, sticky sidebar right. */}
+      <div className="mx-auto grid w-full max-w-[1240px] gap-x-10 gap-y-8 px-5 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-8">
+        {/* ── GALLERY ── */}
+        <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <Gallery listing={listing} specLabel={specLabel} />
+          {floorplanOnly && (
+            <div className="mt-4 text-center">
+              <Button href={listing.floorplanUrl as string} variant="outline" target="_blank" rel="noopener noreferrer">
+                View full-size floor plan →
+              </Button>
+            </div>
+          )}
+        </div>
 
- <h1
- style={{
- fontFamily: 'var(--font-serif)',
- fontWeight: 400,
- fontSize: 'clamp(28px,4vw,52px)',
- letterSpacing: '-1px',
- lineHeight: 1.05,
- color: 'var(--color-ink)',
- margin: '0 0 10px',
- }}
- >
- {listing.title}
- </h1>
- <p style={{ color: 'var(--color-muted)', fontFamily: 'var(--font-sans)', fontSize: 15, margin: 0 }}>
- {listing.beds} Bed &middot; {listing.baths} Bath &middot; {listing.wideType} &middot; We Deliver Anywhere in Texas
- </p>
- </div>
- </section>
+        {/* ── SIDEBAR ── */}
+        <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-label="Price and contact">
+          <div className={`${card} lg:sticky lg:top-28`}>
+            <div className="mb-3 flex flex-wrap gap-2">
+              {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
+              {isClearance(listing.slug) && <span className="bmh-clearance-badge" data-clearance="">{CLEARANCE_LABEL}</span>}
+              {listingBadge(listing.slug) && <span className="bmh-listing-badge">{listingBadge(listing.slug)}</span>}
+              {isTinyHome(listing) && <Badge tone="navy">Tiny Home</Badge>}
+              <Badge tone="red">New</Badge>
+              {listing.hudCertified && <Badge tone="navy">HUD Certified</Badge>}
+              <Badge tone="navy">{listing.region}</Badge>
+            </div>
+            <h1 className="m-0 text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">{listing.title}</h1>
+            <p className="mb-0 mt-2 text-sm text-slate-600">
+              {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
+            </p>
+            <p className="mb-0 mt-1 text-sm text-slate-600">
+              We Deliver Anywhere in Texas
+            </p>
 
- {/* ── GALLERY ───────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', padding: '32px 0' }}>
- <div className="bmh-container">
- {/* Main image */}
- <div
- style={{
- position: 'relative',
- aspectRatio: '16 / 10',
- borderRadius: 'var(--radius-xl)',
- overflow: 'hidden',
- background: 'var(--color-surface-card)',
- }}
- >
- {listing.images[mainImg] ? (
- <Image
- src={listing.images[mainImg]}
- alt={`${listing.title} — ${specLabel}, photo ${mainImg + 1} of ${listing.images.length}`}
- fill
- priority
- sizes="(max-width: 1024px) 100vw, 80vw"
- style={
- listing.floorplanUrl && listing.images[mainImg] === listing.floorplanUrl
- ? { objectFit: 'contain', background: '#fff', padding: 24 }
- : { objectFit: 'cover' }
- }
- />
- ) : (
- <div
- className="bmh-ph"
- style={{ width: '100%', height: '100%', aspectRatio: 'unset' }}
- >
- <span className="bmh-ph-label">{listing.title} · exterior</span>
- </div>
- )}
- </div>
+            <div className="my-5 border-t border-slate-200 pt-5">
+              {/* Cash price / est. monthly payment (CLAUDE.md "Cash price"). */}
+              <PriceModeToggle placement="listing" />
+              <div className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-2">
+                <ListingPrice variant="detail" price={listing.price} monthlyPayment={listing.monthlyPayment} />
+                {/* The promo applies to the price shown; never compute a sale or "was" price. */}
+                {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
+              </div>
+              {listing.monthlyPayment > 0 && <PaymentFootnote style={{ marginTop: 12 }} />}
+              {/* Wording taken from /how-pricing-works; no new claims. */}
+              <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-600">
+                Utility hookups (water, septic and electric) depend on the property they&rsquo;re going on. Our own
+                contractor visits the property and produces an exact bid, and you see that number and approve it
+                before it becomes part of your total.{' '}
+                <Link href="/how-pricing-works" className="font-semibold text-navy">How pricing works →</Link>
+              </p>
+            </div>
 
- {floorplanOnly && (
- <div style={{ marginTop: 16, textAlign: 'center' }}>
- <a
- href={listing.floorplanUrl}
- target="_blank"
- rel="noopener noreferrer"
- className="bmh-btn bmh-btn-secondary"
- >
- View full-size floor plan →
- </a>
- </div>
- )}
+            <div className="flex flex-col gap-3">
+              <a
+                href="#get-info"
+                className={`inline-flex h-12 items-center justify-center rounded-full bg-red text-[15px] font-semibold text-white no-underline transition-colors hover:bg-red-dark ${ring}`}
+              >
+                Get info
+              </a>
+              <Button href="tel:+18303811309" variant="outline" size="lg">Call (830) 381-1309</Button>
+            </div>
+          </div>
+        </aside>
 
- {/* Thumbnail strip */}
- {listing.images.length > 1 && (
- <div className="bmh-gallery-thumbs">
- {listing.images.map((src, i) => (
- <button
- key={i}
- onClick={() => setMainImg(i)}
- aria-label={`View image ${i + 1}`}
- className={`bmh-gallery-thumb${i === mainImg ? ' bmh-is-active' : ''}`}
- >
- <Image
- src={src}
- alt=""
- fill
- sizes="112px"
- style={{ objectFit: 'cover' }}
- />
- </button>
- ))}
- </div>
- )}
- </div>
- </section>
+        {/* ── DETAILS ── */}
+        <div className="flex min-w-0 flex-col gap-6 lg:col-start-1 lg:row-start-2">
+          {/* Video (click-to-load; archived flag keeps it out) */}
+          {ListingVideoPanel && listing.youtubeId && (
+            <ListingVideoPanel home={{ title: listing.title, slug: listing.slug, id: listing.id, youtubeId: listing.youtubeId }} />
+          )}
 
- {/* ── VIDEO (click-to-load YouTube Short) ──────────── */}
- {ListingVideoPanel && listing.youtubeId && (
- <ListingVideoPanel home={{ title: listing.title, slug: listing.slug, id: listing.id, youtubeId: listing.youtubeId }} />
- )}
+          {/* Spec grid */}
+          <section className={card} aria-labelledby="specs-h">
+            <h2 id="specs-h" className={h2}>Home details</h2>
+            <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {[
+                ['Beds', listing.beds],
+                ['Baths', listing.baths],
+                ['Sq ft', listing.sqft.toLocaleString()],
+                ['Type', type],
+                ['Year', listing.year],
+              ].map(([k, v]) => (
+                <div key={k} className="rounded-xl bg-slate-50 p-4 text-center">
+                  <dd className="m-0 text-xl font-bold text-navy">{v}</dd>
+                  <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-600">{k}</dt>
+                </div>
+              ))}
+            </dl>
+            <p className="mb-0 mt-5 text-base leading-relaxed text-slate-600">{listing.description}</p>
+          </section>
 
- {/* ── 3D WALK THROUGH ───────────────────────────────── */}
- {(listing.matterportUrl || showFloorplanPanel) && (
- <section
- style={{
- background: 'var(--color-surface-card)',
- borderTop: '1px solid var(--color-hairline)',
- borderBottom: '1px solid var(--color-hairline)',
- padding: '48px 0',
- }}
- >
- <div className="bmh-container">
- {/* heading */}
- <div style={{ marginBottom: 32 }}>
- <span className="bmh-eyebrow">Interactive</span>
- <div className="bmh-spacer-sm" />
- <h2
- style={{
- fontFamily: 'var(--font-serif)',
- fontWeight: 400,
- fontSize: 'clamp(26px,3.2vw,38px)',
- letterSpacing: '-0.5px',
- lineHeight: 1.1,
- color: 'var(--color-ink)',
- margin: 0,
- }}
- >
- 3D Walk Through
- </h2>
- </div>
+          {/* Features / included */}
+          <section className={card}>
+            <h2 className={h2}>
+              {/* What's included depends on the price mode (CLAUDE.md "What's included by
+                  price mode"): cash leaves out delivery and setup. CSS picks the heading. */}
+              <span className="bmh-pm-cash-inline" data-pm="cash">{INCLUDED_HEADING.cash}</span>
+              <span className="bmh-pm-pay-inline" data-pm="pay">{INCLUDED_HEADING.payment}</span>
+            </h2>
+            <ul data-included-list="" className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0 sm:grid-cols-2">
+              {listing.features.map((f, i) => (
+                <li
+                  key={i}
+                  data-included-item=""
+                  {...(isDeliveryOrSetup(f) ? { 'data-pm': 'pay' } : {})}
+                  className={isDeliveryOrSetup(f) ? 'bmh-included-item bmh-pm-pay-li' : 'bmh-included-item'}
+                  style={{ alignItems: 'flex-start', gap: 8, fontSize: 15 }}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ width: 16, height: 16, flexShrink: 0, marginTop: 3, color: 'var(--color-red, #C20834)' }}>
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span className="text-slate-600">{f}</span>
+                </li>
+              ))}
+            </ul>
+            {listing.features.some(isDeliveryOrSetup) && (
+              <p className="bmh-pm-cash-block mb-0 mt-4 text-sm text-slate-600" data-pm="cash" data-included-note="">
+                {CASH_DELIVERY_NOTE}
+              </p>
+            )}
+          </section>
 
- {/* content: tour + floorplan side-by-side when both exist */}
- <div
- style={{
- display: 'grid',
- gridTemplateColumns: showFloorplanPanel
- ? 'minmax(0,1.6fr) minmax(0,1fr)'
- : '1fr',
- gap: 24,
- alignItems: 'start',
- }}
- >
- {/* Matterport iframe (or a "coming soon" placeholder when no tour exists yet) */}
- <div>
- <p
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 500,
- fontSize: 13,
- textTransform: 'uppercase',
- letterSpacing: '0.08em',
- color: 'var(--color-muted)',
- marginBottom: 12,
- }}
- >
- Virtual tour
- </p>
- {listing.matterportUrl ? (
- <div
- style={{
- position: 'relative',
- aspectRatio: '16 / 9',
- borderRadius: 'var(--radius-lg)',
- overflow: 'hidden',
- background: '#0f1117',
- }}
- >
- <iframe
- src={listing.matterportUrl}
- title={`${listing.title} — 3D virtual tour`}
- allow="xr-spatial-tracking"
- allowFullScreen
- style={{
- position: 'absolute',
- inset: 0,
- width: '100%',
- height: '100%',
- border: 'none',
- }}
- />
- </div>
- ) : (
- <div
- style={{
- position: 'relative',
- aspectRatio: '16 / 9',
- borderRadius: 'var(--radius-lg)',
- overflow: 'hidden',
- background: 'var(--color-canvas)',
- border: '1px dashed var(--color-hairline)',
- display: 'flex',
- alignItems: 'center',
- justifyContent: 'center',
- }}
- >
- <p
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 500,
- fontSize: 14,
- color: 'var(--color-muted)',
- margin: 0,
- }}
- >
- Coming soon
- </p>
- </div>
- )}
- </div>
+          {/* 3D walk through + floor plan */}
+          {(listing.matterportUrl || showFloorplanPanel) && (
+            <section className={card}>
+              <h2 className={h2}>3D Walk Through</h2>
+              <div className={`grid gap-6 ${showFloorplanPanel ? 'xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]' : ''}`}>
+                <div>
+                  <p className="mb-3 mt-0 text-xs font-semibold uppercase tracking-wider text-slate-600">Virtual tour</p>
+                  {listing.matterportUrl ? (
+                    <div className="relative aspect-video overflow-hidden rounded-xl bg-[#0f1117]">
+                      <iframe
+                        src={listing.matterportUrl}
+                        title={`${listing.title} — 3D virtual tour`}
+                        allow="xr-spatial-tracking"
+                        allowFullScreen
+                        className="absolute inset-0 h-full w-full border-0"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-video items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50">
+                      <p className="m-0 text-sm font-medium text-slate-600">Coming soon</p>
+                    </div>
+                  )}
+                </div>
+                {listing.floorplanUrl && !floorplanOnly && (
+                  <div>
+                    <p className="mb-3 mt-0 text-xs font-semibold uppercase tracking-wider text-slate-600">Floor plan</p>
+                    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                      <Image
+                        src={listing.floorplanUrl}
+                        alt={`${listing.title} floor plan`}
+                        width={800}
+                        height={600}
+                        style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+              {!listing.matterportUrl && showFloorplanPanel && (
+                <div className="mt-4 text-center">
+                  <Button href={listing.floorplanUrl as string} variant="outline" target="_blank" rel="noopener noreferrer">
+                    View full-size floor plan →
+                  </Button>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+      </div>
 
- {/* Floor plan image */}
- {listing.floorplanUrl && !floorplanOnly && (
- <div>
- <p
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 500,
- fontSize: 13,
- textTransform: 'uppercase',
- letterSpacing: '0.08em',
- color: 'var(--color-muted)',
- marginBottom: 12,
- }}
- >
- Floor plan
- </p>
- <div
- style={{
- borderRadius: 'var(--radius-lg)',
- overflow: 'hidden',
- background: '#fff',
- border: '1px solid var(--color-hairline)',
- position: 'relative',
- }}
- >
- <Image
- src={listing.floorplanUrl}
- alt={`${listing.title} floor plan`}
- width={800}
- height={600}
- style={{
- width: '100%',
- height: 'auto',
- display: 'block',
- objectFit: 'contain',
- }}
- />
- </div>
- </div>
- )}
- </div>
+      {/* ── GET INFO (GHL form) ── */}
+      <section id="get-info" className="scroll-mt-24 bg-slate-50 py-14" aria-labelledby="get-info-h">
+        <div className="mx-auto w-full max-w-3xl px-5">
+          <div className={card}>
+            <h2 id="get-info-h" className="m-0 text-2xl font-bold text-navy">Ask about this home</h2>
+            <p className="mb-6 mt-1 text-sm text-slate-600">No obligation — we&rsquo;ll answer every question.</p>
+            <GhlForm />
+            <p className="mb-0 mt-4 text-center text-sm text-slate-600">
+              Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
+            </p>
+          </div>
+        </div>
+      </section>
 
- {/* If only floorplan (no Matterport), offer a link to open in new tab */}
- {!listing.matterportUrl && showFloorplanPanel && (
- <div style={{ marginTop: 16, textAlign: 'center' }}>
- <a
- href={listing.floorplanUrl}
- target="_blank"
- rel="noopener noreferrer"
- className="bmh-btn bmh-btn-secondary"
- >
- View full-size floor plan →
- </a>
- </div>
- )}
- </div>
- </section>
- )}
+      {/* ── RELATED HOMES ── */}
+      {related.length > 0 && (
+        <section className="py-14" aria-labelledby="related-h">
+          <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">
+            <h2 id="related-h" className="m-0 mb-6 text-3xl font-bold tracking-tight text-navy">More homes like this one.</h2>
+            <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((l) => (
+                <li key={l.id}><HomeCard listing={l} /></li>
+              ))}
+            </ul>
+            {related.some(showsMonthlyPayment) && <PaymentFootnote />}
+            <div className="mt-8 text-center">
+              <Button href="/browse" variant="outline" size="lg">Browse all inventory →</Button>
+            </div>
+          </div>
+        </section>
+      )}
 
- {/* ── DETAIL GRID ───────────────────────────────────── */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-listing-grid">
+      {/* ── FEATURED IN THESE CITIES ── */}
+      <section className="pb-14">
+        <div className="mx-auto w-full max-w-[1240px] px-5 text-center lg:px-8">
+          {featuredInCities.length > 0 && (
+            <>
+              <p className="mb-3 text-sm text-slate-600">This home is featured on city pages for</p>
+              <div className="mb-6 flex flex-wrap justify-center gap-2">
+                {featuredInCities.map((c) => (
+                  <Link key={c.slug} href={`/mobile-homes-${c.slug}-tx`} className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-navy no-underline hover:border-navy">
+                    {c.name}, TX
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
+          <Link href="/cities" className="font-semibold text-red">See every city we deliver to →</Link>
+        </div>
+      </section>
 
- {/* ── LEFT COLUMN ── */}
- <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-
- {/* Price + stats */}
- <div className="bmh-card">
- {/* Cash price / est. monthly payment (CLAUDE.md "Cash price"). */}
- <PriceModeToggle placement="listing" />
- <div style={{ height: 16 }} />
- <div
- style={{
- display: 'flex',
- flexWrap: 'wrap',
- alignItems: 'flex-end',
- justifyContent: 'space-between',
- gap: 20,
- }}
- >
- <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '8px 12px' }}>
- <ListingPrice variant="detail" price={listing.price} monthlyPayment={listing.monthlyPayment} />
- {/* The promo applies to the price shown; never compute a sale or "was" price. */}
- {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
- </div>
-
- <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
- <div className="bmh-listing-stat">
- <div className="bmh-listing-stat-val">{listing.beds}</div>
- <div className="bmh-listing-stat-label">Bed</div>
- </div>
- <div className="bmh-listing-stat">
- <div className="bmh-listing-stat-val">{listing.baths}</div>
- <div className="bmh-listing-stat-label">Bath</div>
- </div>
- <div className="bmh-listing-stat">
- <div className="bmh-listing-stat-val">{listing.sqft.toLocaleString()}</div>
- <div className="bmh-listing-stat-label">Sqft</div>
- </div>
- <div className="bmh-listing-stat">
- <div className="bmh-listing-stat-val">{listing.year}</div>
- <div className="bmh-listing-stat-label">Year</div>
- </div>
- </div>
- </div>
-
- {listing.monthlyPayment > 0 && <PaymentFootnote style={{ marginTop: 12 }} />}
- {/* Wording taken from /how-pricing-works; no new claims. */}
- <p className="bmh-caption bmh-muted" style={{ marginTop: 12 }}>
- Utility hookups (water, septic and electric) depend on the property they&rsquo;re going on. Our own
- contractor visits the property and produces an exact bid, and you see that number and approve it
- before it becomes part of your total.{' '}
- <Link href="/how-pricing-works" style={{ color: 'var(--color-primary)' }}>
- How pricing works →
- </Link>
- </p>
-
- <p
- style={{
- marginTop: 24,
- color: 'var(--color-body)',
- lineHeight: 1.65,
- fontSize: 16,
- }}
- >
- {listing.description}
- </p>
- </div>
-
- {/* Features */}
- <div className="bmh-card">
- <h2
- style={{
- fontFamily: 'var(--font-sans)',
- fontWeight: 600,
- fontSize: 18,
- color: 'var(--color-ink)',
- margin: '0 0 20px',
- }}
- >
- {/* What's included depends on the price mode (CLAUDE.md "What's included by
- price mode"): cash leaves out delivery and setup. CSS picks the heading. */}
- <span className="bmh-pm-cash-inline" data-pm="cash">{INCLUDED_HEADING.cash}</span>
- <span className="bmh-pm-pay-inline" data-pm="pay">{INCLUDED_HEADING.payment}</span>
- </h2>
- <ul
- data-included-list=""
- style={{
- listStyle: 'none',
- padding: 0,
- margin: 0,
- display: 'grid',
- gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
- gap: '12px 24px',
- }}
- >
- {listing.features.map((f, i) => (
- <li
- key={i}
- data-included-item=""
- {...(isDeliveryOrSetup(f) ? { 'data-pm': 'pay' } : {})}
- className={isDeliveryOrSetup(f) ? 'bmh-included-item bmh-pm-pay-li' : 'bmh-included-item'}
- style={{
- alignItems: 'flex-start',
- gap: 8,
- fontSize: 14,
- color: 'var(--color-body)',
- }}
- >
- <svg
- viewBox="0 0 24 24"
- fill="none"
- stroke="currentColor"
- strokeWidth="2.5"
- strokeLinecap="round"
- strokeLinejoin="round"
- aria-hidden="true"
- style={{
- width: 16,
- height: 16,
- flexShrink: 0,
- marginTop: 2,
- color: 'var(--color-primary)',
- }}
- >
- <polyline points="20 6 9 17 4 12" />
- </svg>
- <span>{f}</span>
- </li>
- ))}
- </ul>
- {listing.features.some(isDeliveryOrSetup) && (
- <p className="bmh-caption bmh-muted bmh-pm-cash-block" data-pm="cash" data-included-note="" style={{ marginTop: 16 }}>
- {CASH_DELIVERY_NOTE}
- </p>
- )}
- </div>
- </div>
-
- {/* ── RIGHT COLUMN (sticky sidebar) ── */}
- <aside style={{ position: 'sticky', top: 96, alignSelf: 'start' }}>
- <SidebarForm />
- </aside>
- </div>
- </div>
- </section>
-
- {/* ── RELATED HOMES ─────────────────────────────────── */}
- {related.length > 0 && (
- <section className="bmh-section bmh-surface-card">
- <div className="bmh-container">
- <div className="bmh-section-head">
- <h2>
- More homes
- <br />
- <em>like this one.</em>
- </h2>
- </div>
- <div className="bmh-inv-grid">
- {related.map((l) => (
- <RelatedCard key={l.id} listing={l} />
- ))}
- </div>
- {related.some(showsMonthlyPayment) && <PaymentFootnote />}
- <div className="bmh-spacer-lg" />
- <div style={{ textAlign: 'center' }}>
- <Link href="/browse" className="bmh-btn bmh-btn-secondary bmh-btn-lg">
- Browse all inventory →
- </Link>
- </div>
- </div>
- </section>
- )}
-
- {/* ── FEATURED IN THESE CITIES ─────────────────────────── */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- {featuredInCities.length > 0 && (
- <>
- <p className="bmh-caption bmh-muted" style={{ marginBottom: 12 }}>
- This home is featured on city pages for
- </p>
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 24 }}>
- {featuredInCities.map((c) => (
- <Link
- key={c.slug}
- href={`/mobile-homes-${c.slug}-tx`}
- className="bmh-pill bmh-pill-static"
- style={{ textDecoration: 'none' }}
- >
- {c.name}, TX
- </Link>
- ))}
- </div>
- </>
- )}
- <Link href="/cities" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none' }}>
- See every city we deliver to →
- </Link>
- </div>
- </section>
-
- {/* ── CORAL CTA ─────────────────────────────────────── */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <div className="bmh-callout-coral">
- <div>
- <span className="bmh-caps" style={{ color: 'rgba(255,255,255,0.8)' }}>
- Talk to a real person
- </span>
- <div className="bmh-spacer-sm" />
- <h2>
- Know what you can afford
- <br />
- <em>before you fall in love.</em>
- </h2>
- </div>
- <div>
- <p>
- Call (830) 381-1309 or send us a note, and we&rsquo;ll talk through which homes fit
- your budget and what your monthly payment looks like. No obligation.
- </p>
- <div className="bmh-spacer-md" />
- <Link href="/contact" className="bmh-btn bmh-btn-cream-on-dark bmh-btn-lg">
- Contact us →
- </Link>
- </div>
- </div>
- </div>
- </section>
- </div>
- )
+      {/* ── CTA ── */}
+      <section className="bg-navy py-14 text-center text-white">
+        <div className="mx-auto max-w-2xl px-5">
+          <h2 className="m-0 text-3xl font-bold tracking-tight text-white">Know what you can afford before you fall in love.</h2>
+          <p className="mt-3 text-white/85">
+            Call (830) 381-1309 or send us a note, and we&rsquo;ll talk through which homes fit your budget and what your
+            monthly payment looks like. No obligation.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button href="#get-info" size="lg">Get info</Button>
+            <Button href="tel:+18303811309" size="lg" variant="white">Call (830) 381-1309</Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
 }
