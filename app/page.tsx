@@ -122,7 +122,7 @@ export default async function HomePage() {
  ].map((o, i) => (
  <label key={o.v} className="flex-1 sm:flex-none">
  <input type="radio" name="type" value={o.v} defaultChecked={i === 0} className="peer sr-only" />
- <span className="block cursor-pointer rounded-full px-4 py-2.5 text-center text-sm font-semibold text-navy transition-colors peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-red sm:px-5">
+ <span className="block cursor-pointer whitespace-nowrap rounded-full px-2 py-2.5 text-center text-[13px] font-semibold sm:text-sm text-navy transition-colors peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-red sm:px-5">
  {o.l}
  </span>
  </label>

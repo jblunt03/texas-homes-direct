@@ -92,7 +92,7 @@ const nextConfig = {
  const headers = [
  {
  key: 'Content-Security-Policy',
- value: "frame-src https://link.runmyleads.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://link.runmyleads.com;",
+ value: "frame-src https://link.runmyleads.com https://my.matterport.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://link.runmyleads.com;",
  },
  ]
  if (!indexable) headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })

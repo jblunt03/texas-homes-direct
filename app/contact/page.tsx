@@ -124,7 +124,8 @@ export default function ContactPage() {
 
       {/* FAQ */}
       <PageSection tone="soft" width="prose">
-        <h2 className="bmh-city-h2 mb-6">Common questions.</h2>
+        <h2 className="bmh-city-h2">Common questions.</h2>
+        <div className="bmh-spacer-sm" />
         <FaqAccordion items={FAQ_ITEMS} defaultOpen={0} />
       </PageSection>
     </>

@@ -76,7 +76,7 @@
  ===================================================== */
 .bmh-container {
  width: 100%;
- max-width: 1200px;
+ max-width: 1240px;
  margin: 0 auto;
  padding: 0 32px;
 }
@@ -372,7 +372,7 @@
 .bmh-spec { font: var(--type-caption); color: var(--color-body-strong); display: inline-flex; align-items: center; gap: 6px; }
 .bmh-spec strong { font-weight: 500; color: var(--color-ink); }
 .bmh-inv-card-footer { display: flex; align-items: baseline; justify-content: space-between; padding-top: 14px; }
-.bmh-inv-card-price { font-family: var(--font-serif); font-size: 28px; letter-spacing: -0.3px; color: var(--color-ink); line-height: 1.2; }
+.bmh-inv-card-price { font-family: var(--font-sans); font-weight: 700; font-size: 28px; letter-spacing: -0.02em; color: var(--color-ink); line-height: 1.2; }
 .bmh-inv-card-price small { font-size: 13px; color: var(--color-muted); font-family: var(--font-sans); letter-spacing: 0; }
 .bmh-inv-card-link { font: var(--type-button); color: var(--color-primary); display: inline-flex; align-items: center; gap: 4px; }
 
@@ -1099,7 +1099,7 @@ html[data-price-mode="payment"] .bmh-pm-pay-block { display: block; }
  color: var(--color-muted); white-space: nowrap;
 }
 .bmh-price-detail .bmh-price-figure {
- font-family: var(--font-serif); font-size: clamp(32px, 4vw, 48px); letter-spacing: -1px;
+ font-family: var(--font-sans); font-weight: 700; font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.02em;
  color: var(--color-ink); height: 1.15em; line-height: 1.15em;
 }
 .bmh-price-detail .bmh-price-label-top { height: auto; margin: 0 0 4px; font-size: 14px; line-height: 20px; }
@@ -1315,3 +1315,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 
 /* Home-hero segmented control: never wrap labels */
 .bmh-seg-label { white-space: nowrap; }
+
+/* City pages: financing items as cards, region/section polish */
+.bmh-city-financing-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 4px 24px rgba(0, 32, 96, 0.06); padding: 22px 24px; }
+.bmh-city-financing-grid { gap: 20px; }
+
+/* Land-home: panels, strip, crumbs */
+.bmh-lh-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; box-shadow: 0 4px 24px rgba(0, 32, 96, 0.06); padding: 24px 28px; }
+.bmh-lh-panel .bmh-lh-specs { margin: 16px 0 0; }
+.bmh-lh-panel.bmh-lh-price { margin-top: 0; }
+.bmh-lh-strip { border: 0; padding: 0; gap: 10px; }
+.bmh-lh-strip li { background: #f7f8fb; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 8px 16px; }
