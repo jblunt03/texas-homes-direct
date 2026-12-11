@@ -4,6 +4,7 @@ import { graph, offerNode, orgRef } from '@/lib/schema'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
+import PageHero from '@/components/ui/PageHero'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import PaymentFootnote from '@/components/PaymentFootnote'
@@ -156,29 +157,27 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  <>
  <JsonLd data={graph([orgRef(), { ...webPageJsonLd, '@context': undefined }, { ...breadcrumbJsonLd, '@context': undefined }, { ...faqJsonLd, '@context': undefined }, productJsonLd])} />
 
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container bmh-crumbs">
- <Link href="/">Home</Link>
- <span aria-hidden="true">/</span>
- <Link href={LAND_HOME_HUB_PATH}>Land-Home Packages</Link>
- <span aria-hidden="true">/</span>
- <span>Floresville, TX</span>
- <span aria-hidden="true">/</span>
- <span>{p.acres} Acres</span>
- </div>
- </nav>
+ <PageHero
+ eyebrow={`${p.locationLabel} · Land-Home Package`}
+ title={packageName(p)}
+ crumbs={[
+ { label: 'Home', href: '/' },
+ { label: 'Land-Home Packages', href: LAND_HOME_HUB_PATH },
+ { label: 'Floresville, TX' },
+ { label: `${p.acres} Acres` },
+ ]}
+ >
+ <p className="bmh-explainer-lead">{INTRO[p.acres]}</p>
+ </PageHero>
 
- <section style={{ background: 'var(--color-canvas)', padding: '16px 0 40px' }}>
+ <section style={{ background: 'var(--color-canvas)', padding: '32px 0 40px' }}>
  <div className="bmh-container">
  {/* Gallery: head image, the two parcel aerials, then the shared example photos. */}
  <PackageGallery items={packageGallery(p)} />
  <div className="bmh-spacer-md" />
  <div className="bmh-lh-detail">
- <div>
- <span className="bmh-eyebrow">{p.locationLabel} · Land-Home Package</span>
- <h1 className="bmh-city-h1 bmh-lh-h1">{packageName(p)}</h1>
- <p className="bmh-lead bmh-explainer-lead">{INTRO[p.acres]}</p>
-
+ <div className="bmh-lh-panel">
+ <h2 className="bmh-city-h3">Package details</h2>
  <dl className="bmh-lh-specs">
  <div><dt>Lot</dt><dd>{p.acres} acres</dd></div>
  <div><dt>Bedrooms</dt><dd>{S.beds}</dd></div>
@@ -188,13 +187,11 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  <div><dt>Utilities</dt><dd>All utilities connected to the house</dd></div>
  </dl>
  </div>
- <div>
- <div className="bmh-lh-price">
+ <div className="bmh-lh-panel bmh-lh-price">
  <PriceModeToggle placement="land-home" />
  <div className="bmh-spacer-sm" />
  <PackagePrice price={p.price} monthlyPayment={p.monthlyPayment} variant="detail" />
  <PaymentFootnote disclosure={PACKAGE_PAYMENT_DISCLOSURE} style={{ marginTop: 12 }} />
- </div>
  </div>
  </div>
  </div>
@@ -269,13 +266,13 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  </div>
  </section>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
+ <section aria-labelledby="lh-cta-heading" className="bg-navy">
+ <div className="mx-auto w-full max-w-[1240px] px-5 py-12 text-center sm:py-14 lg:px-8">
+ <h2 id="lh-cta-heading" className="m-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
  Talk to us about the {p.acres}-acre package
  </h2>
- <div className="bmh-spacer-lg" />
- <PackageCtas page={page} center />
+ <div className="bmh-spacer-md" />
+ <PackageCtas page={page} center onDark />
  </div>
  </section>
 

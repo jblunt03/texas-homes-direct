@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
+import PageHero from '@/components/ui/PageHero'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
@@ -149,26 +150,19 @@ export default function LandHomePackagesPage() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
 
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container bmh-crumbs">
- <Link href="/">Home</Link>
- <span aria-hidden="true">/</span>
- <span>Land-Home Packages</span>
- </div>
- </nav>
-
  {/* 1. H1 + subline */}
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 8px' }} data-section="intro">
- <div className="bmh-container">
- <span className="bmh-eyebrow">Land-Home Packages</span>
- <h1 className="bmh-city-h1">
- Land and Home Packages in <em>Texas</em>
- </h1>
- <p className="bmh-lead" style={{ maxWidth: '70ch' }}>
+ <PageHero
+ eyebrow="Land-Home Packages"
+ title="Land and Home Packages in Texas"
+ crumbs={[{ label: 'Home', href: '/' }, { label: 'Land-Home Packages' }]}
+ >
+ <p>
  Texas Mobile Home Co sells land-home packages across Texas. Our current inventory is in Floresville,
  Texas.
  </p>
-
+ </PageHero>
+ <section style={{ background: 'var(--color-canvas)', padding: '24px 0 8px' }} data-section="intro">
+ <div className="bmh-container">
  {/* 2. Strip */}
  <ul className="bmh-lh-strip" data-section="strip">
  <li>
@@ -248,15 +242,15 @@ export default function LandHomePackagesPage() {
  </div>
  </section>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
+ <section aria-labelledby="lh-cta-heading" className="bg-navy">
+ <div className="mx-auto w-full max-w-[1240px] px-5 py-12 text-center sm:py-14 lg:px-8">
+ <h2 id="lh-cta-heading" className="m-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
  Ready to talk about a land-home package?
  </h2>
- <div className="bmh-spacer-lg" />
- <PackageCtas page="hub" center />
  <div className="bmh-spacer-md" />
- <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10 }}>
+ <PackageCtas page="hub" center onDark />
+ <div className="bmh-spacer-md" />
+ <div className="flex flex-wrap justify-center gap-2.5">
  <Link href="/browse" className="bmh-pill bmh-pill-static">Browse Homes →</Link>
  <Link href="/cities" className="bmh-pill bmh-pill-static">Cities We Serve →</Link>
  </div>
