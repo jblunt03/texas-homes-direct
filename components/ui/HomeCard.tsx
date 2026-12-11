@@ -11,7 +11,7 @@ import { isFeatured } from '@/lib/featured'
  * Price comes from the existing ListingPrice component, unchanged.
  * Not a nested-link card: the title link's ::after covers the card (.bmh-card-link).
  */
-export default function HomeCard({ listing, priority = false }: { listing: Listing; priority?: boolean }) {
+export default function HomeCard({ listing, priority = false, alt }: { listing: Listing; priority?: boolean; alt?: string }) {
   const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
   const floorplanOnly = Boolean(listing.floorplanUrl && listing.images[0] === listing.floorplanUrl)
   return (
@@ -20,7 +20,7 @@ export default function HomeCard({ listing, priority = false }: { listing: Listi
         {listing.images[0] && (
           <Image
             src={listing.images[0]}
-            alt={`${listing.title} exterior`}
+            alt={alt ?? `${listing.title} exterior`}
             fill
             priority={priority}
             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"

@@ -28,6 +28,10 @@ import {
 import FaqAccordion from '@/components/FaqAccordion'
 import ListingPrice from '@/components/ListingPrice'
 import PaymentFootnote from '@/components/PaymentFootnote'
+import Button from '@/components/ui/Button'
+import HomeCard from '@/components/ui/HomeCard'
+import PageHero from '@/components/ui/PageHero'
+import CtaBand from '@/components/ui/CtaBand'
 
 const SITE_URL = 'https://texasmobilehomeco.com'
 
@@ -57,24 +61,20 @@ const CheckIcon = () => (
  </svg>
 )
 
-function CtaRow({ center = false }: { center?: boolean }) {
- return (
- <div className={`bmh-city-cta-row${center ? ' bmh-city-cta-row-center' : ''}`}>
- <div className="bmh-city-cta-item">
- <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
- Get My Delivery Quote →
- </Link>
- <p className="bmh-caption" style={{ marginTop: 8 }}>
- Quick form — tell us what you&rsquo;re looking for.
- </p>
- </div>
- <div className="bmh-city-cta-item bmh-city-cta-phone">
- <a href="tel:+18303811309" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none', fontSize: 15 }}>
- Or call (830) 381-1309
- </a>
- </div>
- </div>
- )
+function CtaRow() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div>
+        <Button href="/contact" size="lg">Get My Delivery Quote →</Button>
+        <p className="bmh-caption" style={{ marginTop: 8 }}>
+          Quick form — tell us what you&rsquo;re looking for.
+        </p>
+      </div>
+      <a href="tel:+18303811309" className="text-[15px] font-semibold text-red no-underline hover:underline">
+        Or call (830) 381-1309
+      </a>
+    </div>
+  )
 }
 
 export default function CityPageContentV2({
@@ -135,40 +135,24 @@ export default function CityPageContentV2({
  <>
  <JsonLd data={pageGraph} />
 
- {/* ── BREADCRUMBS ──────────────────────────────────────────── */}
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
- <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
- <span aria-hidden="true">/</span>
- <Link href="/cities" style={{ color: 'inherit', textDecoration: 'none' }}>Cities</Link>
- <span aria-hidden="true">/</span>
- <span>{city.name}, TX</span>
- </div>
- </nav>
+ <PageHero
+        eyebrow={`${content.county} County, Texas`}
+        title={<>Mobile Homes for Sale in {city.name}, TX</>}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Cities', href: '/cities' }, { label: `${city.name}, TX` }]}
+      >
+        <p>{metro ? metro.intro : content.intro}</p>
+      </PageHero>
 
- {/* ── H1 + INTRO ───────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 32px' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">{content.county} County, Texas</span>
- <h1 className="bmh-city-h1">
- Mobile Homes for Sale in
- <br />
- <em>{city.name}, TX</em>
- </h1>
- <p className="bmh-lead bmh-city-prose">{metro ? metro.intro : content.intro}</p>
- </div>
- </section>
+      {/* ── HERO IMAGE ───────────────────────────────────────────── */}
+      <section className="bg-white pt-8">
+        <div className="bmh-container">
+          <div className="bmh-ratio-16x9 shadow-card" style={{ position: 'relative', borderRadius: '1rem', overflow: 'hidden' }}>
+            <Image src={content.heroImage} alt={heroAlt} fill sizes="(max-width: 1240px) 100vw, 1240px" style={{ objectFit: 'cover' }} priority />
+          </div>
+        </div>
+      </section>
 
- {/* ── HERO IMAGE ───────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', paddingBottom: 40 }}>
- <div className="bmh-container">
- <div className="bmh-ratio-16x9" style={{ position: 'relative', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
- <Image src={content.heroImage} alt={heroAlt} fill style={{ objectFit: 'cover' }} priority />
- </div>
- </div>
- </section>
-
- {/* ── GETTING STARTED ──────────────────────────────────────── */}
+      {/* ── GETTING STARTED ──────────────────────────────────────── */}
  {content.gettingStarted && (
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
@@ -343,56 +327,25 @@ export default function CityPageContentV2({
  {/* ── HOMES TO GET YOU STARTED (fit-based selection, not */}
  {/* popularity — see scripts/assign_popular_homes.py) ───────── */}
  {popular.length > 0 && (
- <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-section-head" style={{ marginBottom: 0 }}>
- <h2 className="bmh-city-h2" style={{ margin: 0 }}>
- Homes to <em>Get You Started</em>
- </h2>
- <Link href="/browse" className="bmh-btn bmh-btn-secondary">
- View our full inventory →
- </Link>
- </div>
- <div className="bmh-spacer-md" />
- <div className="bmh-inv-grid">
- {popular.map((listing) => (
- <div key={listing.slug} className="bmh-inv-card bmh-inv-card-stretch">
- <div className="bmh-ratio-3x2 bmh-inv-card-media" style={{ position: 'relative' }}>
- {listing.images[0] && (
- <Image
- src={listing.images[0]}
- alt={inScopeImageAlt(listing.images[0], `${listing.title} exterior`)}
- fill
- style={{ objectFit: 'cover' }}
- sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, 33vw"
- />
- )}
- </div>
- <div className="bmh-inv-card-body">
- <h3 className="bmh-inv-card-title" style={{ fontSize: 22 }}>
- <Link href={`/homes/${listing.slug}`} className="bmh-card-link">
- {listing.title}
- </Link>
- </h3>
- <p className="bmh-inv-card-sub">
- {listing.wideType ?? 'Singlewide'} · {listing.beds} bd · {listing.baths} ba · {listing.sqft.toLocaleString()} sqft
- </p>
- <div className="bmh-inv-card-footer">
- <span className="bmh-inv-card-price">
- <ListingPrice price={listing.price} monthlyPayment={listing.monthlyPayment} />
- </span>
- <span className="bmh-inv-card-link">View →</span>
- </div>
- </div>
- </div>
- ))}
- </div>
- {popular.some((l) => l.monthlyPayment > 0) && <PaymentFootnote />}
- </div>
- </section>
- )}
+        <section style={{ background: 'var(--color-canvas)', padding: '40px 0' }}>
+          <div className="bmh-container">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="bmh-city-h2" style={{ margin: 0 }}>Homes to Get You Started</h2>
+              <Button href="/browse" variant="outline">View our full inventory →</Button>
+            </div>
+            <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {popular.map((listing) => (
+                <li key={listing.slug}>
+                  <HomeCard listing={listing} alt={inScopeImageAlt(listing.images[0], `${listing.title} exterior`)} />
+                </li>
+              ))}
+            </ul>
+            {popular.some((l) => l.monthlyPayment > 0) && <PaymentFootnote />}
+          </div>
+        </section>
+      )}
 
- {/* ── LOCAL PROOF ──────────────────────────────────────────── */}
+      {/* ── LOCAL PROOF ──────────────────────────────────────────── */}
  <section className="bmh-surface-card" style={{ padding: '32px 0' }}>
  <div className="bmh-container">
  <p className="bmh-lead bmh-city-prose" style={{ margin: 0 }}>{content.localProof}</p>
@@ -451,16 +404,7 @@ export default function CityPageContentV2({
  </div>
  </section>
 
- {/* ── CLOSING CTAs ─────────────────────────────────────────── */}
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
- Ready to see what fits your budget in {city.name}?
- </h2>
- <div className="bmh-spacer-lg" />
- <CtaRow center />
- </div>
- </section>
- </>
+ <CtaBand heading={`Ready to see what fits your budget in ${city.name}?`} />
+    </>
  )
 }
