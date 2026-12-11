@@ -24,7 +24,7 @@ export default function Footer() {
  display: 'inline-flex',
  }}
  >
- <BrandLogo />
+ <BrandLogo height={40} />
  </Link>
  <p>
  A small, family-owned, faith-based business. Quality manufactured
