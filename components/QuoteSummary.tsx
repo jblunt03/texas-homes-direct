@@ -34,6 +34,7 @@ export type QuoteState = {
 
 export const EMPTY_OPTIONS: Record<CustomizeOptionId, boolean> = {
   skirting: false,
+  steps: false,
 }
 
 export const DEFAULT_QUOTE: QuoteState = {

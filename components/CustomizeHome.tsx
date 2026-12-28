@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
+import OptionalAddOns from '@/components/OptionalAddOns'
 import {
   CREDIT_TIERS,
   CUSTOMIZE_OPTIONS,
@@ -225,22 +226,7 @@ export default function CustomizeHome({
               <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p>
             </div>
 
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Optional add-on</legend>
-              <ul className="m-0 grid list-none gap-2 p-0">
-                {CUSTOMIZE_OPTIONS.map((opt) => (
-                  <li key={opt.id}>
-                    <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-slate-200 p-3">
-                      <span>
-                        <span className="block text-sm font-semibold text-navy">{opt.label}</span>
-                        <span className="block text-xs text-slate-600">{opt.rangeLabel}</span>
-                      </span>
-                      <input type="checkbox" checked={options[opt.id]} onChange={() => toggle(opt.id)} className="mt-1 h-5 w-5" />
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </fieldset>
+            <OptionalAddOns options={options} onToggle={toggle} />
           </div>
 
           <div className="flex flex-col gap-4">

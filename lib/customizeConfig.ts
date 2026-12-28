@@ -5,7 +5,7 @@
  * Other dollar amounts are illustrative defaults he can swap. None of these figures is a lender offer.
  */
 
-export type CustomizeOptionId = 'skirting'
+export type CustomizeOptionId = 'skirting' | 'steps'
 
 export type CustomizeOption = {
   id: CustomizeOptionId
@@ -21,7 +21,13 @@ export const CUSTOMIZE_OPTIONS: CustomizeOption[] = [
     id: 'skirting',
     label: 'Skirting',
     defaultAmount: 2000,
-    rangeLabel: 'Est. $1,500–$3,000',
+    rangeLabel: '$2,000 est.',
+  },
+  {
+    id: 'steps',
+    label: 'Steps upgrade',
+    defaultAmount: 250,
+    rangeLabel: '$250 est.',
   },
 ]
 
@@ -30,7 +36,7 @@ export const BASE_PRICE_INCLUDES = [
   'A/C included & installed',
   'Standard home setup',
   'Trim out',
-  'Temporary wood steps',
+  'Temporary wood steps (baseline)',
 ] as const
 
 export const DOWN_PAYMENT_OPTIONS = [

@@ -6,9 +6,12 @@ import type { Listing } from '@/lib/sampleListings'
 import HomeCard from '@/components/ui/HomeCard'
 import { formatCash } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
+import OptionalAddOns from '@/components/OptionalAddOns'
+import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
 import { isTinyHome } from '@/lib/tinyHomes'
 import {
   CREDIT_TIERS,
+  CUSTOMIZE_OPTIONS,
   DEFAULT_CREDIT_TIER,
   DEFAULT_DOWN_PAYMENT_PCT,
   DOWN_PAYMENT_OPTIONS,
@@ -20,7 +23,9 @@ import {
   deliveryEstimate,
   isTexasZip,
   monthlyPayment,
+  optionTotal,
   type CreditTierId,
+  type CustomizeOptionId,
   type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
@@ -46,9 +51,12 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(DEFAULT_DOWN_PAYMENT_PCT)
   const [tierId, setTierId] = useState<CreditTierId>(DEFAULT_CREDIT_TIER)
   const [zip, setZip] = useState('')
+  const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...EMPTY_OPTIONS })
 
   const delivery = deliveryEstimate(zip, homeType)
-  const estimatedTotal = price + (delivery?.amount ?? 0)
+  const extras = optionTotal(options)
+  const estimatedTotal = price + (delivery?.amount ?? 0) + extras
+  const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const financed = Math.max(0, estimatedTotal - downPayment)
   const tier = creditTier(tierId)
@@ -187,6 +195,11 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                   : 'Enter Texas ZIP'}
               </p>
             </div>
+
+            <OptionalAddOns
+              options={options}
+              onToggle={(id) => setOptions((prev) => ({ ...prev, [id]: !prev[id] }))}
+            />
           </div>
 
           <div className="flex flex-col gap-4">
@@ -199,6 +212,12 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                   <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
                   <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
                 </div>
+                {selectedAddons.map((opt) => (
+                  <div key={opt.id} className="flex justify-between gap-3">
+                    <dt>+ {opt.label}</dt>
+                    <dd className="m-0">{formatCash(opt.defaultAmount)}</dd>
+                  </div>
+                ))}
                 <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-bold">
                   <dt>= Estimated total</dt>
                   <dd className="m-0">{formatCash(estimatedTotal)}</dd>
