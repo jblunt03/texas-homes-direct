@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default async function BrowsePage({
  searchParams,
 }: {
- searchParams: { type?: string; max?: string; beds?: string; sort?: string }
+ searchParams: { type?: string; max?: string; beds?: string; baths?: string; sqft?: string; mfr?: string; sort?: string }
 }) {
  const allListings = await fetchAllListings()
  const listings = allListings
@@ -53,6 +53,9 @@ export default async function BrowsePage({
  initialType={searchParams.type ?? 'all'}
  initialMax={searchParams.max ?? ''}
  initialBeds={searchParams.beds ?? ''}
+ initialBaths={searchParams.baths ?? ''}
+ initialSqft={searchParams.sqft ?? ''}
+ initialMfr={searchParams.mfr ?? ''}
  initialSort={searchParams.sort ?? ''}
  listings={listings}
  promoActiveAtRender={isPromoActive()}
