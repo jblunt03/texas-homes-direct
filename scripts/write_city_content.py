@@ -2574,7 +2574,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "new-braunfels": {
-        "intro": "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Mobile Home Co carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be on the lot.",
+        "intro": "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Mobile Home Co carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be in stock.",
         "buying": [
             "A smaller floor plan keeps cost and setup simple for a New Braunfels-area buyer with a tighter lot; a larger double wide suits a family that needs the extra bedrooms. Both are financed the same way.",
             "Every floor plan we offer meets current HUD code and passes factory inspection before it ships — the range in size doesn't mean a range in construction standard.",

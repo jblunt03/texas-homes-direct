@@ -75,23 +75,18 @@ export default async function HomeListingPage({
 
  if (!listing) notFound()
 
- // Related: same region first, fill up to 3 from any region
- const sameRegion = allListings
- .filter((l) => l.slug !== listing.slug && l.region === listing.region)
- .slice(0, 3)
- const related =
- sameRegion.length >= 3
- ? sameRegion
- : [
- ...sameRegion,
- ...allListings
- .filter(
- (l) =>
- l.slug !== listing.slug &&
- !sameRegion.find((r) => r.slug === l.slug),
- )
- .slice(0, 3 - sameRegion.length),
- ]
+ // Related: deterministic rotation so every listing gets inbound cards.
+ // Prefer the same bed count, then the next homes in slug order.
+ const catalog = allListings
+ .filter((l) => l.status === 'Active' || l.status === 'Repo Deal')
+ .slice()
+ .sort((a, b) => a.slug.localeCompare(b.slug))
+ const start = Math.max(0, catalog.findIndex((l) => l.slug === listing.slug))
+ const rotated = catalog.slice(start + 1).concat(catalog.slice(0, start + 1)).filter((l) => l.slug !== listing.slug)
+ const related = [
+ ...rotated.filter((l) => l.beds === listing.beds),
+ ...rotated.filter((l) => l.beds !== listing.beds),
+ ].slice(0, 3)
 
  const url = `${SITE_URL}/homes/${listing.slug}`
  const brandName = listing.manufacturer && listing.manufacturer !== 'Texas Mobile Home Co'

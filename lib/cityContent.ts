@@ -1596,7 +1596,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  metaDescription:
  "Mobile homes for sale in New Braunfels, TX and Comal County. New manufactured homes with honest, no-pressure financing — get your free quote from us today.",
  intro:
- "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Mobile Home Co carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be on the lot.",
+ "Comal County buyers aren't choosing from three floor plans and calling it a day. Texas Mobile Home Co carries a range of layouts, from compact single-section homes to larger four-bedroom double wides, so the decision is about fit, not what happens to be in stock.",
  buyingHeading: 'Buying a Mobile Home in Comal County',
  buying: [
  "A smaller floor plan keeps cost and setup simple for a New Braunfels-area buyer with a tighter lot; a larger double wide suits a family that needs the extra bedrooms. Both are financed the same way.",

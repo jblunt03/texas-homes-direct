@@ -217,6 +217,9 @@ export default function HowPricingWorksPage() {
  <Link href="/cities" className="bmh-pill bmh-pill-static">
  Find Your City →
  </Link>
+ <Link href="/blog/single-wide-vs-double-wide-texas" className="bmh-pill bmh-pill-static">
+ Single Wide vs. Double Wide →
+ </Link>
  </div>
  </div>
  </div>

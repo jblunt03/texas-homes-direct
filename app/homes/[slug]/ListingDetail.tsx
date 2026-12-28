@@ -17,7 +17,6 @@ import GhlForm from '@/components/GhlForm'
 import HomeCard from '@/components/ui/HomeCard'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
-import DealNotice from '@/components/DealNotice'
 
 // Loaded only while listing videos aren't archived (lib/archived.json
 // "videos"); with the flag set the panel and its reserved space don't render.
@@ -133,8 +132,6 @@ export default function ListingDetail({
 
   return (
     <div className="bg-white">
-      <DealNotice />
-
       {/* ── BREADCRUMB ── */}
       <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-[1240px] px-5 pt-5 lg:px-8">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm text-slate-600">

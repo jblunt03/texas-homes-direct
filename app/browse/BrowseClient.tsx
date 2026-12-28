@@ -30,9 +30,8 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'price-desc', label: 'Price: high to low' },
   { value: 'size-desc', label: 'Largest first' },
 ]
-// Same ceilings as the homepage search. $200,000 is always offered so every
-// current listing (all priced under that cap) can be browsed from one chip.
-const MAX_STEPS = [80000, 100000, 130000, 200000]
+// Same ceilings as the homepage search. Only those inside the inventory's price range are offered.
+const MAX_STEPS = [80000, 100000, 130000]
 const EAGER_CARDS = 4
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
@@ -87,7 +86,7 @@ function ChipRows({ c, wrap = false }: { c: Controls; wrap?: boolean }) {
         <Chip active={c.max === ''} onClick={() => c.setMax('')}>Any</Chip>
         {c.maxOptions.map((m) => (
           <Chip key={m} active={c.max === String(m)} onClick={() => c.setMax(String(m))}>
-            {m === 200000 ? '≤ $200K' : `Under ${shortMoney(m)}`}
+            Under {shortMoney(m)}
           </Chip>
         ))}
       </Row>
@@ -147,10 +146,7 @@ export default function BrowseClient({
   const prices = listings.map((l) => l.price).filter((p) => p > 0)
   const lo = Math.min(...prices)
   const hi = Math.max(...prices)
-  const maxOptions = useMemo(
-    () => MAX_STEPS.filter((m) => m > lo && (m < hi || m === 200000)),
-    [lo, hi],
-  )
+  const maxOptions = useMemo(() => MAX_STEPS.filter((m) => m > lo && m < hi), [lo, hi])
 
   const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
   const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
@@ -230,14 +226,11 @@ export default function BrowseClient({
         <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{listings.length} homes available</p>
           <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Browse the <em>lot.</em>
+            Browse Texas homes.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Every home on our lot is priced to give Texas families more for their money. Filter by type, walk through the
+            Every home we list is priced to give Texas families more for their money. Filter by type, walk through the
             specs, and call us when you find the one — we&rsquo;ll handle delivery and setup from there.
-          </p>
-          <p className="mt-3 max-w-2xl text-sm font-semibold text-white/90 sm:text-base">
-            All {listings.length} homes listed here are priced at {money(hi)} or less, from {money(lo)}. Every current standalone home is under $200,000.
           </p>
           <div className="mt-6">
             <PriceModeToggle placement="browse" />
@@ -337,6 +330,9 @@ export default function BrowseClient({
             <Button href="/contact#get-info" size="lg">Get info</Button>
             <Button href="tel:+18303811309" size="lg" variant="outline">Call (830) 381-1309</Button>
           </div>
+          <p className="mt-5 text-sm">
+            <a href="/blog/single-wide-vs-double-wide-texas" className="font-semibold text-navy">Single wide vs. double wide →</a>
+          </p>
         </div>
       </section>
     </div>

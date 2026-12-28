@@ -16,7 +16,6 @@ import Button from '@/components/ui/Button'
 import SectionHeading from '@/components/ui/SectionHeading'
 import HomeCard from '@/components/ui/HomeCard'
 import FeaturedStrip from '@/components/home/FeaturedStrip'
-import DealNotice from '@/components/DealNotice'
 
 export const revalidate = 3000
 
@@ -55,11 +54,6 @@ export default async function HomePage() {
  const tileImage = (t: 'single' | 'double') => featured.find((l) => typeOf(l) === t && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const tinyImage = allListings.find((l) => l.beds === 1 && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const launchCities = LAUNCH_CITY_SLUGS.map((slug) => getCityBySlug(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
- const pricedHomes = allListings.filter((l) => (l.status === 'Active' || l.status === 'Repo Deal') && l.price > 0)
- const homeCount = pricedHomes.length
- const homeMin = Math.min(...pricedHomes.map((l) => l.price))
- const homeMax = Math.max(...pricedHomes.map((l) => l.price))
- const money = (n: number) => `$${n.toLocaleString('en-US')}`
 
  const homeGraph = graph([
  {
@@ -150,7 +144,6 @@ export default async function HomePage() {
  <option value="80000">Up to $80,000</option>
  <option value="100000">Up to $100,000</option>
  <option value="130000">Up to $130,000</option>
- <option value="200000">Up to $200,000</option>
  </select>
  </div>
  <button
@@ -167,25 +160,11 @@ export default async function HomePage() {
  <section className="py-16 sm:py-20">
  <div className={wrap}>
  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
- <SectionHeading
- eyebrow="Inventory"
- title="Featured homes this week."
- lead={`All ${homeCount} homes listed here are priced at ${money(homeMax)} or less, from ${money(homeMin)}. Every current standalone home is under $200,000.`}
- />
- <div className="flex flex-wrap gap-3">
- <Button href="/browse?max=200000" variant="outline">Homes up to $200,000</Button>
+ <SectionHeading eyebrow="Inventory" title="Featured homes this week." />
  <Button href="/browse" variant="outline">Browse all homes</Button>
- </div>
  </div>
  <FeaturedStrip items={stripItems} />
  {featured.some(showsMonthlyPayment) && <PaymentFootnote />}
- </div>
- </section>
-
- {/* ============ DEALS ============ */}
- <section aria-label="Current deals" className="bg-red text-white">
- <div className={`${wrap} py-5`}>
- <DealNotice />
  </div>
  </section>
 
@@ -274,10 +253,9 @@ export default async function HomePage() {
  <SectionHeading eyebrow="Browse your way" title="Find the right fit." />
  <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
  {[
- { href: '/browse?type=single', label: 'Single-Wide', img: tileImage('single'), alt: 'Single-wide manufactured home' },
- { href: '/browse?type=double', label: 'Double-Wide', img: tileImage('double'), alt: 'Double-wide manufactured home' },
+ { href: '/browse', label: 'Single-Wide', img: tileImage('single'), alt: 'Single-wide manufactured home' },
+ { href: '/browse', label: 'Double-Wide', img: tileImage('double'), alt: 'Double-wide manufactured home' },
  { href: '/tiny-homes', label: 'Tiny Homes', img: tinyImage, alt: 'One-bedroom tiny home' },
- { href: '/browse?max=200000', label: 'Homes up to $200,000', img: tileImage('double'), alt: 'Manufactured homes priced up to $200,000' },
  { href: '/land-home-packages', label: 'Land-Home Packages', img: '/lifestyle-hillcountry.jpg', alt: 'Texas land and home package setting' },
  { href: '/cities', label: 'Cities', img: '/pearl.jpg', alt: 'Manufactured home in Texas' },
  ].map((t) => (

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { fetchAllListings } from '@/lib/notion'
 import BrowseClient from './BrowseClient'
-import DealNotice from '@/components/DealNotice'
 import JsonLd from '@/components/JsonLd'
 import { isPromoActive } from '@/lib/promo'
 import { SITE_ORIGIN } from '@/lib/launch'
@@ -11,7 +10,7 @@ export const revalidate = 3000
 
 const TITLE = 'Browse Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Browse singlewides, doublewides, and tiny homes priced up to $200,000. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
+ 'Browse singlewides, doublewides, and tiny homes. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
 const CANONICAL = `${SITE_ORIGIN}/browse`
 
 export const metadata: Metadata = {
@@ -50,7 +49,6 @@ export default async function BrowsePage({
  { '@type': 'CollectionPage', name: TITLE, description: DESCRIPTION, url: CANONICAL },
  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Inventory', path: '/browse' }]),
  ])} />
- <DealNotice />
  <BrowseClient
  initialType={searchParams.type ?? 'all'}
  initialMax={searchParams.max ?? ''}

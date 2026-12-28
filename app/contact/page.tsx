@@ -111,12 +111,8 @@ export default function ContactPage() {
             <div className="rounded-2xl border border-slate-200 bg-navy-50 p-6 sm:p-8">
               <h2 className="m-0 mb-4 text-lg font-semibold text-navy">Hours</h2>
               <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[15px] text-slate-700">
-                <dt className="text-slate-600">Mon–Fri</dt>
-                <dd className="m-0">8:00 AM – 6:00 PM</dd>
-                <dt className="text-slate-600">Saturday</dt>
-                <dd className="m-0">9:00 AM – 5:00 PM</dd>
-                <dt className="text-slate-600">Sunday</dt>
-                <dd className="m-0">By appointment</dd>
+                <dt className="text-slate-600">Mon–Sat</dt>
+                <dd className="m-0">8:00 AM – 6:00 PM CST</dd>
               </dl>
             </div>
           </aside>

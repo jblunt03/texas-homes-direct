@@ -583,8 +583,6 @@
  .bmh-footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 0 28px; }
 }
 .bmh-footer-mega-mark { font-family: var(--font-serif); font-size: clamp(28px, 5vw, 72px); font-weight: 400; letter-spacing: -1.5px; line-height: 1; color: var(--color-on-dark); padding: 20px 0 16px; overflow-wrap: break-word; }
-.bmh-deal-notice { background: var(--color-surface-dark); color: #fff; text-align: center; padding: 14px 20px; }
-.bmh-deal-notice p { margin: 0; font-weight: 650; line-height: 1.45; }
 .bmh-footer-mega-mark em { color: var(--color-primary); font-style: italic; }
 @media (min-width: 641px) { .bmh-footer-mega-mark { white-space: nowrap; overflow: hidden; } }
 @media (max-width: 640px) { .bmh-footer-mega-mark { letter-spacing: -1.5px; text-align: center; padding: 16px 0 8px; } }
@@ -1253,8 +1251,6 @@ body.bmh-lh-lightbox-open chat-widget { display: none !important; }
   body { padding-bottom: 88px; }
 }
 
-/* Homepage deal band (components/DealNotice.tsx inside a red band). */
-.bmh-deal-notice { background: transparent; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 40px; }
 
 /* ============================================================
  Pass 3: shared inner-page styling. Overrides the legacy serif look for

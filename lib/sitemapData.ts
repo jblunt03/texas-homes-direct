@@ -3,7 +3,6 @@ import { PACKAGES, packagePath } from '@/lib/packages'
 import {
  LAUNCH_BLOG_SLUGS,
  LAUNCH_CITY_SLUGS,
- LAUNCH_DATE,
  LAUNCH_PAGES,
  SITE_ORIGIN,
  cityPath,
@@ -14,23 +13,48 @@ export interface SitemapUrl {
  lastmod: string
 }
 
-function loc(path: string, lastmod: string = LAUNCH_DATE): SitemapUrl {
+/** Real last-modified dates from git/content history. Pages touched on this preview pass use 2026-12-28. */
+const PAGE_LASTMOD: Record<string, string> = {
+ '/': '2026-12-28',
+ '/browse': '2026-12-28',
+ '/tiny-homes': '2026-12-28',
+ '/land-home-packages': '2026-12-28',
+ '/land-home-packages-floresville-tx': '2026-12-28',
+ '/how-pricing-works': '2026-12-28',
+ '/whats-included-in-setup': '2026-12-28',
+ '/cities': '2026-12-10',
+ '/blog': '2026-12-11',
+ '/manufactured-vs-mobile-home': '2026-12-28',
+ '/contact': '2026-12-28',
+ '/blog/how-to-put-a-mobile-home-on-your-land-in-texas': '2026-12-28',
+ '/blog/what-to-check-on-texas-land-before-a-manufactured-home': '2026-12-28',
+ '/blog/how-manufactured-home-delivery-is-priced-in-texas': '2026-12-11',
+ '/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas': '2026-12-11',
+ '/blog/single-wide-vs-double-wide-texas': '2026-12-28',
+ '/blog/how-to-finance-mobile-home-on-family-land-texas': '2026-12-28',
+}
+
+const CITY_LASTMOD = '2026-12-28'
+const HOME_LASTMOD = '2026-12-28'
+const PACKAGE_LASTMOD = '2026-12-28'
+
+function loc(path: string, lastmod: string): SitemapUrl {
  const url = path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`
  return { loc: url, lastmod }
 }
 
 export function pageSitemapUrls(): SitemapUrl[] {
  const guides = LAUNCH_BLOG_SLUGS.map((slug) => `/blog/${slug}`)
- return [...LAUNCH_PAGES, ...guides].map((path) => loc(path, path === '/tiny-homes' ? '2026-12-28' : LAUNCH_DATE))
+ return [...LAUNCH_PAGES, ...guides].map((path) => loc(path, PAGE_LASTMOD[path] ?? '2026-12-28'))
 }
 
 export function citySitemapUrls(): SitemapUrl[] {
- return LAUNCH_CITY_SLUGS.map((slug) => loc(cityPath(slug)))
+ return LAUNCH_CITY_SLUGS.map((slug) => loc(cityPath(slug), CITY_LASTMOD))
 }
 
 export function inventorySitemapUrls(): SitemapUrl[] {
- const homes = sampleListings.map((listing) => loc(`/homes/${listing.slug}`))
- const packages = PACKAGES.map((item) => loc(packagePath(item)))
+ const homes = sampleListings.map((listing) => loc(`/homes/${listing.slug}`, HOME_LASTMOD))
+ const packages = PACKAGES.map((item) => loc(packagePath(item), PACKAGE_LASTMOD))
  return [...homes, ...packages]
 }
 
@@ -46,10 +70,11 @@ export function urlset(urls: SitemapUrl[]): string {
 
 export function sitemapIndex(): string {
  const children = ['sitemap-pages.xml', 'sitemap-cities.xml', 'sitemap-inventory.xml']
+ const latest = '2026-12-28'
  const body = children
  .map(
  (file) =>
- ` <sitemap><loc>${SITE_ORIGIN}/${file}</loc><lastmod>${LAUNCH_DATE}</lastmod></sitemap>`,
+ ` <sitemap><loc>${SITE_ORIGIN}/${file}</loc><lastmod>${latest}</lastmod></sitemap>`,
  )
  .join('\n')
  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`

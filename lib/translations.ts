@@ -71,7 +71,7 @@ export const translations = {
  advisor: {
  bannerHeading: 'Meet Your 24/7 Home Advisor',
  bannerSub:
- "Got a question at 11pm? My AI advisor knows Texas markets, financing, and every home on our lot. Ask anything.",
+ "Got a question at 11pm? My AI advisor knows Texas markets, financing, and every home we list. Ask anything.",
  bannerCTA: 'Start Chatting',
  pageTitle: 'AI Home Advisor',
  pageSub:
@@ -140,7 +140,7 @@ export const translations = {
  heading: 'Talk to Justin',
  sub: 'Call, text, or send the form. I read every message myself.',
  phone: '(830) 381-1309',
- hours: 'Mon-Sat 8am-8pm CT',
+ hours: 'Mon-Sat 8:00 AM-6:00 PM CST',
  address: 'Serving all of Texas — Houston to El Paso, McAllen to Amarillo',
  },
  footer: {

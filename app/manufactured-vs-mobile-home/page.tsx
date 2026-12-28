@@ -176,6 +176,9 @@ export default function ManufacturedVsMobileHomePage() {
  <Link href="/whats-included-in-setup" className="bmh-pill bmh-pill-static">
  What&rsquo;s Included in Setup →
  </Link>
+ <Link href="/blog/single-wide-vs-double-wide-texas" className="bmh-pill bmh-pill-static">
+ Single Wide vs. Double Wide →
+ </Link>
  <Link href="/cities" className="bmh-pill bmh-pill-static">
  Find Your City →
  </Link>

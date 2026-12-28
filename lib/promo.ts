@@ -1,6 +1,6 @@
 /**
  * Per-listing promo badges are off. The only offer lines are the two
- * sentences in components/DealNotice.tsx. This module stays so card code
+ * offer lines. Promos are off. This module stays so card code
  * compiles without rendering another offer.
  */
 export const PROMO = {
