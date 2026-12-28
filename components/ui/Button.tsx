@@ -27,7 +27,7 @@ export default function Button({
   size?: Size
   className?: string
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red ${VARIANTS[variant]} ${SIZES[size]} ${className}`
+  const cls = `inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red ${VARIANTS[variant]} ${SIZES[size]} ${className}`
   if (href.startsWith('tel:') || href.startsWith('http')) {
     return (
       <a href={href} className={cls} {...rest}>

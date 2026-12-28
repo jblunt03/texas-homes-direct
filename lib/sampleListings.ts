@@ -18,7 +18,7 @@ export interface Listing {
  year: number
  type: 'new' | 'repo'
  wideType?: 'Single Wide' | 'Double Wide' | 'Triple Wide'
- region: 'South TX' | 'Central TX' | 'West TX' | 'North TX' | 'East TX'
+ region?: 'South TX' | 'Central TX' | 'West TX' | 'North TX' | 'East TX'
  city: string
  images: string[]
  features: string[]

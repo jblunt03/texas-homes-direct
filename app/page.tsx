@@ -16,6 +16,8 @@ import Button from '@/components/ui/Button'
 import SectionHeading from '@/components/ui/SectionHeading'
 import HomeCard from '@/components/ui/HomeCard'
 import FeaturedStrip from '@/components/home/FeaturedStrip'
+import HomeSearchForm from '@/components/home/HomeSearchForm'
+import DealNotice from '@/components/DealNotice'
 
 export const revalidate = 3000
 
@@ -74,13 +76,11 @@ export default async function HomePage() {
  ])
 
  const wrap = 'mx-auto w-full max-w-[1240px] px-5 lg:px-8'
- const fieldLabel = 'mb-1 block text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600'
- const field =
- 'h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-red'
 
  return (
  <>
  <JsonLd data={homeGraph} />
+ <DealNotice />
 
  {/* ============ HERO ============ */}
  <section className="relative isolate overflow-hidden bg-navy">
@@ -107,53 +107,7 @@ export default async function HomePage() {
 
  {/* Search card overlaps the hero's bottom edge. */}
  <section aria-label="Search homes" className={`${wrap} relative z-10 -mt-20 sm:-mt-24`}>
- {/* Query params for /browse: type (all|single|double), beds (1-4), max (max cash price, dollars). */}
- <form action="/browse" method="get" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card-hover sm:p-6">
- <fieldset className="m-0 border-0 p-0">
- <legend className={fieldLabel}>Home type</legend>
- <div className="inline-flex w-full rounded-full bg-navy-50 p-1 sm:w-auto">
- {[
- { v: 'all', l: 'Any type' },
- { v: 'single', l: 'Single-Wide' },
- { v: 'double', l: 'Double-Wide' },
- ].map((o, i) => (
- <label key={o.v} className="flex-1 sm:flex-none">
- <input type="radio" name="type" value={o.v} defaultChecked={i === 0} className="peer sr-only" />
- <span className="block cursor-pointer whitespace-nowrap rounded-full px-2 py-2.5 text-center text-[13px] font-semibold sm:text-sm text-navy transition-colors peer-checked:bg-navy peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-red sm:px-5">
- {o.l}
- </span>
- </label>
- ))}
- </div>
- </fieldset>
- <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
- <div>
- <label htmlFor="h-bed" className={fieldLabel}>Bedrooms</label>
- <select id="h-bed" name="beds" defaultValue="" className={field}>
- <option value="">Any</option>
- <option value="1">1 bedroom</option>
- <option value="2">2 bedrooms</option>
- <option value="3">3 bedrooms</option>
- <option value="4">4+ bedrooms</option>
- </select>
- </div>
- <div>
- <label htmlFor="h-max" className={fieldLabel}>Max price</label>
- <select id="h-max" name="max" defaultValue="" className={field}>
- <option value="">Any price</option>
- <option value="80000">Up to $80,000</option>
- <option value="100000">Up to $100,000</option>
- <option value="130000">Up to $130,000</option>
- </select>
- </div>
- <button
- type="submit"
- className="h-12 self-end rounded-full bg-red px-8 text-[15px] font-semibold text-white transition-colors hover:bg-red-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red sm:col-span-2 lg:col-span-1"
- >
- Search homes
- </button>
- </div>
- </form>
+ <HomeSearchForm />
  </section>
 
  {/* ============ FEATURED INVENTORY ============ */}
@@ -201,15 +155,14 @@ export default async function HomePage() {
  <div className={wrap}>
  <SectionHeading
  eyebrow="How it works"
- title="Four steps from here to home."
- lead="No surprises. We walk Texas families through every step from first conversation to the day your home is set on its foundation."
+ title="Three steps from here to home."
+ lead="A clear Texas-wide path from the floor plan you pick to delivery and setup on your land."
  />
- <ol className="m-0 mt-10 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+ <ol className="m-0 mt-10 grid list-none gap-5 p-0 sm:grid-cols-3">
  {[
- ['Talk to us', 'Call (830) 381-1309 or send us a note. Tell us about your situation and we’ll talk through your budget and what kind of home fits it.'],
- ['Pick your home', 'Browse our homes or order from the factory. See the floor plan, choose your colors and features.'],
- ['Prep the land', 'We’ll review your land or help you find a lot. Permits, pad, utilities — we make it turnkey and stress-free.'],
- ['Delivery & set-up', 'Transport, blocking, leveling, tie-down, skirting, and final walk-through. Then it’s keys-and-coffee day.'],
+ ['Pick your floor plan & options', 'Browse homes, choose the floor plan, and add the options that fit the way you want to live.'],
+ ['Confirm delivery, site work & financing', 'We confirm delivery, the site work your land needs, and financing options with our lending partners.'],
+ ['Delivered & set up anywhere in Texas', 'Your home is delivered and set up on family land, land you already own, or a lot you are purchasing separately.'],
  ].map(([title, text], i) => (
  <li key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
  <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-navy text-sm font-bold text-white" aria-hidden="true">

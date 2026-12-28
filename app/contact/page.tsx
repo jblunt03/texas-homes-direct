@@ -43,11 +43,11 @@ const FAQ_ITEMS = [
  },
  {
  q: 'What credit score do I need to qualify?',
- a: 'We work with lenders that approve buyers with scores as low as 400 — sometimes lower with a co-signer or larger down payment.',
+ a: 'Financing options are available through our lending partners. Call (830) 381-1309 or use the contact form to talk through what may fit your situation.',
  },
  {
  q: 'What about warranties and after-the-sale support?',
- a: "New homes carry the manufacturer's structural warranty (typically 1–2 years) plus appliance and systems coverage. We handle warranty claims for you for the life of the home — call us, not the factory.",
+ a: "New homes carry the manufacturer's structural warranty (typically 1–2 years) plus appliance and systems coverage. Call us if you need help with a warranty question.",
  },
 ]
 

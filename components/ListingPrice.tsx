@@ -20,6 +20,10 @@ export function formatCash(n: number): string {
   return `$${n.toLocaleString('en-US')}`
 }
 
+export function formatStartingAt(n: number): string {
+  return `Starting at ${formatCash(n)}`
+}
+
 export default function ListingPrice({
   price,
   monthlyPayment,
@@ -34,7 +38,7 @@ export default function ListingPrice({
   const cash = (
     <span className={cashOnly ? 'bmh-price-mode bmh-pm-cash-fixed' : 'bmh-price-mode bmh-pm-cash'} data-pm="cash">
       {variant === 'detail' && <span className="bmh-price-label bmh-price-label-top">Cash price</span>}
-      <span className="bmh-price-figure">{formatCash(price)}</span>
+      <span className="bmh-price-figure">{formatStartingAt(price)}</span>
       {variant === 'card' ? (
         <span className="bmh-price-label">Cash price</span>
       ) : (

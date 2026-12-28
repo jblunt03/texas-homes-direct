@@ -8,6 +8,7 @@ import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootno
 import PriceModeToggle from '@/components/PriceModeToggle'
 import { featuredRank } from '@/lib/featured'
 import { usePriceMode } from '@/lib/priceModeClient'
+import DealNotice from '@/components/DealNotice'
 
 type Type = 'all' | 'single' | 'double'
 type Sort = 'featured' | 'price-asc' | 'price-desc' | 'size-desc'
@@ -31,7 +32,7 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'size-desc', label: 'Largest first' },
 ]
 // Same ceilings as the homepage search. Only those inside the inventory's price range are offered.
-const MAX_STEPS = [80000, 100000, 130000]
+const MAX_STEPS = [80000, 115000, 150000, 170000]
 const EAGER_CARDS = 4
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
@@ -86,7 +87,7 @@ function ChipRows({ c, wrap = false }: { c: Controls; wrap?: boolean }) {
         <Chip active={c.max === ''} onClick={() => c.setMax('')}>Any</Chip>
         {c.maxOptions.map((m) => (
           <Chip key={m} active={c.max === String(m)} onClick={() => c.setMax(String(m))}>
-            Under {shortMoney(m)}
+            Up to {shortMoney(m)}
           </Chip>
         ))}
       </Row>
@@ -146,7 +147,7 @@ export default function BrowseClient({
   const prices = listings.map((l) => l.price).filter((p) => p > 0)
   const lo = Math.min(...prices)
   const hi = Math.max(...prices)
-  const maxOptions = useMemo(() => MAX_STEPS.filter((m) => m > lo && m < hi), [lo, hi])
+  const maxOptions = MAX_STEPS
 
   const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
   const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
@@ -219,8 +220,13 @@ export default function BrowseClient({
 
   const countLabel = `${filtered.length} ${filtered.length === 1 ? 'home' : 'homes'}`
 
+  useEffect(() => {
+    if (initialType === 'tiny') window.location.replace('/tiny-homes')
+  }, [initialType])
+
   return (
     <div className="bmh-wide-inventory bg-white">
+      <DealNotice />
       {/* Header band */}
       <section className="bg-navy py-10 text-white sm:py-14">
         <div className="mx-auto w-full max-w-[1240px] px-5 lg:px-8">

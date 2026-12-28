@@ -28,7 +28,7 @@ payment.
 ## Core Advantages
 - Factory-direct pricing with no dealership markup
 - Full turnkey site setup, rollable into your loan
-- In-house financing, plus several public lenders and private lending partners
+- Financing options available through lending partners
 - Serving all of Texas
 
 ## Key Offerings

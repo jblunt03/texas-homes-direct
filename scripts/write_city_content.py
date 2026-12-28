@@ -67,7 +67,7 @@ CITIES = [
      ["whitehouse", "lindale", "bullard"],
      ["marathon-redhead-3bed-2bath-double-wide", "marathon-longview-3bed-2bath-single-wide", "marathon-widgeon-4bed-2bath-double-wide"]),
     ("el-paso", "El Paso", "El Paso", "metro",
-     "Mobile homes for sale in El Paso, TX and El Paso County. New manufactured homes with in-house financing and turnkey setup — get your free quote from us today.",
+     "Mobile homes for sale in El Paso, TX and El Paso County. New manufactured homes with financing options and turnkey setup — get your free quote from us today.",
      '/homes/the-brewster/Brewster-Body-1.jpg', "Manufactured home exterior available near El Paso, TX",
      '/homes/the-grayson/IMG_0789.webp', "Double wide manufactured home available for delivery near El Paso, TX",
      ["socorro", "horizon-city", "canutillo", "anthony"],
@@ -854,7 +854,7 @@ CITIES = [
      ['plainview', 'canyon', 'hereford', 'amarillo'],
      ["whitehouse-texas-1-bed-1-bath-tiny-home", "splendora-texas-3-bed-2-bath-double-wide", "giddings-texas-4-bed-2-bath-double-wide"]),
     ("hereford", "Hereford", "Deaf Smith", "small-town",
-     'Mobile homes for sale in Hereford, TX and Deaf Smith County. In-house financing plus outside lenders for new manufactured homes.',
+     'Mobile homes for sale in Hereford, TX and Deaf Smith County. Financing options plus outside lenders for new manufactured homes.',
      '/homes/the-pronghorn/Image.jpeg', 'White double wide mobile home with black trim and a planted front yard near Hereford, TX',
      '/homes/the-pigeon/Marathon-Archer-7.jpeg', 'White double wide manufactured home with stone skirting and rolling hills in the background, available for Deaf Smith County buyers',
      ['canyon', 'tulia', 'amarillo'],
@@ -1342,7 +1342,7 @@ CITY_COPY = {
         "faq": [
             {
                 "q": "I was denied financing somewhere else — is it worth trying again near Yorktown?",
-                "a": "Often, yes. Between in-house financing and outside public and private lenders, we frequently find a path even after another lender said no.",
+                "a": "Often, yes. Between financing options and outside public and private lenders, we frequently find a path even after another lender said no.",
             },
             {
                 "q": "Do you require DeWitt County land to be owned upfront?",
@@ -1573,7 +1573,7 @@ CITY_COPY = {
         "lastModified": "2026-09-23",
     },
     "copperas-cove": {
-        "intro": "A Copperas Cove-area buyer can see every financing option we offer before ever stepping into a conversation — in-house, public lenders, private lenders — laid out plainly instead of introduced one at a time as the conversation goes.",
+        "intro": "A Copperas Cove-area buyer can see every financing option we offer before ever stepping into a conversation — lending partners, public lenders, private lenders — laid out plainly instead of introduced one at a time as the conversation goes.",
         "buying": [
             "Seeing every financing path upfront lets a Coryell County buyer walk into the real conversation already knowing which option probably fits, instead of discovering it mid-call.",
             "A Coryell County family still comes out ahead on cost with a HUD-code manufactured home versus building from scratch, no matter which financing path ends up fitting.",
@@ -1583,14 +1583,14 @@ CITY_COPY = {
             "Utility costs are the one number financing can't predict, since they depend on the property itself. A phone estimate starts it, a contractor's exact bid finishes it.",
         ],
         "gettingStarted": [
-            "Before anything else, a Copperas Cove-area buyer can review all three financing paths — in-house, public, private — to get a sense of which one probably fits before talking to anyone.",
+            "Before anything else, a Copperas Cove-area buyer can review all three financing paths — lending partners, public, private — to get a sense of which one probably fits before talking to anyone.",
             "Once you've got a sense of the financing side, we move into your property and floor plan next.",
         ],
         "localProof": "We've laid out every financing option upfront for Coryell County buyers near Copperas Cove before their first real conversation with us.",
         "faq": [
             {
                 "q": "What financing options are available for a Copperas Cove-area buyer?",
-                "a": "In-house financing, public lending programs, and private lenders — all reviewed upfront so you know your options before committing to anything.",
+                "a": "Financing options, public lending programs, and private lenders — all reviewed upfront so you know your options before committing to anything.",
             },
             {
                 "q": "Before financing, is Coryell County land required?",
@@ -1848,7 +1848,7 @@ CITY_COPY = {
     "el-paso": {
         "intro": "El Paso families exploring manufactured homes deal with a market that works a little differently than the rest of Texas, but the basics of getting a fair price and honest financing don't change. Texas Mobile Home Co works directly with El Paso County buyers on both single wide and double wide homes.",
         "buying": [
-            "Texas Mobile Home Co finances directly, and also works with a mix of public and private lenders — so buyers with less-than-perfect credit still typically have a path forward.",
+            "Texas Mobile Home Co works with a mix of public and private lending partners — so buyers with less-than-perfect credit still typically have a path forward.",
             "Some El Paso County buyers already know exactly where their home will go — family land, land they already own, or a lot they're purchasing separately — and some are still deciding. Either way, we'll go over what the specific site requires.",
         ],
         "pricingExplainer": [
@@ -1866,7 +1866,7 @@ CITY_COPY = {
 {"q": "Do you deliver to every area of El Paso County?",
              "a": "Yes — delivery throughout El Paso County is something we handle regularly. Give us your address and we can walk through what it looks like for your particular site."},
 {"q": "Can I get financing with less-than-perfect credit?",
-             "a": "Usually, yes. Between in-house financing and outside public and private lending partners, most buyers find something workable even without perfect credit."},
+             "a": "Usually, yes. Between financing options and outside public and private lending partners, most buyers find something workable even without perfect credit."},
             {
                 "q": "Is the process different because El Paso is a border city?",
                 "a": "No — the home, the pricing, and the process are the same as anywhere else we serve in Texas. El Paso County's own permitting is the only local variable, and we manage that directly.",
@@ -1922,7 +1922,7 @@ CITY_COPY = {
         "localProof": "Families across Webb County have worked with us on both single wide and double wide homes, matched to their lot size and monthly budget.",
         "faq": [
 {"q": "Can I get approved with less-than-perfect credit?",
-             "a": "Often, yes. Texas Mobile Home Co finances directly and also works with several outside lenders, which opens up options for buyers who wouldn't qualify through a single bank."},
+             "a": "Often, yes. Texas Mobile Home Co works with several lending partners, which opens up options for buyers who wouldn't qualify through a single bank."},
 {"q": "Do I have to own land already?",
              "a": "No — some buyers already have land, some are buying a lot separately, and some are working with family property. Let us know where things stand and we'll go from there."},
 {"q": "Is delivery guaranteed anywhere in Webb County?",
@@ -2057,7 +2057,7 @@ CITY_COPY = {
             "Utility costs are the one line we won't quote sight-unseen, since Potter County land varies enough lot to lot. A phone estimate starts the conversation; a contractor's visit finishes it.",
         ],
         "gettingStarted": [
-            "Financing tends to open the conversation near Amarillo, since it's what determines whether ownership is realistic in the first place — between in-house terms and outside lenders, most Potter County buyers find a path.",
+            "Financing tends to open the conversation near Amarillo, since it's what determines whether ownership is realistic in the first place — between lending-partner options and outside lenders, most Potter County buyers find a path.",
             "After that, the property: some buyers already have a site ready to go, others are still working that out, and we're straightforward with either group about what their specific stage actually involves.",
         ],
         "localProof": "We've delivered manufactured homes to Potter County families choosing single wide and double wide floor plans based on lot size and household needs.",
@@ -2209,7 +2209,7 @@ CITY_COPY = {
         "localProof": "San Saba County has seen us deliver everything from compact starter homes to larger four-bedroom double wides, depending on what each family needed.",
         "faq": [
 {"q": "Is bad credit a dealbreaker for financing?",
-             "a": "Not usually. We finance in-house and also work alongside outside lenders, which tends to open up options that a single bank wouldn't offer."},
+             "a": "Not usually. We work with lending partners, which tends to open up options that a single bank wouldn't offer."},
 {"q": "Is owning land a prerequisite before I can buy?",
              "a": "No — plenty of our San Saba County buyers are still deciding on land when they first reach out. We can talk through your options either way."},
 {"q": "How do single wide and double wide homes actually compare?",
@@ -2231,7 +2231,7 @@ CITY_COPY = {
             "A lot of buyers assume a home price is just the beginning of the real cost. For Lampasas County buyers, it isn't — the number above already reflects the complete list, and that's the number you'll actually pay.",
             "No two properties near Lampasas sit the same way, which is exactly why we won't quote an exact utility number sight unseen. A phone estimate gets you in the ballpark, and our own contractor follows up on-site with a firm figure before you're asked to commit.",
         ],
-        "localProof": "Buyers in Lampasas County have worked with us across a mix of financing paths — some through in-house terms, others through outside lenders.",
+        "localProof": "Buyers in Lampasas County have worked with us across a mix of financing paths — some through lending-partner options, others through outside lenders.",
         "faq": [
 {"q": "Is the site prep bundled into the sale price?",
              "a": "It is. Rather than treating utilities, the pad, and skirting as a separate project, we quote and finance them together with the home itself."},
@@ -2288,20 +2288,20 @@ CITY_COPY = {
 {"q": "What's a realistic price range for a home in Goldthwaite?",
              "a": "It shifts based on floor plan and finish level, but manufactured homes consistently land below site-built pricing for comparable square footage. We'll work out a number tailored to your budget once you pick a home."},
 {"q": "My credit isn't great — is financing still realistic?",
-             "a": "Often, yes. Between our in-house financing and outside lending partners, there's usually a path forward even for buyers who wouldn't qualify through a single traditional bank."},
+             "a": "Often, yes. Between our financing options and outside lending partners, there's usually a path forward even for buyers who wouldn't qualify through a single traditional bank."},
 {"q": "Is your inventory limited to new homes?",
              "a": "Primarily, yes — our focus is new, HUD-certified manufactured homes. Reach out and we'll walk you through what's currently available."},
 ],
         "lastModified": "2026-09-10",
     },
     "brady": {
-        "intro": "McCulloch County buyers aren't limited to one lending path with Texas Mobile Home Co. In-house financing, public loan programs, and private lenders are all on the table for a Brady-area purchase, which opens up more room for different credit situations.",
+        "intro": "McCulloch County buyers aren't limited to one lending path with Texas Mobile Home Co. Financing options, public loan programs, and private lenders are all on the table for a Brady-area purchase, which opens up more room for different credit situations.",
         "buying": [
             "Whether your land already has a well, septic, and electric in place or you're starting from bare ground, Texas Mobile Home Co scopes the actual work your site needs rather than quoting a one-size package.",
-            "In-house financing is only one option — we also connect Brady-area buyers with a range of public and private lenders, which widens the path forward for buyers with varying credit profiles.",
+            "Financing options are one path — we also connect Brady-area buyers with a range of public and private lenders, which widens the path forward for buyers with varying credit profiles.",
         ],
         "gettingStarted": [
-            "Financing is usually the first real conversation for a Brady-area buyer, since in-house terms, public programs, and private lenders are all genuinely on the table depending on your situation.",
+            "Financing is usually the first real conversation for a Brady-area buyer, since lending-partner options, public programs, and private lenders are all genuinely on the table depending on your situation.",
             "Once that's sorted, we get into the property — a well, septic, and electric already in place, or bare ground to start from — and scope the real work from there.",
         ],
         "pricingExplainer": [
@@ -2325,11 +2325,11 @@ CITY_COPY = {
         "intro": "Every home Texas Mobile Home Co sells passes factory inspection before it ever leaves the plant, built to the same HUD standard whether it's headed to Mason County or anywhere else in Texas. That consistency is part of what buyers are paying for.",
         "buying": [
             "A smaller lot or a tighter budget often points a Mason-area buyer toward a single wide; a larger household usually leans toward a double wide for the extra bedrooms. Financing works the same regardless of which one you choose.",
-            "We're not limited to a single lending option — in-house financing, public loan programs, and private lenders are all on the table, which gives Mason County buyers more than one path to approval.",
+            "We're not limited to a single lending option — financing options, public loan programs, and private lenders are all on the table, which gives Mason County buyers more than one path to approval.",
         ],
         "gettingStarted": [
             "Lot size and household size are usually the first practical questions for a Mason-area buyer, since they settle single wide versus double wide before anything else gets discussed.",
-            "From there, financing — in-house, public, or private — gives Mason County buyers more than one path to approval, so credit history alone doesn't have to be the deciding factor.",
+            "From there, financing — lending partners, public, or private — gives Mason County buyers more than one path to approval, so credit history alone doesn't have to be the deciding factor.",
         ],
         "pricingExplainer": [
             "You shouldn't have to do mental math to figure out your real cost. The price quoted to a Mason County buyer already includes everything listed above, calculated once and not revisited later.",
@@ -2465,7 +2465,7 @@ CITY_COPY = {
 {"q": "What permitting steps should I expect in Kendall County?",
              "a": "Those depend on the specific property and current county rules, so it's best to check directly with Kendall County. We can point you toward the right office."},
 {"q": "My credit has some dings — can I still get approved?",
-             "a": "In most cases, yes. Between in-house financing and a network of outside lenders, buyers with credit challenges typically still have workable options."},
+             "a": "In most cases, yes. Between financing options and a network of outside lenders, buyers with credit challenges typically still have workable options."},
 {"q": "After I settle on a home, what does Texas Mobile Home Co handle next?",
              "a": "We take over coordinating the build schedule, arranging delivery, and managing the on-site setup, checking in with you as things progress."},
 ],
@@ -2497,14 +2497,14 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "hondo": {
-        "intro": "A less-than-perfect credit history doesn't automatically rule out financing for a Hondo-area buyer. Between in-house terms and outside lending partners, Texas Mobile Home Co typically finds a workable path even when a single bank wouldn't approve it.",
+        "intro": "A less-than-perfect credit history doesn't automatically rule out financing for a Hondo-area buyer. Between lending-partner options and outside lending partners, Texas Mobile Home Co typically finds a workable path even when a single bank wouldn't approve it.",
         "buying": [
             "Between financing directly and partnering with outside public and private lenders, Texas Mobile Home Co typically has a path forward even for buyers whose credit isn't perfect.",
             "A Medina County property can work whether it's family land, a lot already owned, or one being purchased separately. We'll cover what a specific site calls for once we know which situation applies.",
         ],
         "gettingStarted": [
             "A Hondo-area buyer's first step is usually the property: family land, something already owned, or a lot being purchased separately all lead to the same walkthrough of what a specific Medina County site needs.",
-            "Financing comes next, and it's rarely a dead end — between in-house terms and outside lending partners, most buyers find a workable path even when a single lender wouldn't approve them.",
+            "Financing comes next, and it's rarely a dead end — between lending-partner options and outside lending partners, most buyers find a workable path even when a single lender wouldn't approve them.",
         ],
         "pricingExplainer": [
             "A quote that leaves things out isn't really a quote — it's an opening offer. Hondo-area buyers get a complete number from Texas Mobile Home Co, with everything above already included.",
@@ -4316,7 +4316,7 @@ CITY_COPY = {
             {"q": 'Do you deliver to rural Freestone County properties?',
              "a": 'Yes. Rural Freestone County is covered, and access to your address is checked before the quote is final.'},
             {"q": 'What if a bank already turned me down for a Fairfield home?',
-             "a": "That doesn't necessarily end it. With in-house financing and outside lenders, there may still be a path, and we'll tell you honestly if there is."},
+             "a": "That doesn't necessarily end it. With financing options and outside lenders, there may still be a path, and we'll tell you honestly if there is."},
         ],
         "lastModified": '2026-10-26',
     },
@@ -4605,7 +4605,7 @@ CITY_COPY = {
             "Have a rough idea of your monthly income, your current debt payments, and whether you've had a recent credit check. That points us toward the right lenders first.",
             'With a likely approval range in hand, we shortlist homes that fit inside it.',
         ],
-        "localProof": 'Deaf Smith County buyers in Hereford and on land toward Canyon and Tulia can explore in-house and outside lending options in one conversation.',
+        "localProof": 'Deaf Smith County buyers in Hereford and on land toward Canyon and Tulia can explore lending-partner and outside lending options in one conversation.',
         "faq": [
             {"q": 'Is there still a way forward in Hereford after a bank declined me?',
              "a": "That doesn't necessarily close the door. With our own financing and outside lenders, there may still be a path, and we'll be honest about it."},
@@ -4938,7 +4938,7 @@ CITY_COPY = {
             {"q": 'Will you deliver to Gaines County acreage outside Seminole?',
              "a": "Yes. The county's rural land is part of our area; we just need the address to plan the route."},
             {"q": 'What if a lender already said no to a Seminole purchase?',
-             "a": 'Not necessarily the end. Our in-house financing and outside lenders give more than one path to try.'},
+             "a": 'Not necessarily the end. Our financing options and outside lenders give more than one path to try.'},
         ],
         "lastModified": '2026-11-12',
     },

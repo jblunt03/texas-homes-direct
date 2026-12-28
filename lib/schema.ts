@@ -93,7 +93,7 @@ export function offerNode(url: string, price: number) {
  '@type': 'Offer',
  url,
  priceCurrency: 'USD',
- price: String(price),
+ price,
  itemCondition: 'https://schema.org/NewCondition',
  availability: 'https://schema.org/InStock',
  seller: orgRef(),

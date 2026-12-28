@@ -129,8 +129,8 @@ export default async function HomeListingPage({
  <>
  <JsonLd data={pageGraph} />
  <ListingDetail
- listing={listing}
- related={related}
+ listing={(({ region: _region, ...rest }) => rest)(listing)}
+ related={related.map(({ region: _region, ...rest }) => rest)}
  featuredInCities={featuredInCities}
  promoActiveAtRender={isPromoActive()}
  />

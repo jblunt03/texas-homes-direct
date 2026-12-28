@@ -38,7 +38,7 @@ export default function HomeCard({
             className={floorplanOnly ? 'object-contain p-3' : 'object-cover transition-transform duration-500 group-hover:scale-105'}
           />
         )}
-        <div className="absolute left-3 top-3 flex gap-1.5">
+        <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">
           <Badge>{type}</Badge>
           {isClearance(listing.slug) ? <Badge tone="red">{CLEARANCE_LABEL}</Badge> : isFeatured(listing.slug) ? <Badge tone="red">Featured</Badge> : null}
         </div>
@@ -52,11 +52,13 @@ export default function HomeCard({
         <p className="mb-4 mt-1 text-sm text-slate-600">
           {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
         </p>
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-slate-200 pt-4">
-          <span className="text-2xl font-bold text-navy">
+        <div className="mt-auto flex flex-col gap-3 border-t border-slate-200 pt-4">
+          <span className="min-w-0 text-lg font-bold leading-snug text-navy sm:text-xl">
             <ListingPrice price={listing.price} monthlyPayment={listing.monthlyPayment} cashOnly={cashOnly} />
           </span>
-          <span className="text-sm font-semibold text-red">View details →</span>
+          <span className="inline-flex shrink-0 items-center whitespace-nowrap text-sm font-semibold text-red">
+            View details →
+          </span>
         </div>
       </div>
     </article>

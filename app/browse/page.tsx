@@ -38,9 +38,9 @@ export default async function BrowsePage({
  searchParams: { type?: string; max?: string; beds?: string; sort?: string }
 }) {
  const allListings = await fetchAllListings()
- const listings = allListings.filter(
- (l) => l.status === 'Active' || l.status === 'Repo Deal',
- )
+ const listings = allListings
+ .filter((l) => l.status === 'Active' || l.status === 'Repo Deal')
+ .map(({ region: _region, ...listing }) => listing)
 
  return (
  <>

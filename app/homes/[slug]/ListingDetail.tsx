@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Listing } from '@/lib/sampleListings'
 import PromoBadge from '@/components/PromoBadge'
 import { isPromoListing } from '@/lib/promo'
@@ -17,6 +17,9 @@ import GhlForm from '@/components/GhlForm'
 import HomeCard from '@/components/ui/HomeCard'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
+import DealNotice from '@/components/DealNotice'
+import CustomizeHome from '@/components/CustomizeHome'
+import QuoteSummary, { DEFAULT_QUOTE, type QuoteState } from '@/components/QuoteSummary'
 
 // Loaded only while listing videos aren't archived (lib/archived.json
 // "videos"); with the flag set the panel and its reserved space don't render.
@@ -29,6 +32,7 @@ const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outlin
 /* ── Gallery: large main image + thumbnail strip ─────────── */
 function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }) {
   const [idx, setIdx] = useState(0)
+  const [lightbox, setLightbox] = useState(false)
   const thumbs = useRef<(HTMLButtonElement | null)[]>([])
   const n = listing.images.length
   const go = useCallback(
@@ -43,7 +47,24 @@ function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }
     if (n < 2) return
     if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
+    if (e.key === 'Escape') setLightbox(false)
   }
+
+  useEffect(() => {
+    if (!lightbox) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onWin = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(false)
+      if (e.key === 'ArrowRight') go(idx + 1)
+      if (e.key === 'ArrowLeft') go(idx - 1)
+    }
+    document.addEventListener('keydown', onWin)
+    return () => {
+      document.body.style.overflow = prev
+      document.removeEventListener('keydown', onWin)
+    }
+  }, [lightbox, idx, go])
   const src = listing.images[idx]
   const isPlan = Boolean(listing.floorplanUrl && src === listing.floorplanUrl)
   const arrow = `absolute top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-card hover:bg-white ${ring}`
@@ -81,6 +102,13 @@ function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }
             </p>
           </>
         )}
+        <button
+          type="button"
+          onClick={() => setLightbox(true)}
+          className={`absolute bottom-3 left-3 inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-white/95 px-4 text-sm font-semibold text-navy shadow-card ${ring}`}
+        >
+          Show photos
+        </button>
       </div>
 
       {n > 1 && (
@@ -100,6 +128,38 @@ function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }
               <Image src={t} alt="" fill sizes="112px" className="object-cover" />
             </button>
           ))}
+        </div>
+      )}
+
+      {lightbox && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-navy/95 p-4" role="dialog" aria-modal="true" aria-label={`${listing.title} photos`}>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="m-0 text-sm font-semibold text-white">{idx + 1} / {n}</p>
+            <button type="button" onClick={() => setLightbox(false)} className={`h-11 shrink-0 whitespace-nowrap rounded-full bg-white px-4 text-sm font-semibold text-navy ${ring}`}>
+              Close
+            </button>
+          </div>
+          <div className="relative min-h-0 flex-1">
+            {src && (
+              <Image
+                src={src}
+                alt={`${listing.title} — ${specLabel}, photo ${idx + 1} of ${n}`}
+                fill
+                sizes="100vw"
+                className={isPlan ? 'object-contain' : 'object-contain'}
+              />
+            )}
+            {n > 1 && (
+              <>
+                <button type="button" aria-label="Previous photo" onClick={() => go(idx - 1)} className={`${arrow} left-3`}>
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <button type="button" aria-label="Next photo" onClick={() => go(idx + 1)} className={`${arrow} right-3`}>
+                  <span aria-hidden="true">›</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -129,9 +189,12 @@ export default function ListingDetail({
     Boolean(listing.floorplanUrl) && listing.images.length === 1 && listing.images[0] === listing.floorplanUrl
   const showFloorplanPanel = Boolean(listing.floorplanUrl) && !floorplanOnly
   const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
+  const [customizeOpen, setCustomizeOpen] = useState(false)
+  const [quote, setQuote] = useState<QuoteState>(DEFAULT_QUOTE)
 
   return (
     <div className="bg-white">
+      <DealNotice />
       {/* ── BREADCRUMB ── */}
       <nav aria-label="Breadcrumb" className="mx-auto w-full max-w-[1240px] px-5 pt-5 lg:px-8">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm text-slate-600">
@@ -167,7 +230,6 @@ export default function ListingDetail({
               {isTinyHome(listing) && <Badge tone="navy">Tiny Home</Badge>}
               <Badge tone="red">New</Badge>
               {listing.hudCertified && !isTinyHome(listing) && <Badge tone="navy">HUD Certified</Badge>}
-              <Badge tone="navy">{listing.region}</Badge>
             </div>
             <h1 className="m-0 text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">{listing.title}</h1>
             <p className="mb-0 mt-2 text-sm text-slate-600">
@@ -203,9 +265,16 @@ export default function ListingDetail({
             </div>
 
             <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => setCustomizeOpen(true)}
+                className={`inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-navy text-[15px] font-semibold text-white ${ring}`}
+              >
+                Customize Home
+              </button>
               <a
                 href="#get-info"
-                className={`inline-flex h-12 items-center justify-center rounded-full bg-red text-[15px] font-semibold text-white no-underline transition-colors hover:bg-red-dark ${ring}`}
+                className={`inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-red text-[15px] font-semibold text-white no-underline transition-colors hover:bg-red-dark ${ring}`}
               >
                 Get info
               </a>
@@ -328,6 +397,7 @@ export default function ListingDetail({
           <div className={card}>
             <h2 id="get-info-h" className="m-0 text-2xl font-bold text-navy">Ask about this home</h2>
             <p className="mb-6 mt-1 text-sm text-slate-600">No obligation — we&rsquo;ll answer every question.</p>
+            <QuoteSummary homeName={listing.title} price={listing.price} quote={quote} onChange={setQuote} />
             <GhlForm />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
@@ -387,6 +457,14 @@ export default function ListingDetail({
           </div>
         </div>
       </section>
+
+      <CustomizeHome
+        homeName={listing.title}
+        price={listing.price}
+        open={customizeOpen}
+        onClose={() => setCustomizeOpen(false)}
+        onQuote={(next) => setQuote((prev) => ({ ...prev, ...next }))}
+      />
     </div>
   )
 }

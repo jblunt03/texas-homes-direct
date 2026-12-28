@@ -1088,7 +1088,7 @@ body.bmh-pay-open chat-widget {
 html[data-price-mode="payment"] .bmh-pm-cash { display: none; }
 html[data-price-mode="payment"] .bmh-pm-pay { display: flex; }
 html[data-price-mode="payment"] .bmh-pm-pay-block { display: block; }
-.bmh-price-figure { display: block; height: 1.2em; line-height: 1.2em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bmh-price-figure { display: block; min-height: 1.2em; height: auto; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bmh-price .bmh-pay { flex-wrap: nowrap; }
 .bmh-price-request { font-family: var(--font-sans); font-size: 0.55em; font-weight: 600; letter-spacing: 0; color: var(--color-body-strong); vertical-align: middle; }
 .bmh-price-label {
@@ -1097,8 +1097,8 @@ html[data-price-mode="payment"] .bmh-pm-pay-block { display: block; }
  color: var(--color-muted); white-space: nowrap;
 }
 .bmh-price-detail .bmh-price-figure {
- font-family: var(--font-sans); font-weight: 700; font-size: clamp(32px, 4vw, 44px); letter-spacing: -0.02em;
- color: var(--color-ink); height: 1.15em; line-height: 1.15em;
+ font-family: var(--font-sans); font-weight: 700; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em;
+ color: var(--color-ink); height: auto; min-height: 1.15em; line-height: 1.15em; white-space: normal;
 }
 .bmh-price-detail .bmh-price-label-top { height: auto; margin: 0 0 4px; font-size: 14px; line-height: 20px; }
 .bmh-price-detail .bmh-price-request { font-size: 0.5em; }

@@ -307,8 +307,8 @@ export default function CityPageContentV2({
  <div className="bmh-spacer-md" />
  <div className="bmh-city-financing-grid">
  <div className="bmh-city-financing-item">
- <h4 className="bmh-city-h4">In-House Financing</h4>
- <p className="bmh-body-sm">Texas Mobile Home Co finances directly — one point of contact, start to finish.</p>
+ <h4 className="bmh-city-h4">Financing Options Available</h4>
+ <p className="bmh-body-sm">We work with lending partners so you have financing options to review — one point of contact, start to finish.</p>
  </div>
  <div className="bmh-city-financing-item">
  <h4 className="bmh-city-h4">Public Lenders</h4>

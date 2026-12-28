@@ -9,15 +9,21 @@ import { LAND_HOME_PACKAGES } from '@/lib/features'
 import { LAND_HOME_HUB_PATH } from '@/lib/packages'
 import { trackLandHome } from '@/components/landHome/TrackedLink'
 
-// Launch pages only (lib/launch.ts). Land-Home Packages is also behind lib/features.json.
-const NAV_LINKS = [
-  { href: '/browse', label: 'Shop Homes' },
+type NavItem = { href: string; label: string }
+
+const HOMES_LINKS: NavItem[] = [
+  { href: '/browse', label: 'All Homes' },
+  { href: '/browse?type=single', label: 'Single-Wide' },
+  { href: '/browse?type=double', label: 'Double-Wide' },
   { href: '/tiny-homes', label: 'Tiny Homes' },
   ...(LAND_HOME_PACKAGES ? [{ href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages' }] : []),
+].filter((link) => !isArchivedPath(link.href.split('?')[0]) && isServedPath(link.href.split('?')[0]))
+
+const LEARN_LINKS: NavItem[] = [
   { href: '/how-pricing-works', label: 'How Pricing Works' },
-  { href: '/cities', label: 'Cities' },
+  { href: '/whats-included-in-setup', label: "What's Included in Setup" },
+  { href: '/manufactured-vs-mobile-home', label: 'Manufactured vs. Mobile' },
   { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
 ].filter((link) => !isArchivedPath(link.href) && isServedPath(link.href))
 
 const PHONE_DISPLAY = '(830) 381-1309'
@@ -45,12 +51,18 @@ function PhoneIcon() {
   )
 }
 
+function pathOf(href: string) {
+  return href.split('?')[0]
+}
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<'homes' | 'learn' | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
 
   const closeMenu = useCallback((returnFocus = false) => {
     setMenuOpen(false)
@@ -64,10 +76,27 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close on navigation.
-  useEffect(() => setMenuOpen(false), [pathname])
+  useEffect(() => {
+    setMenuOpen(false)
+    setOpenGroup(null)
+  }, [pathname])
 
-  // While open: Esc closes, Tab stays inside the panel + toggle, first link gets focus, page behind doesn't scroll.
+  useEffect(() => {
+    if (!openGroup) return
+    const onDoc = (e: MouseEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpenGroup(null)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenGroup(null)
+    }
+    document.addEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [openGroup])
+
   useEffect(() => {
     if (!menuOpen) return
     const panel = panelRef.current
@@ -98,9 +127,62 @@ export default function Navbar() {
     }
   }, [menuOpen, closeMenu])
 
-  const isActive = (href: string) =>
-    pathname === href || (href === LAND_HOME_HUB_PATH && pathname.startsWith(LAND_HOME_HUB_PATH))
+  const isActive = (href: string) => {
+    const path = pathOf(href)
+    return pathname === path || (path === LAND_HOME_HUB_PATH && pathname.startsWith(LAND_HOME_HUB_PATH))
+  }
   const infoHref = getInfoHref(pathname)
+  const homesActive = HOMES_LINKS.some((l) => isActive(l.href) || pathname.startsWith('/homes/'))
+  const learnActive = LEARN_LINKS.some((l) => isActive(l.href) || pathname.startsWith('/blog/'))
+
+  function Group({
+    id,
+    label,
+    links,
+    active,
+  }: {
+    id: 'homes' | 'learn'
+    label: string
+    links: NavItem[]
+    active: boolean
+  }) {
+    const open = openGroup === id
+    return (
+      <div className="relative">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="true"
+          onClick={() => setOpenGroup(open ? null : id)}
+          className={`inline-flex items-center gap-1 whitespace-nowrap rounded text-sm font-semibold ${focusRing} ${
+            active || open ? 'text-red' : 'text-navy'
+          }`}
+        >
+          {label}
+          <span aria-hidden="true">▾</span>
+        </button>
+        {open && (
+          <div className="absolute left-0 top-full z-50 mt-2 min-w-[220px] rounded-xl border border-slate-200 bg-white py-2 shadow-card-hover">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => {
+                  if (pathOf(link.href) === LAND_HOME_HUB_PATH) trackLandHome('land_home_nav_click', { placement: 'header' })
+                  setOpenGroup(null)
+                }}
+                className={`block whitespace-nowrap px-4 py-2 text-sm font-semibold no-underline hover:bg-navy-50 ${focusRing} ${
+                  isActive(link.href) ? 'text-red' : 'text-navy'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <>
@@ -114,20 +196,27 @@ export default function Navbar() {
             <BrandLogo priority className="h-9 w-auto lg:h-11" />
           </Link>
 
-          <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? 'page' : undefined}
-                onClick={link.href === LAND_HOME_HUB_PATH ? () => trackLandHome('land_home_nav_click', { placement: 'header' }) : undefined}
-                className={`whitespace-nowrap rounded text-sm font-semibold no-underline transition-colors hover:text-red ${focusRing} ${
-                  isActive(link.href) ? 'text-red' : 'text-navy'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav ref={navRef} className="hidden items-center gap-5 lg:flex xl:gap-6" aria-label="Primary">
+            <Group id="homes" label="Homes" links={HOMES_LINKS} active={homesActive} />
+            <Group id="learn" label="Learn" links={LEARN_LINKS} active={learnActive} />
+            <Link
+              href="/cities"
+              aria-current={pathname === '/cities' || pathname.startsWith('/mobile-homes-') ? 'page' : undefined}
+              className={`whitespace-nowrap rounded text-sm font-semibold no-underline transition-colors hover:text-red ${focusRing} ${
+                pathname === '/cities' || pathname.startsWith('/mobile-homes-') ? 'text-red' : 'text-navy'
+              }`}
+            >
+              Cities
+            </Link>
+            <Link
+              href="/contact"
+              aria-current={pathname === '/contact' ? 'page' : undefined}
+              className={`whitespace-nowrap rounded text-sm font-semibold no-underline transition-colors hover:text-red ${focusRing} ${
+                pathname === '/contact' ? 'text-red' : 'text-navy'
+              }`}
+            >
+              Contact
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -141,7 +230,7 @@ export default function Navbar() {
             </a>
             <Link
               href={infoHref}
-              className={`hidden h-11 items-center whitespace-nowrap rounded-full bg-red px-5 text-sm font-semibold text-white no-underline transition-colors hover:bg-red-dark sm:inline-flex ${focusRing}`}
+              className={`hidden h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-red px-5 text-sm font-semibold text-white no-underline transition-colors hover:bg-red-dark sm:inline-flex ${focusRing}`}
             >
               Get info
             </Link>
@@ -172,7 +261,6 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Mobile menu: full-height panel under the header. */}
         <div
           id="mobile-menu"
           ref={panelRef}
@@ -180,27 +268,58 @@ export default function Navbar() {
           className={`fixed inset-x-0 bottom-0 top-16 z-30 flex-col overflow-y-auto bg-white lg:hidden ${menuOpen ? 'flex' : 'hidden'}`}
         >
           <nav aria-label="Mobile" className="flex flex-col px-5 pt-2">
-            {NAV_LINKS.map((link) => (
+            <p className="mb-1 mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Homes</p>
+            {HOMES_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                aria-current={isActive(link.href) ? 'page' : undefined}
                 onClick={() => {
-                  if (link.href === LAND_HOME_HUB_PATH) trackLandHome('land_home_nav_click', { placement: 'mobile_menu' })
+                  if (pathOf(link.href) === LAND_HOME_HUB_PATH) trackLandHome('land_home_nav_click', { placement: 'mobile_menu' })
                   setMenuOpen(false)
                 }}
-                className={`flex min-h-[56px] items-center border-b border-slate-200 text-lg font-semibold no-underline ${focusRing} ${
+                className={`flex min-h-[48px] items-center border-b border-slate-200 text-base font-semibold no-underline ${focusRing} ${
                   isActive(link.href) ? 'text-red' : 'text-navy'
                 }`}
               >
                 {link.label}
               </Link>
             ))}
+            <p className="mb-1 mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Learn</p>
+            {LEARN_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-[48px] items-center border-b border-slate-200 text-base font-semibold no-underline ${focusRing} ${
+                  isActive(link.href) ? 'text-red' : 'text-navy'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/cities"
+              onClick={() => setMenuOpen(false)}
+              className={`mt-2 flex min-h-[56px] items-center border-b border-slate-200 text-lg font-semibold no-underline ${focusRing} ${
+                pathname === '/cities' ? 'text-red' : 'text-navy'
+              }`}
+            >
+              Cities
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className={`flex min-h-[56px] items-center border-b border-slate-200 text-lg font-semibold no-underline ${focusRing} ${
+                pathname === '/contact' ? 'text-red' : 'text-navy'
+              }`}
+            >
+              Contact
+            </Link>
           </nav>
           <div className="mt-auto flex flex-col gap-3 p-5 pb-8">
             <a
               href={PHONE_HREF}
-              className={`flex h-14 items-center justify-center gap-2 rounded-full border border-navy/25 text-base font-semibold text-navy no-underline ${focusRing}`}
+              className={`flex h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-navy/25 text-base font-semibold text-navy no-underline ${focusRing}`}
             >
               <PhoneIcon />
               Call {PHONE_DISPLAY}
@@ -208,7 +327,7 @@ export default function Navbar() {
             <Link
               href={infoHref}
               onClick={() => setMenuOpen(false)}
-              className={`flex h-14 items-center justify-center rounded-full bg-red text-base font-semibold text-white no-underline ${focusRing}`}
+              className={`flex h-14 items-center justify-center whitespace-nowrap rounded-full bg-red text-base font-semibold text-white no-underline ${focusRing}`}
             >
               Get info
             </Link>
@@ -216,16 +335,15 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile sticky bottom bar. */}
       <div
         className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-slate-200 bg-white/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden"
         aria-label="Quick contact"
       >
-        <a href={PHONE_HREF} className={`flex h-12 items-center justify-center gap-2 rounded-full border border-navy/25 text-sm font-semibold text-navy no-underline ${focusRing}`}>
+        <a href={PHONE_HREF} className={`flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-navy/25 text-sm font-semibold text-navy no-underline ${focusRing}`}>
           <PhoneIcon />
           Call
         </a>
-        <Link href={infoHref} className={`flex h-12 items-center justify-center rounded-full bg-red text-sm font-semibold text-white no-underline ${focusRing}`}>
+        <Link href={infoHref} className={`flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-red text-sm font-semibold text-white no-underline ${focusRing}`}>
           Get info
         </Link>
       </div>
