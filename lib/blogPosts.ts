@@ -47,7 +47,7 @@ Texas regulates manufactured home installation through the Manufactured Housing 
 Two main options in Texas are pier and beam, or a concrete runner or monolithic slab. Which one fits the site, and what it costs, is bid after someone has seen the land. We do not publish foundation prices or a schedule here. If you want to retire the title under Texas Occupations Code Chapter 1201 and convert the home to real property, ask the Manufactured Housing Division and your lender what foundation and anchoring they require.
 
 ## 4. Get Utilities Hooked Up
-Utility costs vary depending on where in Texas your land is located, and on whether water, sewer, and electric already reach the site. A well, a septic system, electric service, and any related permits are separate from the home. We do not publish utility prices here. A figure is not final until a contractor has visited the land and bid the work. See [site prep costs in Texas](/blog/site-prep-costs-texas-well-septic-electric).
+Utility costs vary depending on where in Texas your land is located, and on whether water, sewer, and electric already reach the site. A well, a septic system, electric service, and any related permits are separate from the home. We do not publish utility prices here. A figure is not final until a contractor has visited the land and bid the work. See site prep costs in Texas.
 
 ## 5. Site Prep and Pad
 Before the home arrives, the ground needs to be cleared, leveled, and a compacted pad built. What that work costs depends on the site, including whether trees have to be cleared. We do not publish pad or site-prep prices here. A contractor bids the work after visiting the property.

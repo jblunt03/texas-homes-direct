@@ -13,7 +13,7 @@ export function absUrl(path: string): string {
 /**
  * Full Organization + HomeAndConstructionBusiness node.
  * Texas-wide areaServed only — no street address, ZIP, geo, or sameAs.
- * Hours match the existing site.
+ * Hours stay off schema until Justin confirms one set.
  */
 export function organizationNode() {
  return {
@@ -34,14 +34,6 @@ export function organizationNode() {
  telephone: '+1-830-381-1309',
  areaServed: 'US-TX',
  availableLanguage: 'English',
- },
- ],
- openingHoursSpecification: [
- {
- '@type': 'OpeningHoursSpecification',
- dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
- opens: '08:00',
- closes: '20:00',
  },
  ],
  }

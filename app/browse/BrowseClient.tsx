@@ -87,7 +87,7 @@ function ChipRows({ c, wrap = false }: { c: Controls; wrap?: boolean }) {
         <Chip active={c.max === ''} onClick={() => c.setMax('')}>Any</Chip>
         {c.maxOptions.map((m) => (
           <Chip key={m} active={c.max === String(m)} onClick={() => c.setMax(String(m))}>
-            {m === 200000 ? 'Up to $200K' : `Under ${shortMoney(m)}`}
+            {m === 200000 ? '≤ $200K' : `Under ${shortMoney(m)}`}
           </Chip>
         ))}
       </Row>
@@ -100,6 +100,12 @@ function ChipRows({ c, wrap = false }: { c: Controls; wrap?: boolean }) {
         {TYPES.map((t) => (
           <Chip key={t.value} active={c.type === t.value} onClick={() => c.setType(t.value)}>{t.label}</Chip>
         ))}
+        <Link
+          href="/tiny-homes"
+          className={`inline-flex h-10 shrink-0 items-center rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-navy no-underline hover:border-navy ${ring}`}
+        >
+          Tiny Homes
+        </Link>
       </Row>
     </>
   )
@@ -231,7 +237,7 @@ export default function BrowseClient({
             specs, and call us when you find the one — we&rsquo;ll handle delivery and setup from there.
           </p>
           <p className="mt-3 max-w-2xl text-sm font-semibold text-white/90 sm:text-base">
-            Current inventory is priced from {money(lo)} to {money(hi)}. Every listed home is under $200,000.
+            All {listings.length} homes listed here are priced at {money(hi)} or less, from {money(lo)}. Every current standalone home is under $200,000.
           </p>
           <div className="mt-6">
             <PriceModeToggle placement="browse" />

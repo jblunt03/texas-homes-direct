@@ -5,6 +5,7 @@ import ListingPrice from '@/components/ListingPrice'
 import Badge from '@/components/ui/Badge'
 import { CLEARANCE_LABEL, isClearance } from '@/lib/badges'
 import { isFeatured } from '@/lib/featured'
+import { isTinyHome } from '@/lib/tinyHomes'
 
 /**
  * Inventory card shared by the homepage (and, in later passes, /browse).
@@ -22,7 +23,7 @@ export default function HomeCard({
   alt?: string
   cashOnly?: boolean
 }) {
-  const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
+  const type = isTinyHome(listing) ? 'Tiny Home' : listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
   const floorplanOnly = Boolean(listing.floorplanUrl && listing.images[0] === listing.floorplanUrl)
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-shadow hover:shadow-card-hover">

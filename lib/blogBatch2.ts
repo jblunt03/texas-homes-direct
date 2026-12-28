@@ -73,7 +73,7 @@ If a public sewer does not serve the tract, an on-site sewage facility is its ow
 
 [TCEQ's permit page](https://www.tceq.texas.gov/permitting/ossf/ossfpermits.html) says a local program can be more stringent than the state minimum. It also describes an exemption only when every listed condition is met, including a single-family dwelling on a tract of 10 acres or larger, a site evaluation, parts of the system at least 100 feet from the property line, and no nuisance or groundwater pollution. Acreage by itself is not the exemption. Ask the permitting authority which system that soil and that tract will actually allow. Do not pick a system type from a neighboring county.
 
-Figures for a well, a septic system, and electric service are discussed in [site prep costs in Texas](/blog/site-prep-costs-texas-well-septic-electric). This checklist does not repeat them. A figure that was not measured on your land would be a guess.
+ Figures for a well, a septic system, and electric service are discussed in site prep costs in Texas. This checklist does not repeat them. A figure that was not measured on your land would be a guess.
 
 ## Water
 If a public water system does not already serve the tract, a private well is a separate job from the home. The [Texas Department of Licensing and Regulation](https://www.tdlr.texas.gov/wwd/) licenses people who drill a water well. A groundwater conservation district or a city ordinance can still require a permit or registration for that tract. Ask before anyone drills, and use a licensed driller.

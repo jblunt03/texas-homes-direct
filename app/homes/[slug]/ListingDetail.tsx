@@ -140,7 +140,7 @@ export default function ListingDetail({
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-sm text-slate-600">
           <li><Link href="/" className="text-slate-600 hover:text-navy">Home</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link href="/browse" className="text-slate-600 hover:text-navy">Inventory</Link></li>
+          <li><Link href={isTinyHome(listing) ? '/tiny-homes' : '/browse'} className="text-slate-600 hover:text-navy">{isTinyHome(listing) ? 'Tiny Homes' : 'Inventory'}</Link></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="font-semibold text-navy">{listing.title}</li>
         </ol>
@@ -169,16 +169,23 @@ export default function ListingDetail({
               {listingBadge(listing.slug) && <span className="bmh-listing-badge">{listingBadge(listing.slug)}</span>}
               {isTinyHome(listing) && <Badge tone="navy">Tiny Home</Badge>}
               <Badge tone="red">New</Badge>
-              {listing.hudCertified && <Badge tone="navy">HUD Certified</Badge>}
+              {listing.hudCertified && !isTinyHome(listing) && <Badge tone="navy">HUD Certified</Badge>}
               <Badge tone="navy">{listing.region}</Badge>
             </div>
             <h1 className="m-0 text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">{listing.title}</h1>
             <p className="mb-0 mt-2 text-sm text-slate-600">
               {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
             </p>
-            <p className="mb-0 mt-1 text-sm text-slate-600">
-              We Deliver Anywhere in Texas
-            </p>
+            {!isTinyHome(listing) && (
+              <p className="mb-0 mt-1 text-sm text-slate-600">
+                We Deliver Anywhere in Texas
+              </p>
+            )}
+            {isTinyHome(listing) && (
+              <p className="mb-0 mt-2 text-sm">
+                <Link href="/tiny-homes" className="font-semibold text-navy">See all tiny homes →</Link>
+              </p>
+            )}
 
             <div className="my-5 border-t border-slate-200 pt-5">
               {/* Cash price / est. monthly payment (CLAUDE.md "Cash price"). */}

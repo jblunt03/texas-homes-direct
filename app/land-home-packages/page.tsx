@@ -269,7 +269,6 @@ export default function LandHomePackagesPage() {
  <LandHomeLinkRow
  links={[
  { href: '/land-home-packages-floresville-tx', label: 'Floresville land-home packages →' },
- { href: '/mobile-homes-floresville-tx', label: 'Floresville city page →' },
  { href: '/cities', label: 'Cities we serve →' },
  { href: '/contact', label: 'Contact →' },
  { href: '/whats-included-in-setup', label: 'What’s included in setup →' },

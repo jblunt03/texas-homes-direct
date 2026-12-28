@@ -105,7 +105,8 @@ export default async function TinyHomesPage() {
             url: PAGE_URL,
             name: TITLE,
             description: DESCRIPTION,
-            dateModified: '2026-12-10',
+            dateModified: '2026-12-28',
+            about: orgRef(),
             speakable: {
               '@type': 'SpeakableSpecification',
               cssSelector: ['.bmh-faq-speakable'],
@@ -123,7 +124,7 @@ export default async function TinyHomesPage() {
 
       <PageHero
         eyebrow="Tiny homes"
-        title="Tiny homes for sale in Texas"
+        title="Tiny homes for sale in Texas."
         crumbs={[
           { label: 'Home', href: '/' },
           { label: 'Browse', href: '/browse' },
@@ -165,11 +166,28 @@ export default async function TinyHomesPage() {
         <p className="mt-8 text-sm">
           <Link href="/browse" className="font-semibold text-navy">See every home in inventory →</Link>
           {' · '}
-          <Link href="/cities" className="font-semibold text-navy">Cities we serve →</Link>
+          <Link href="/contact" className="font-semibold text-navy">Request a quote →</Link>
         </p>
       </PageSection>
 
       <PageSection tone="soft" width="prose">
+        <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+          What does Texas Mobile Home Co call a tiny home?
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
+          A tiny home is any home we offer with exactly one bedroom, including the ones listed as park models.
+          Definitions of &ldquo;tiny home&rdquo; vary, so each listing shows its exact square footage instead of
+          relying on the label.
+        </p>
+        <h2 className="mb-0 mt-10 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+          Are park models included?
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
+          Yes. Every one-bedroom home we list appears here, including the homes described as park models.
+        </p>
+      </PageSection>
+
+      <PageSection width="prose">
         <div className="bmh-faq-speakable">
           <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Frequently asked questions</h2>
           <div className="mt-5">

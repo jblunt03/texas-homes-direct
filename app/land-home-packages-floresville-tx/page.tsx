@@ -213,7 +213,6 @@ export default function FloresvillePackagesPage() {
  <LandHomeLinkRow
  links={[
  { href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages in Texas →' },
- { href: '/mobile-homes-floresville-tx', label: 'A home for your own land in Floresville →' },
  ...FLORESVILLE.map((p) => ({ href: packagePath(p), label: `${packageName(p)} →` })),
  ]}
  />

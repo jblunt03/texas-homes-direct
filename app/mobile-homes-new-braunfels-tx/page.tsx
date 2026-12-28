@@ -10,11 +10,19 @@ export function generateMetadata(): Metadata {
  const city = getCityBySlug(SLUG)
  const content = CITY_CONTENT[SLUG]
  if (!city || !content) return { title: 'Not Found' }
+ const url = `https://texasmobilehomeco.com/mobile-homes-${SLUG}-tx`
+ const title = `Mobile Homes for Sale in ${city.name}, TX | Texas Mobile Home Co`
  return {
- title: `Mobile Homes for Sale in ${city.name}, TX`,
+ title: { absolute: title },
  description: content.metaDescription,
- alternates: {
- canonical: `https://texasmobilehomeco.com/mobile-homes-${SLUG}-tx`,
+ alternates: { canonical: url },
+ openGraph: {
+ title,
+ description: content.metaDescription,
+ url,
+ siteName: 'Texas Mobile Home Co',
+ locale: 'en_US',
+ type: 'website',
  },
  }
 }

@@ -41,8 +41,8 @@ export async function generateMetadata({
  ? `${listing.title} — ${listing.beds} Bed ${listing.baths} Bath Tiny Home`
  : `${listing.title} — ${listing.beds} Bed ${wideType} Manufactured Home`
  const description = isTinyHome(listing)
- ? `${listing.beds} bed / ${listing.baths} bath tiny home, ${listing.sqft.toLocaleString()} sqft. ${listing.description.slice(0, 100)}`
- : `${listing.beds} bed / ${listing.baths} bath ${wideType.toLowerCase()} manufactured home, ${listing.sqft.toLocaleString()} sqft. We deliver anywhere in Texas. ${listing.description.slice(0, 100)}`
+ ? `${listing.title} is a ${listing.sqft.toLocaleString()} sq ft tiny home with ${listing.beds} bed and ${listing.baths} bath.`
+ : `${listing.title} is a ${listing.sqft.toLocaleString()} sq ft ${wideType.toLowerCase()} with ${listing.beds} bed${listing.beds === 1 ? '' : 's'} and ${listing.baths} bath${listing.baths === 1 ? '' : 's'}. We deliver anywhere in Texas.`
  const url = `${SITE_URL}/homes/${listing.slug}`
  return {
  title,
@@ -113,11 +113,19 @@ export default async function HomeListingPage({
  const pageGraph = graph([
  orgRef(),
  product,
- breadcrumb([
+ breadcrumb(
+ isTinyHome(listing)
+ ? [
+ { name: 'Home', path: '/' },
+ { name: 'Tiny Homes', path: '/tiny-homes' },
+ { name: listing.title, path: `/homes/${listing.slug}` },
+ ]
+ : [
  { name: 'Home', path: '/' },
  { name: 'Inventory', path: '/browse' },
  { name: listing.title, path: `/homes/${listing.slug}` },
- ]),
+ ],
+ ),
  ])
 
  const featuredInCities = citiesFeaturing(listing.slug)

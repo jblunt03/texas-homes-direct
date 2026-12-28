@@ -55,6 +55,11 @@ export default async function HomePage() {
  const tileImage = (t: 'single' | 'double') => featured.find((l) => typeOf(l) === t && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const tinyImage = allListings.find((l) => l.beds === 1 && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const launchCities = LAUNCH_CITY_SLUGS.map((slug) => getCityBySlug(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
+ const pricedHomes = allListings.filter((l) => (l.status === 'Active' || l.status === 'Repo Deal') && l.price > 0)
+ const homeCount = pricedHomes.length
+ const homeMin = Math.min(...pricedHomes.map((l) => l.price))
+ const homeMax = Math.max(...pricedHomes.map((l) => l.price))
+ const money = (n: number) => `$${n.toLocaleString('en-US')}`
 
  const homeGraph = graph([
  {
@@ -162,7 +167,11 @@ export default async function HomePage() {
  <section className="py-16 sm:py-20">
  <div className={wrap}>
  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
- <SectionHeading eyebrow="Inventory" title="Featured homes this week." />
+ <SectionHeading
+ eyebrow="Inventory"
+ title="Featured homes this week."
+ lead={`All ${homeCount} homes listed here are priced at ${money(homeMax)} or less, from ${money(homeMin)}. Every current standalone home is under $200,000.`}
+ />
  <div className="flex flex-wrap gap-3">
  <Button href="/browse?max=200000" variant="outline">Homes up to $200,000</Button>
  <Button href="/browse" variant="outline">Browse all homes</Button>

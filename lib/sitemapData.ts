@@ -14,14 +14,14 @@ export interface SitemapUrl {
  lastmod: string
 }
 
-function loc(path: string): SitemapUrl {
+function loc(path: string, lastmod: string = LAUNCH_DATE): SitemapUrl {
  const url = path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`
- return { loc: url, lastmod: LAUNCH_DATE }
+ return { loc: url, lastmod }
 }
 
 export function pageSitemapUrls(): SitemapUrl[] {
  const guides = LAUNCH_BLOG_SLUGS.map((slug) => `/blog/${slug}`)
- return [...LAUNCH_PAGES, ...guides].map(loc)
+ return [...LAUNCH_PAGES, ...guides].map((path) => loc(path, path === '/tiny-homes' ? '2026-12-28' : LAUNCH_DATE))
 }
 
 export function citySitemapUrls(): SitemapUrl[] {

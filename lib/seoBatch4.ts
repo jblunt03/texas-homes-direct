@@ -317,7 +317,6 @@ const METROS: Record<string, MetroPage> = {
  faq(
  'Do you deliver outside Austin, in Williamson and Hays counties too?',
  'Yes. Texas Mobile Home Co delivers new manufactured homes to almost every city in Texas, and the Austin area is no exception. Send us the property address and we will confirm the plan for that site. See also our Georgetown page.',
- [{ phrase: 'Georgetown', href: '/mobile-homes-georgetown-tx' }],
  ),
  faq('How is delivery priced for a home in the Austin area?', DELIVERY_PRICE_ANSWER),
  financeFaq('How can I finance a manufactured home in the Austin area?'),
@@ -348,13 +347,7 @@ const METROS: Record<string, MetroPage> = {
  faq(
  'Do you deliver outside Bexar County around San Antonio?',
  'Yes. Texas Mobile Home Co delivers new manufactured homes to almost every city in Texas. See our pages for New Braunfels, Castroville, Floresville, Devine and Pleasanton, or send us the property address and we will confirm the plan for that site.',
- [
- { phrase: 'New Braunfels', href: '/mobile-homes-new-braunfels-tx' },
- { phrase: 'Castroville', href: '/mobile-homes-castroville-tx' },
- { phrase: 'Floresville', href: '/mobile-homes-floresville-tx' },
- { phrase: 'Devine', href: '/mobile-homes-devine-tx' },
- { phrase: 'Pleasanton', href: '/mobile-homes-pleasanton-tx' },
- ],
+ [{ phrase: 'New Braunfels', href: '/mobile-homes-new-braunfels-tx' }],
  ),
  faq('How is delivery priced for a home in the San Antonio area?', DELIVERY_PRICE_ANSWER),
  financeFaq('How can I finance a manufactured home in the San Antonio area?'),
@@ -389,12 +382,6 @@ const METROS: Record<string, MetroPage> = {
  faq(
  'Do you deliver to Fort Worth and the rest of DFW?',
  'Yes. Texas Mobile Home Co delivers new manufactured homes to almost every city in Texas. See our pages for Fort Worth, Arlington, Rockwall and Weatherford, or send us the property address and we will confirm the plan for that site.',
- [
- { phrase: 'Fort Worth', href: '/mobile-homes-fort-worth-tx' },
- { phrase: 'Arlington', href: '/mobile-homes-arlington-tx' },
- { phrase: 'Rockwall', href: '/mobile-homes-rockwall-tx' },
- { phrase: 'Weatherford', href: '/mobile-homes-weatherford-tx' },
- ],
  ),
  faq('How is delivery priced for a home in the DFW area?', DELIVERY_PRICE_ANSWER),
  financeFaq('How can I finance a manufactured home in the DFW area?'),
