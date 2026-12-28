@@ -3,16 +3,14 @@
 import { useMemo, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import {
-  BASE_PRICE_INCLUDES,
   CUSTOMIZE_OPTIONS,
   DEFAULT_CREDIT_TIER,
   DEFAULT_DOWN_PAYMENT_PCT,
-  ESTIMATED_INSURANCE_MONTHLY,
-  ESTIMATED_TAX_ESCROW_MONTHLY,
-  SITE_IMPROVEMENTS_NOTE,
+  basePriceIncludeLabels,
   creditTier,
   deliveryEstimate,
   isTexasZip,
+  optionTotal,
   type CreditTierId,
   type CustomizeOptionId,
   type DeliveryHomeType,
@@ -56,31 +54,37 @@ const LAND_LABEL: Record<LandStatus, string> = {
 export function quoteText(homeName: string, price: number, quote: QuoteState, homeType: DeliveryHomeType): string {
   const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
   const delivery = deliveryEstimate(quote.countyZip, homeType)
-  const extras = selected.reduce((sum, o) => sum + o.defaultAmount, 0)
-  const total = price + (delivery?.amount ?? 0) + extras
+  const total = price + (delivery?.amount ?? 0) + optionTotal(quote.options)
   const lines = [
-    `Home: ${homeName}`,
-    `Home base price: ${formatStartingAt(price)}`,
-    `Included with base price: ${BASE_PRICE_INCLUDES.join(', ')}`,
-    delivery
-      ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)} (${delivery.zone}, estimate)`
-      : 'Estimated delivery: Enter Texas ZIP',
-    `Optional add-ons: ${selected.length ? selected.map((o) => `${o.label} ${formatCash(o.defaultAmount)}`).join(', ') : 'None selected'}`,
-    `Estimated total: ${formatCash(total)}`,
-    SITE_IMPROVEMENTS_NOTE,
-    `Payment: ${quote.payMode === 'cash' ? 'Cash' : 'Financing'}`,
+    `Selected home: ${homeName}`,
+    `Starting price: ${formatStartingAt(price)}`,
+    `Included with base price: ${basePriceIncludeLabels()}`,
+    `Payment mode: ${quote.payMode === 'cash' ? 'Cash' : 'Financing'}`,
   ]
   if (quote.payMode === 'financing') {
     const tier = creditTier(quote.creditTier)
     lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (if qualified)' : ''}`)
-    lines.push(`Term: ${quote.termYears} years`)
     lines.push(`Credit class: ${tier.label}`)
-    lines.push(`Estimated insurance: ${formatCash(ESTIMATED_INSURANCE_MONTHLY)}/mo`)
-    lines.push(`Estimated property taxes / escrow: ${formatCash(ESTIMATED_TAX_ESCROW_MONTHLY)}/mo`)
+    lines.push(`Term: ${quote.termYears} years`)
   }
-  lines.push(`ZIP: ${quote.countyZip.trim() || 'Not provided'}`)
+  lines.push(
+    delivery
+      ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)}`
+      : 'Estimated delivery: Enter Texas ZIP',
+  )
+  lines.push(`Selected add-ons: ${selected.length ? selected.map((o) => `${o.label} ${formatCash(o.defaultAmount)}`).join(', ') : 'None selected'}`)
+  lines.push(`Estimated total: ${formatCash(total)}`)
   lines.push(`Land status: ${LAND_LABEL[quote.landStatus]}`)
   return lines.join('\n')
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-slate-100 py-2.5 last:border-b-0">
+      <dt className="text-sm font-semibold text-slate-500">{label}</dt>
+      <dd className="m-0 text-sm font-semibold text-navy">{value}</dd>
+    </div>
+  )
 }
 
 export default function QuoteSummary({
@@ -98,6 +102,10 @@ export default function QuoteSummary({
 }) {
   const [copied, setCopied] = useState(false)
   const summary = useMemo(() => quoteText(homeName, price, quote, homeType), [homeName, price, quote, homeType])
+  const delivery = deliveryEstimate(quote.countyZip, homeType)
+  const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
+  const total = price + (delivery?.amount ?? 0) + optionTotal(quote.options)
+  const tier = creditTier(quote.creditTier)
 
   async function copySummary() {
     try {
@@ -110,54 +118,66 @@ export default function QuoteSummary({
   }
 
   return (
-    <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-      <h3 className="m-0 text-lg font-bold text-navy">Quote summary for this home</h3>
-      <p className="mb-4 mt-1 text-sm text-slate-600">
-        Review the setup, then copy it into the form below or mention it when you call. This helper does not submit the form.
-      </p>
-      <dl className="m-0 grid gap-2 text-sm text-navy">
-        <div className="flex flex-wrap justify-between gap-2">
-          <dt className="font-semibold">Home</dt>
-          <dd className="m-0">{homeName}</dd>
+    <div id="quote-summary" className="mb-6 scroll-mt-24 scroll-mb-28 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your selections</p>
+          <h3 className="m-0 mt-1 text-lg font-bold text-navy">Quote summary</h3>
         </div>
-        <div className="flex flex-wrap justify-between gap-2">
-          <dt className="font-semibold">Price</dt>
-          <dd className="m-0">{formatStartingAt(price)}</dd>
-        </div>
+        <button
+          type="button"
+          onClick={copySummary}
+          className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-full border border-navy/20 bg-white px-4 text-sm font-semibold text-navy"
+        >
+          {copied ? 'Copied' : 'Copy details'}
+        </button>
+      </div>
+
+      <dl className="m-0 mt-3">
+        <Row label="Selected home" value={homeName} />
+        <Row label="Starting price" value={formatStartingAt(price)} />
+        <Row
+          label="Payment mode"
+          value={
+            quote.payMode === 'cash'
+              ? 'Cash'
+              : `Financing · ${quote.downPaymentPct}% down · ${tier.label}`
+          }
+        />
+        <Row
+          label="Estimated delivery"
+          value={delivery ? `ZIP ${delivery.zip} · ${formatCash(delivery.amount)}` : 'Enter Texas ZIP'}
+        />
+        <Row
+          label="Selected add-ons"
+          value={selected.length ? selected.map((o) => o.label).join(', ') : 'None selected'}
+        />
+        <Row label="Estimated total" value={formatCash(total)} />
+        <Row label="Land status" value={LAND_LABEL[quote.landStatus]} />
       </dl>
 
-      <fieldset className="mt-4 border-0 p-0">
-        <legend className="mb-2 text-sm font-semibold text-navy">Cash or financing</legend>
-        <div className="flex flex-wrap gap-2">
-          {(['cash', 'financing'] as const).map((mode) => (
-            <label key={mode} className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-navy">
-              <input
-                type="radio"
-                name="quote-pay"
-                checked={quote.payMode === mode}
-                onChange={() => onChange({ ...quote, payMode: mode })}
-              />
-              {mode === 'cash' ? 'Cash' : 'Financing'}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      {quote.payMode === 'financing' && (
-        <p className="mb-0 mt-3 text-sm text-slate-600">
-          {quote.downPaymentPct}% down{quote.downPaymentPct === 0 ? ' (if qualified)' : ''} · {quote.termYears}-year term · {creditTier(quote.creditTier).label}
-        </p>
-      )}
-
-      <p className="mb-0 mt-3 text-sm text-slate-600">
-        Options:{' '}
-        {CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id]).map((o) => o.label).join(', ') || 'None selected'}
-      </p>
-
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <fieldset className="m-0 border-0 p-0 sm:col-span-2">
+          <legend className="mb-2 text-sm font-semibold text-navy">Payment mode</legend>
+          <div className="flex flex-wrap gap-2">
+            {(['cash', 'financing'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={quote.payMode === mode}
+                onClick={() => onChange({ ...quote, payMode: mode })}
+                className={`h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${
+                  quote.payMode === mode ? 'bg-navy text-white' : 'border border-slate-200 bg-white text-navy'
+                }`}
+              >
+                {mode === 'cash' ? 'Cash' : 'Financing'}
+              </button>
+            ))}
+          </div>
+        </fieldset>
         <div>
           <label htmlFor="quote-zip" className="mb-1 block text-sm font-semibold text-navy">
-            What&rsquo;s your ZIP code?
+            ZIP code
           </label>
           <input
             id="quote-zip"
@@ -188,15 +208,6 @@ export default function QuoteSummary({
           </select>
         </div>
       </div>
-
-      <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-700">{summary}</pre>
-      <button
-        type="button"
-        onClick={copySummary}
-        className="mt-3 inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-navy/25 bg-white px-5 text-sm font-semibold text-navy"
-      >
-        {copied ? 'Copied' : 'Copy quote summary'}
-      </button>
     </div>
   )
 }

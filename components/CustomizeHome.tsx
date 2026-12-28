@@ -25,7 +25,7 @@ import {
   type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
-import { EMPTY_OPTIONS, type PayMode, type QuoteState } from '@/components/QuoteSummary'
+import { type PayMode, type QuoteState } from '@/components/QuoteSummary'
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
@@ -38,6 +38,7 @@ export default function CustomizeHome({
   price,
   homeType,
   open,
+  quote,
   onClose,
   onQuote,
 }: {
@@ -45,18 +46,25 @@ export default function CustomizeHome({
   price: number
   homeType: DeliveryHomeType
   open: boolean
+  quote: QuoteState
   onClose: () => void
   onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'creditTier' | 'options' | 'countyZip'>) => void
 }) {
-  const [tab, setTab] = useState<PayMode>('cash')
-  const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(DEFAULT_DOWN_PAYMENT_PCT)
-  const [termYears, setTermYears] = useState<15 | 20 | 25>(20)
-  const [tierId, setTierId] = useState<CreditTierId>(DEFAULT_CREDIT_TIER)
-  const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...EMPTY_OPTIONS })
-  const [zip, setZip] = useState('')
+  const [tab, setTab] = useState<PayMode>(quote.payMode)
+  const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(quote.downPaymentPct)
+  const [termYears, setTermYears] = useState<15 | 20 | 25>(quote.termYears)
+  const [tierId, setTierId] = useState<CreditTierId>(quote.creditTier)
+  const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...quote.options })
+  const [zip, setZip] = useState(quote.countyZip)
 
   useEffect(() => {
     if (!open) return
+    setTab(quote.payMode)
+    setDownPaymentPct(quote.downPaymentPct)
+    setTermYears(quote.termYears)
+    setTierId(quote.creditTier)
+    setOptions({ ...quote.options })
+    setZip(quote.countyZip)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
@@ -67,7 +75,7 @@ export default function CustomizeHome({
       document.body.style.overflow = prev
       document.removeEventListener('keydown', onKey)
     }
-  }, [open, onClose])
+  }, [open, onClose, quote])
 
   const delivery = deliveryEstimate(zip, homeType)
   const extras = optionTotal(options)
@@ -85,7 +93,7 @@ export default function CustomizeHome({
   const texasZip = isTexasZip(zip)
   const zipMessage = !zip || !zipReady || !texasZip
     ? 'Enter Texas ZIP'
-    : `ZIP ${zip} is in Texas (${delivery?.zone}). Estimated delivery is shown as its own line below.`
+    : `ZIP ${zip} is in Texas (${delivery?.zone}). The delivery estimate is in the price breakdown.`
 
   if (!open) return null
 
@@ -97,7 +105,7 @@ export default function CustomizeHome({
     onQuote({ payMode: tab, downPaymentPct, termYears, creditTier: tierId, options, countyZip: zip })
     onClose()
     window.setTimeout(() => {
-      document.getElementById('get-info')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('quote-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 50)
   }
 
@@ -142,8 +150,11 @@ export default function CustomizeHome({
 
         <div className="grid flex-1 gap-6 px-5 py-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-            <p className="m-0 text-sm text-slate-600">{formatStartingAt(price)}</p>
+            <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your setup</p>
+            <p className="mb-0 mt-1 text-lg font-bold text-navy">{formatStartingAt(price)}</p>
 
+            {tab === 'financing' && (
+            <>
             <fieldset className="mt-5 border-0 p-0">
               <legend className="mb-2 text-sm font-semibold text-navy">Down payment</legend>
               <div className="flex flex-wrap gap-2">
@@ -188,8 +199,7 @@ export default function CustomizeHome({
               </div>
             </fieldset>
 
-            {tab === 'financing' && (
-              <fieldset className="mt-5 border-0 p-0">
+            <fieldset className="mt-5 border-0 p-0">
                 <legend className="mb-2 text-sm font-semibold text-navy">Term</legend>
                 <div className="flex flex-wrap gap-2">
                   {TERM_YEARS.map((years) => (
@@ -207,6 +217,7 @@ export default function CustomizeHome({
                   ))}
                 </div>
               </fieldset>
+            </>
             )}
 
             <div className="mt-5">
@@ -257,6 +268,7 @@ export default function CustomizeHome({
               <p className="mb-0 mt-1 text-xs leading-relaxed text-slate-600">{SITE_IMPROVEMENTS_NOTE}</p>
             </div>
 
+            {tab === 'financing' && (
             <div className="rounded-2xl bg-navy-50 p-5">
               <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Monthly payment breakdown</p>
               <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
@@ -282,6 +294,7 @@ export default function CustomizeHome({
                 Illustrative {termYears}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), credit class {tier.label}. APR {tier.illustrativeApr}%.
               </p>
             </div>
+            )}
           </div>
         </div>
 

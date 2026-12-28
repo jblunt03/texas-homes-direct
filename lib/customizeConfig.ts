@@ -25,19 +25,22 @@ export const CUSTOMIZE_OPTIONS: CustomizeOption[] = [
   },
   {
     id: 'steps',
-    label: 'Steps upgrade',
-    defaultAmount: 250,
-    rangeLabel: '$250 est.',
+    label: 'Temporary wood steps',
+    defaultAmount: 500,
+    rangeLabel: '$500 est.',
   },
 ]
 
 /** Shown under Home base price. These items are in the base price, not paid add-ons. */
 export const BASE_PRICE_INCLUDES = [
-  'A/C included & installed',
-  'Standard home setup',
-  'Trim out',
-  'Temporary wood steps (baseline)',
+  { label: 'A/C included & installed', badge: '$7,000 value' },
+  { label: 'Standard home setup' },
+  { label: 'Trim out' },
 ] as const
+
+export function basePriceIncludeLabels(): string {
+  return BASE_PRICE_INCLUDES.map((item) => ('badge' in item && item.badge ? `${item.label} (${item.badge})` : item.label)).join(', ')
+}
 
 export const DOWN_PAYMENT_OPTIONS = [
   { pct: 0, label: '0% down (if qualified)' },

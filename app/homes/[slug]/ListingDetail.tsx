@@ -411,7 +411,7 @@ export default function ListingDetail({
       </div>
 
       {/* ── GET INFO (GHL form) ── */}
-      <section id="get-info" className="scroll-mt-24 bg-slate-50 py-14" aria-labelledby="get-info-h">
+      <section id="get-info" className="scroll-mt-24 bg-slate-50 py-14 pb-28 sm:pb-14" aria-labelledby="get-info-h">
         <div className="mx-auto w-full max-w-3xl px-5">
           <div className={card}>
             <h2 id="get-info-h" className="m-0 text-2xl font-bold text-navy">Ask about this home</h2>
@@ -482,6 +482,7 @@ export default function ListingDetail({
         price={listing.price}
         homeType={deliveryHomeType(listing)}
         open={customizeOpen}
+        quote={quote}
         onClose={() => setCustomizeOpen(false)}
         onQuote={(next) => setQuote((prev) => ({ ...prev, ...next }))}
       />
