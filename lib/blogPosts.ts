@@ -1,5 +1,6 @@
 import { blogBatch1Posts } from '@/lib/blogBatch1'
 import { blogBatch2Posts } from '@/lib/blogBatch2'
+import { WAVE1_BLOG_POSTS } from '@/lib/blogWave1'
 import { ANALYSIS_CTA, CREDIT_DOWN, DELIVERY_ANSWER, LAND_DOWN } from '@/lib/flaggedCopy'
 import {
  LAND_ANSWER_FIRST,
@@ -11,6 +12,8 @@ import {
 export interface BlogPost {
  slug: string
  title: string
+ /** Absolute document title. When set, the layout brand suffix is not added. */
+ seoTitle?: string
  excerpt: string
  date: string
  readTime: string
@@ -27,6 +30,7 @@ export const blogPosts: BlogPost[] = [
  {
  slug: 'how-to-put-a-mobile-home-on-your-land-in-texas',
  title: 'How to Put a Mobile Home on Your Land in Texas',
+ seoTitle: 'Mobile Home on Your Land in Texas | Texas Mobile Home Co',
  excerpt: LAND_POST_DESCRIPTION,
  date: '2025-03-12',
  dateModified: LAND_POST_UPDATED,
@@ -155,6 +159,7 @@ At Texas Mobile Home Co, every home in our inventory is HUD-certified, fully doc
  {
  slug: 'how-to-finance-mobile-home-on-family-land-texas',
  title: 'How to Finance a Mobile Home on Family Land in Texas',
+ seoTitle: 'Mobile Home on Family Land: Financing | Texas Mobile Home Co',
  excerpt:
  'Land-in-lieu, chattel, Chapter 1201 conversion — a plain-language overview of the financing programs available to Texas families.',
  date: '2025-01-30',
@@ -313,4 +318,5 @@ The single most useful step: get written quotes from a well driller, a septic in
  },
  ...blogBatch1Posts,
  ...blogBatch2Posts,
+ ...WAVE1_BLOG_POSTS,
 ]

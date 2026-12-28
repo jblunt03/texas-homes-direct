@@ -2,6 +2,8 @@ import { sampleListings } from '@/lib/sampleListings'
 import { PACKAGES, packagePath } from '@/lib/packages'
 import {
  LAUNCH_BLOG_SLUGS,
+ WAVE1_BLOG_SLUGS,
+ WAVE1_BLOGS_RELEASED,
  LAUNCH_CITY_SLUGS,
  LAUNCH_PAGES,
  SITE_ORIGIN,
@@ -33,6 +35,16 @@ const PAGE_LASTMOD: Record<string, string> = {
  '/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas': '2026-12-11',
  '/blog/single-wide-vs-double-wide-texas': '2026-12-28',
  '/blog/how-to-finance-mobile-home-on-family-land-texas': '2026-12-28',
+ '/blog/how-much-does-a-manufactured-home-cost-in-texas': '2026-12-28',
+ '/blog/how-to-buy-a-manufactured-home-in-texas': '2026-12-28',
+ '/blog/manufactured-home-vs-modular-home-texas': '2026-12-28',
+ '/blog/tiny-home-rules-in-texas': '2026-12-28',
+ '/blog/new-vs-used-manufactured-homes-texas': '2026-12-28',
+ '/blog/deed-restrictions-manufactured-homes-texas': '2026-12-28',
+ '/blog/do-manufactured-homes-lose-value-texas': '2026-12-28',
+ '/blog/manufactured-home-property-taxes-texas': '2026-12-28',
+ '/blog/manufactured-home-insurance-texas': '2026-12-28',
+ '/blog/3-bedroom-vs-4-bedroom-manufactured-homes-texas': '2026-12-28',
 }
 
 const CITY_LASTMOD = '2026-12-28'
@@ -45,7 +57,10 @@ function loc(path: string, lastmod: string): SitemapUrl {
 }
 
 export function pageSitemapUrls(): SitemapUrl[] {
- const guides = LAUNCH_BLOG_SLUGS.map((slug) => `/blog/${slug}`)
+ const guides = [
+ ...LAUNCH_BLOG_SLUGS,
+ ...(WAVE1_BLOGS_RELEASED ? WAVE1_BLOG_SLUGS : []),
+ ].map((slug) => `/blog/${slug}`)
  return [...LAUNCH_PAGES, ...guides].map((path) => loc(path, PAGE_LASTMOD[path] ?? '2026-12-28'))
 }
 

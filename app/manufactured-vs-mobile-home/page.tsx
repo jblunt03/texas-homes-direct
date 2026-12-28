@@ -8,16 +8,16 @@ const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/manufactured-vs-mobile-home`
 
 export const metadata: Metadata = {
- title: 'Mobile Home vs. Manufactured Home: What’s Actually Different',
+ title: 'Mobile Home vs. Manufactured Home',
  description:
- 'Mobile home or manufactured home — same thing? Not legally. The real difference comes down to a single date, June 1976, and what it changed about how these homes are built.',
+ 'Mobile home or manufactured home: same thing? Not legally. The difference comes down to one date, June 1976, and what it changed about these homes.',
  alternates: {
  canonical: PAGE_URL,
  },
  openGraph: {
- title: 'Mobile Home vs. Manufactured Home: What’s Actually Different',
+ title: 'Mobile Home vs. Manufactured Home',
  description:
- 'Mobile home or manufactured home — same thing? Not legally. The real difference comes down to a single date, June 1976, and what it changed about how these homes are built.',
+ 'Mobile home or manufactured home: same thing? Not legally. The difference comes down to one date, June 1976, and what it changed about these homes.',
  url: PAGE_URL,
  siteName: 'Texas Mobile Home Co',
  locale: 'en_US',

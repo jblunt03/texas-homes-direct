@@ -8,7 +8,8 @@ import type { CityEntry } from '@/lib/cities'
 import type { CityContent } from '@/lib/cityContent'
 import { cityDeliveryParagraph, cityFact, cityFactsLine } from '@/lib/cityFacts'
 import { cityDeepening } from '@/lib/cityDeepening'
-import { faqAnswerHtml, withFaqHtml } from '@/lib/flaggedCopy'
+import { escapeHtml, faqAnswerHtml, withFaqHtml } from '@/lib/flaggedCopy'
+import { cityPolish } from '@/lib/cityPolish'
 import {
  cityPopulationCaption,
  metroFaqItems,
@@ -34,6 +35,37 @@ import PageHero from '@/components/ui/PageHero'
 import CtaBand from '@/components/ui/CtaBand'
 
 const SITE_URL = 'https://texasmobilehomeco.com'
+
+function plainMarkdown(text: string): string {
+ return text.replace(/\[([^\]]+)\]\((\/[^)]+)\)/g, '$1')
+}
+
+function MarkdownLinks({ text }: { text: string }) {
+ const parts = text.split(/(\[[^\]]+\]\(\/[^)]+\))/g)
+ return (
+ <>
+ {parts.map((part, i) => {
+ const match = part.match(/^\[([^\]]+)\]\((\/[^)]+)\)$/)
+ if (!match) return <span key={i}>{part}</span>
+ return (
+ <Link key={i} href={match[2]} style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
+ {match[1]}
+ </Link>
+ )
+ })}
+ </>
+ )
+}
+
+function polishFaqHtml(answer: string): string {
+ let html = escapeHtml(answer)
+ html = html.replace(
+ /\[([^\]]+)\]\((\/[^)]+)\)/g,
+ (_all, label: string, href: string) =>
+ `<a href="${href}" style="color:var(--color-primary);font-weight:500">${label}</a>`,
+ )
+ return html
+}
 
 function ProseParts({ parts }: { parts: CopyPart[] }) {
  return (
@@ -92,7 +124,14 @@ export default function CityPageContentV2({
  const fact = cityFact(city.slug)
  const deepening = cityDeepening(city.slug)
  const metro = metroPage(city.slug)
- const faqItems = deepening
+ const polish = cityPolish(city.slug)
+ const faqItems = polish
+ ? polish.faq.map((item) => ({
+ q: item.q,
+ a: plainMarkdown(item.a),
+ html: polishFaqHtml(item.a),
+ }))
+ : deepening
  ? withFaqHtml(deepening.faq)
  : withFaqHtml(metro ? metroFaqItems(city.slug, content.faq) : content.faq)
  // Six linked city pages from the batch file. No unlinked names.
@@ -119,7 +158,7 @@ export default function CityPageContentV2({
  name: city.name,
  containedInPlace: { '@type': 'State', name: 'Texas' },
  },
- dateModified: content.lastModified ?? '2026-12-10',
+ dateModified: polish ? '2026-12-28' : (content.lastModified ?? '2026-12-10'),
  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.bmh-faq-speakable'] },
  image: [heroUrl, secondaryUrl],
  },
@@ -137,10 +176,10 @@ export default function CityPageContentV2({
 
  <PageHero
         eyebrow={`${content.county} County, Texas`}
-        title={<>Mobile Homes for Sale in {city.name}, TX</>}
+        title={`Mobile Homes for Sale in ${city.name}, TX`}
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Cities', href: '/cities' }, { label: `${city.name}, TX` }]}
       >
-        <p>{metro ? metro.intro : content.intro}</p>
+        <p>{polish ? polish.intro : metro ? metro.intro : content.intro}</p>
       </PageHero>
 
       {/* ── HERO IMAGE ───────────────────────────────────────────── */}
@@ -152,8 +191,21 @@ export default function CityPageContentV2({
         </div>
       </section>
 
+      {polish && polish.sections.map((section) => (
+        <section key={section.heading} style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
+          <div className="bmh-container">
+            <div className="bmh-city-prose">
+              <h2 className="bmh-city-h2">{section.heading}</h2>
+              <p className="bmh-lead" style={{ marginTop: 12 }}>
+                <MarkdownLinks text={section.body} />
+              </p>
+            </div>
+          </div>
+        </section>
+      ))}
+
       {/* ── GETTING STARTED ──────────────────────────────────────── */}
- {content.gettingStarted && (
+ {!polish && content.gettingStarted && (
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
  <div className="bmh-city-prose">
@@ -171,7 +223,7 @@ export default function CityPageContentV2({
  </section>
  )}
 
- {deepening ? (
+ {!polish && deepening ? (
  <>
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
@@ -196,7 +248,7 @@ export default function CityPageContentV2({
  </div>
  </section>
  </>
- ) : fact ? (
+ ) : !polish && fact ? (
  <>
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
@@ -226,6 +278,7 @@ export default function CityPageContentV2({
  ) : null}
 
  {/* ── BUYING SECTION + CHECKLIST ───────────────────────────── */}
+ {!polish && (
  <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
  <div className="bmh-container">
  <div className="bmh-city-prose">
@@ -258,6 +311,21 @@ export default function CityPageContentV2({
  </div>
  </div>
  </section>
+ )}
+
+ {polish && (
+ <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
+ <div className="bmh-container">
+ <div className="bmh-city-prose">
+ <p className="bmh-lead" style={{ marginTop: 0 }}>
+ Setup and site work. Setup covers the pad, blocking, anchoring, underpinning, skirting, utility connections and AC. See{' '}
+ <Link href="/whats-included-in-setup" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>what&apos;s included in setup</Link>
+ {' '}for each item.
+ </p>
+ </div>
+ </div>
+ </section>
+ )}
 
  {/* ── CASH PRICE + UTILITIES ───────────────────────────────── */}
  {content.pricingExplainer && (
@@ -268,6 +336,15 @@ export default function CityPageContentV2({
  <p className="bmh-lead" style={{ marginTop: 12 }}>{content.pricingExplainer[0]}</p>
  </div>
 
+ {polish ? (
+ <div className="bmh-city-prose" style={{ marginTop: 16 }}>
+ <p className="bmh-lead">
+ Included in the cash price: the cash price covers the home. Delivery and setup are quoted separately. See{' '}
+ <Link href="/how-pricing-works" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>how pricing works</Link>.
+ </p>
+ </div>
+ ) : (
+ <>
  <div className="bmh-spacer-md" />
 
  <div className="bmh-city-checklist">
@@ -296,6 +373,8 @@ export default function CityPageContentV2({
  <h3 className="bmh-city-h3">How Utility Costs Work</h3>
  <p className="bmh-lead" style={{ marginTop: 12 }}>{content.pricingExplainer[1]}</p>
  </div>
+ </>
+ )}
  </div>
  </section>
  )}

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import type { Listing } from '@/lib/sampleListings'
 import HomeCard from '@/components/ui/HomeCard'
 import { formatCash } from '@/components/ListingPrice'
+import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import { isTinyHome } from '@/lib/tinyHomes'
 import {
   CREDIT_TIERS,
@@ -192,7 +193,8 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
             <div className="rounded-2xl bg-navy-50 p-5">
               <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Price breakdown</p>
               <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
-                <div className="flex justify-between gap-3"><dt>Home price</dt><dd className="m-0">{formatCash(price)}</dd></div>
+                <div className="flex justify-between gap-3"><dt>Home base price</dt><dd className="m-0">{formatCash(price)}</dd></div>
+                <IncludedWithBasePrice />
                 <div className="flex justify-between gap-3">
                   <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
                   <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>

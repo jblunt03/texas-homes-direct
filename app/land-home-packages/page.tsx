@@ -32,7 +32,7 @@ import {
 const PAGE_URL = `${SITE_URL}${LAND_HOME_HUB_PATH}`
 const TITLE = 'Land and Home Packages in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Texas Mobile Home Co sells land-home packages across Texas: a home and its lot sold together. Financing is available. See the current inventory and how to get started.'
+ 'Land-home packages across Texas: a home and its land sold together. See current packages and how to get started with Texas Mobile Home Co.'
 
 export const metadata: Metadata = {
  title: { absolute: TITLE },

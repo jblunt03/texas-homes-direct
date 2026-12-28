@@ -9,16 +9,16 @@ const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/whats-included-in-setup`
 
 export const metadata: Metadata = {
- title: 'What’s Included in Setup? Full Site-Work Checklist',
+ title: 'What’s Included in Setup?',
  description:
- 'Everything that happens on your property between delivery and move-in — base pad, block, tie-down, underpinning, skirting, trim out, and AC — explained item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, skirting, trim out and AC, item by item.',
  alternates: {
  canonical: PAGE_URL,
  },
  openGraph: {
- title: 'What’s Included in Setup? Full Site-Work Checklist',
+ title: 'What’s Included in Setup?',
  description:
- 'Everything that happens on your property between delivery and move-in — base pad, block, tie-down, underpinning, skirting, trim out, and AC — explained item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, skirting, trim out and AC, item by item.',
  url: PAGE_URL,
  siteName: 'Texas Mobile Home Co',
  locale: 'en_US',

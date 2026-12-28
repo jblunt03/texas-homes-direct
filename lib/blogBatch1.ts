@@ -1,8 +1,9 @@
 const DELIVERY_PRICED = {
  slug: 'how-manufactured-home-delivery-is-priced-in-texas',
  title: 'How Delivery Is Priced for a Manufactured Home in Texas',
+ seoTitle: 'How Delivery Is Priced in Texas | Texas Mobile Home Co',
  excerpt:
- 'Texas Mobile Home Co delivers all over Texas with its own crew, and prices delivery per mile. Here’s what the cash price does and doesn’t cover, and how to get a quote.',
+ 'How delivery is priced for a manufactured home in Texas: priced per mile by our own crew, quoted separately from the cash price. How to get a quote.',
  date: '2026-11-22',
  readTime: '4 min',
  author: 'the Texas Mobile Home Co team',
@@ -42,6 +43,7 @@ To get a delivery quote, [contact us](/contact) or call (830) 381-1309.`,
 const DELIVERY_TIMING = {
  slug: 'how-long-manufactured-home-delivery-and-setup-take-in-texas',
  title: 'How Long Manufactured Home Delivery and Setup Take in Texas',
+ seoTitle: 'Delivery & Setup Time in Texas | Texas Mobile Home Co',
  excerpt:
  'What setup covers for a delivery anywhere in Texas, and how to get started with Texas Mobile Home Co.',
  date: '2026-11-22',

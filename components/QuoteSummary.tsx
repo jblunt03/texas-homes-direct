@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import {
+  BASE_PRICE_INCLUDES,
   CUSTOMIZE_OPTIONS,
   DEFAULT_CREDIT_TIER,
   DEFAULT_DOWN_PAYMENT_PCT,
@@ -33,8 +34,6 @@ export type QuoteState = {
 
 export const EMPTY_OPTIONS: Record<CustomizeOptionId, boolean> = {
   skirting: false,
-  ac: false,
-  steps: false,
 }
 
 export const DEFAULT_QUOTE: QuoteState = {
@@ -61,6 +60,7 @@ export function quoteText(homeName: string, price: number, quote: QuoteState, ho
   const lines = [
     `Home: ${homeName}`,
     `Home base price: ${formatStartingAt(price)}`,
+    `Included with base price: ${BASE_PRICE_INCLUDES.join(', ')}`,
     delivery
       ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)} (${delivery.zone}, estimate)`
       : 'Estimated delivery: Enter Texas ZIP',

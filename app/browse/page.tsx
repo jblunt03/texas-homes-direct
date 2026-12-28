@@ -8,7 +8,7 @@ import { breadcrumb, graph, orgRef } from '@/lib/schema'
 
 export const revalidate = 3000
 
-const TITLE = 'Browse Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
+const TITLE = 'Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
  'Browse singlewides, doublewides, and tiny homes. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
 const CANONICAL = `${SITE_ORIGIN}/browse`

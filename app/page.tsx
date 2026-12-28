@@ -25,13 +25,13 @@ export const metadata: Metadata = {
  // Absolute so the layout title template cannot append a second brand suffix.
  // This is the live homepage title; the canonical stays the no-slash homepage URL.
  title: {
- absolute: 'Texas Mobile Home Co — Quality manufactured homes across Texas',
+ absolute: 'Texas Mobile Home Co | Manufactured Homes Across Texas',
  },
  description:
  'The best prices on manufactured homes in Texas. Singlewides and doublewides — delivered and set up anywhere we serve. Family-owned & faith-based.',
  alternates: { canonical: `${SITE_ORIGIN}/` },
  openGraph: {
- title: 'Texas Mobile Home Co — Quality manufactured homes across Texas',
+ title: 'Texas Mobile Home Co | Manufactured Homes Across Texas',
  description:
  'The best prices on manufactured homes in Texas. Singlewides and doublewides — delivered and set up anywhere we serve. Family-owned & faith-based.',
  url: `${SITE_ORIGIN}/`,

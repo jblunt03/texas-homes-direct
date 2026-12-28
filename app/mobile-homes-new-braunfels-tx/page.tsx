@@ -11,7 +11,7 @@ export function generateMetadata(): Metadata {
  const content = CITY_CONTENT[SLUG]
  if (!city || !content) return { title: 'Not Found' }
  const url = `https://texasmobilehomeco.com/mobile-homes-${SLUG}-tx`
- const title = `Mobile Homes for Sale in ${city.name}, TX | Texas Mobile Home Co`
+ const title = `Mobile Homes in ${city.name}, TX | Texas Mobile Home Co`
  return {
  title: { absolute: title },
  description: content.metaDescription,

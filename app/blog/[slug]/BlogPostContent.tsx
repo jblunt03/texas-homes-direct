@@ -36,13 +36,42 @@ function renderMarkdown(md: string): string {
  '<a class="text-gold-700 font-semibold" href="$2">$1</a>',
  )
 
+ let inTable = false
+ const closeTable = () => {
+ if (inTable) {
+ html += '</tbody></table>'
+ inTable = false
+ }
+ }
+
  for (const raw of lines) {
  const line = raw.trimEnd()
  if (!line.trim()) {
  closeList()
+ closeTable()
  continue
  }
- if (line.startsWith('## ')) {
+ if (line.startsWith('|')) {
+ closeList()
+ const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
+ if (cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue
+ if (!inTable) {
+ html += '<table><thead><tr>'
+ html += cells.map((cell) => `<th>${inline(cell)}</th>`).join('')
+ html += '</tr></thead><tbody>'
+ inTable = true
+ } else {
+ html += '<tr>'
+ html += cells.map((cell) => `<td>${inline(cell)}</td>`).join('')
+ html += '</tr>'
+ }
+ continue
+ }
+ closeTable()
+ if (line.startsWith('> ')) {
+ closeList()
+ html += `<blockquote><p>${inline(line.slice(2))}</p></blockquote>`
+ } else if (line.startsWith('## ')) {
  closeList()
  html += `<h2>${inline(line.slice(3))}</h2>`
  } else if (line.startsWith('### ')) {
@@ -70,6 +99,7 @@ function renderMarkdown(md: string): string {
  }
  }
  closeList()
+ closeTable()
  return html
 }
 
@@ -119,8 +149,8 @@ export default function BlogPostContent({
  '@context': 'https://schema.org',
  '@type': ['Article', 'BlogPosting'],
  headline: post.title,
- datePublished: '2026-12-10',
- dateModified: '2026-12-10',
+ datePublished: post.date,
+ dateModified: post.dateModified ?? post.date,
  author: { '@id': `${SITE}/#org` },
  publisher: { '@id': `${SITE}/#org` },
  description: post.excerpt,

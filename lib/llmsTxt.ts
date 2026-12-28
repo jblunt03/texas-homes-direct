@@ -1,5 +1,6 @@
 import { LAND_HOME_PACKAGES } from '@/lib/features'
 import { LAND_HOME_HUB_PATH } from '@/lib/packages'
+import { WAVE1_BLOGS_RELEASED } from '@/lib/launch'
 
 /**
  * The text served at /llms.txt (app/llms.txt/route.ts). It moved here from
@@ -39,7 +40,23 @@ payment.
 ` +
  LAND_HOME_LINE +
  `- Full site setup and installation
-
+` +
+ (WAVE1_BLOGS_RELEASED
+ ? `
+## Guides
+- How much a manufactured home costs in Texas: https://texasmobilehomeco.com/blog/how-much-does-a-manufactured-home-cost-in-texas
+- How to buy a manufactured home in Texas: https://texasmobilehomeco.com/blog/how-to-buy-a-manufactured-home-in-texas
+- Manufactured home vs. modular home: https://texasmobilehomeco.com/blog/manufactured-home-vs-modular-home-texas
+- Tiny home rules in Texas: https://texasmobilehomeco.com/blog/tiny-home-rules-in-texas
+- New vs. used manufactured homes: https://texasmobilehomeco.com/blog/new-vs-used-manufactured-homes-texas
+- Deed restrictions and manufactured homes: https://texasmobilehomeco.com/blog/deed-restrictions-manufactured-homes-texas
+- Do manufactured homes lose value: https://texasmobilehomeco.com/blog/do-manufactured-homes-lose-value-texas
+- Manufactured home property taxes: https://texasmobilehomeco.com/blog/manufactured-home-property-taxes-texas
+- Manufactured home insurance in Texas: https://texasmobilehomeco.com/blog/manufactured-home-insurance-texas
+- 3-bedroom vs. 4-bedroom manufactured homes: https://texasmobilehomeco.com/blog/3-bedroom-vs-4-bedroom-manufactured-homes-texas
+`
+ : '') +
+ `
 ## Contact
 - Website: https://texasmobilehomeco.com
 - Phone: (830) 381-1309

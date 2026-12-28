@@ -39,9 +39,32 @@ export const LAUNCH_BLOG_SLUGS = [
  'how-to-finance-mobile-home-on-family-land-texas',
 ] as const
 
+/**
+ * Wave 1 articles. Preview keeps this true so every draft is inspectable.
+ * Set to false to hold the wave for a later rollout. Internal links to a
+ * held slug must be removed in the same change, or those links 404.
+ */
+export const WAVE1_BLOGS_RELEASED = true
+
+export const WAVE1_BLOG_SLUGS = [
+ 'how-much-does-a-manufactured-home-cost-in-texas',
+ 'how-to-buy-a-manufactured-home-in-texas',
+ 'manufactured-home-vs-modular-home-texas',
+ 'tiny-home-rules-in-texas',
+ 'new-vs-used-manufactured-homes-texas',
+ 'deed-restrictions-manufactured-homes-texas',
+ 'do-manufactured-homes-lose-value-texas',
+ 'manufactured-home-property-taxes-texas',
+ 'manufactured-home-insurance-texas',
+ '3-bedroom-vs-4-bedroom-manufactured-homes-texas',
+] as const
+
 const LAUNCH_PAGE_SET = new Set<string>(LAUNCH_PAGES)
 const LAUNCH_CITY_SET = new Set<string>(LAUNCH_CITY_SLUGS)
-const LAUNCH_BLOG_SET = new Set<string>(LAUNCH_BLOG_SLUGS)
+const LAUNCH_BLOG_SET = new Set<string>([
+ ...LAUNCH_BLOG_SLUGS,
+ ...(WAVE1_BLOGS_RELEASED ? WAVE1_BLOG_SLUGS : []),
+])
 
 export function isLaunchCity(slug: string): boolean {
  return LAUNCH_CITY_SET.has(slug)

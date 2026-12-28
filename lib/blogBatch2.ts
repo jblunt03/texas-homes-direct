@@ -1,8 +1,9 @@
 const SINGLE_VS_DOUBLE = {
  slug: 'single-wide-vs-double-wide-texas',
  title: 'Single-Wide vs. Double-Wide Manufactured Homes in Texas',
+ seoTitle: 'Single-Wide vs. Double-Wide in Texas | Texas Mobile Home Co',
  excerpt:
- 'Single-wide or double-wide: what Texas mobile home buyers should compare. One section or two, the HUD label on each section, the land, and the wind-zone rule.',
+ 'Single-wide or double-wide? What Texas mobile home buyers should compare: one section or two, the HUD label, the land, and the wind-zone rule.',
  date: '2026-11-22',
  readTime: '5 min',
  author: 'the Texas Mobile Home Co team',
@@ -53,6 +54,7 @@ To talk through financing for your own situation, [contact us](/contact) or call
 const LAND_CHECKS = {
  slug: 'what-to-check-on-texas-land-before-a-manufactured-home',
  title: 'What to Check on Texas Land Before a Manufactured Home',
+ seoTitle: 'Checking Texas Land Before You Buy | Texas Mobile Home Co',
  excerpt:
  'What to verify on Texas land before you buy a manufactured home: city rules, deed restrictions, septic, water, electric, floodplain, access, and wind zone.',
  date: '2026-11-22',

@@ -31,7 +31,15 @@ const ListingVideoPanel = VIDEOS_ARCHIVED
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
 /* ── Gallery: large main image + thumbnail strip ─────────── */
-function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }) {
+function Gallery({
+  listing,
+  specLabel,
+  onCustomize,
+}: {
+  listing: Listing
+  specLabel: string
+  onCustomize: () => void
+}) {
   const [idx, setIdx] = useState(0)
   const [lightbox, setLightbox] = useState(false)
   const thumbs = useRef<(HTMLButtonElement | null)[]>([])
@@ -103,12 +111,22 @@ function Gallery({ listing, specLabel }: { listing: Listing; specLabel: string }
             </p>
           </>
         )}
+      </div>
+
+      <div className="mt-3 flex flex-wrap gap-3">
         <button
           type="button"
           onClick={() => setLightbox(true)}
-          className={`absolute bottom-3 left-3 inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-white/95 px-4 text-sm font-semibold text-navy shadow-card ${ring}`}
+          className={`inline-flex h-12 min-w-[9.5rem] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-navy/20 bg-white px-5 text-[15px] font-semibold text-navy shadow-card sm:flex-none ${ring}`}
         >
           Show photos
+        </button>
+        <button
+          type="button"
+          onClick={onCustomize}
+          className={`inline-flex h-12 min-w-[11rem] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-navy px-5 text-[15px] font-semibold text-white shadow-card sm:flex-none ${ring}`}
+        >
+          Customize Home
         </button>
       </div>
 
@@ -211,7 +229,7 @@ export default function ListingDetail({
       <div className="mx-auto grid w-full max-w-[1240px] gap-x-10 gap-y-8 px-5 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-8">
         {/* ── GALLERY ── */}
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <Gallery listing={listing} specLabel={specLabel} />
+          <Gallery listing={listing} specLabel={specLabel} onCustomize={() => setCustomizeOpen(true)} />
           {floorplanOnly && (
             <div className="mt-4 text-center">
               <Button href={listing.floorplanUrl as string} variant="outline" target="_blank" rel="noopener noreferrer">

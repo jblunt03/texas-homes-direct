@@ -29,9 +29,9 @@ import {
 // detail shared by all three packages lives here, so the package pages stay
 // short and distinct. No county (lib/cities.ts doesn't record one).
 const PAGE_URL = `${SITE_URL}${FLORESVILLE_PACKAGES_PATH}`
-const TITLE = 'Land and Home Packages in Floresville, TX | Texas Mobile Home Co'
+const TITLE = 'Floresville Land-Home Packages | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Three land-home packages in Floresville, Texas, on lots from 0.75 to 1.20 acres, each with all utilities and a 3- or 4-bed, 2-bath home shown. From Texas Mobile Home Co.'
+ 'Three Floresville, Texas land-home packages on 0.75 to 1.20 acres, each with all utilities and a 3- or 4-bed, 2-bath home shown.'
 
 export const metadata: Metadata = {
  title: { absolute: TITLE },

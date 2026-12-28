@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
+import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import {
   CREDIT_TIERS,
   CUSTOMIZE_OPTIONS,
@@ -107,7 +108,7 @@ export default function CustomizeHome({
         role="dialog"
         aria-modal="true"
         aria-labelledby="customize-h"
-        className="flex h-full w-full max-w-lg flex-col overflow-y-auto bg-white shadow-card-hover"
+        className="flex h-full w-full max-w-5xl flex-col overflow-y-auto bg-white shadow-card-hover"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
@@ -138,54 +139,56 @@ export default function CustomizeHome({
           ))}
         </div>
 
-        <div className="flex-1 px-5 py-4">
-          <p className="m-0 text-sm text-slate-600">{formatStartingAt(price)}</p>
+        <div className="grid flex-1 gap-6 px-5 py-5 lg:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+            <p className="m-0 text-sm text-slate-600">{formatStartingAt(price)}</p>
 
-          {tab === 'financing' && (
-            <div className="mt-4 grid gap-4">
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="mb-2 text-sm font-semibold text-navy">Credit class</legend>
-                <div className="grid gap-2">
-                  {CREDIT_TIERS.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={tierId === opt.id}
-                      onClick={() => setTierId(opt.id)}
-                      className={`flex h-11 items-center justify-between rounded-xl px-4 text-left text-sm font-semibold ${ring} ${
-                        tierId === opt.id ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                      }`}
-                    >
-                      <span>{opt.label}</span>
-                      <span className="text-xs font-medium opacity-80">Illustrative {opt.illustrativeApr}% APR</span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="mb-2 text-sm font-semibold text-navy">Down payment</legend>
-                <div className="flex flex-wrap gap-2">
-                  {DOWN_PAYMENT_OPTIONS.map((opt) => (
-                    <button
-                      key={opt.pct}
-                      type="button"
-                      aria-pressed={downPaymentPct === opt.pct}
-                      onClick={() => setDownPaymentPct(opt.pct)}
-                      className={`inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
-                        downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                      }`}
-                    >
-                      {opt.label}
-                      {'badge' in opt && opt.badge ? (
-                        <span className={`rounded-full px-2 py-0.5 text-[11px] uppercase tracking-wide ${downPaymentPct === opt.pct ? 'bg-white/20' : 'bg-navy-50 text-navy'}`}>
-                          {opt.badge}
-                        </span>
-                      ) : null}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="m-0 border-0 p-0">
+            <fieldset className="mt-5 border-0 p-0">
+              <legend className="mb-2 text-sm font-semibold text-navy">Down payment</legend>
+              <div className="flex flex-wrap gap-2">
+                {DOWN_PAYMENT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.pct}
+                    type="button"
+                    aria-pressed={downPaymentPct === opt.pct}
+                    onClick={() => setDownPaymentPct(opt.pct)}
+                    className={`inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
+                      downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
+                    }`}
+                  >
+                    {opt.pct === 0 ? '0% if qualified' : opt.label}
+                    {'badge' in opt && opt.badge ? (
+                      <span className={`rounded-full px-2 py-0.5 text-[11px] uppercase tracking-wide ${downPaymentPct === opt.pct ? 'bg-white/20' : 'bg-navy-50 text-navy'}`}>
+                        {opt.badge}
+                      </span>
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset className="mt-5 border-0 p-0">
+              <legend className="mb-2 text-sm font-semibold text-navy">Credit class</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {CREDIT_TIERS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={tierId === opt.id}
+                    onClick={() => setTierId(opt.id)}
+                    className={`flex h-11 items-center justify-between rounded-xl px-4 text-left text-sm font-semibold ${ring} ${
+                      tierId === opt.id ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    <span className="text-xs font-medium opacity-80">{opt.illustrativeApr}%</span>
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+
+            {tab === 'financing' && (
+              <fieldset className="mt-5 border-0 p-0">
                 <legend className="mb-2 text-sm font-semibold text-navy">Term</legend>
                 <div className="flex flex-wrap gap-2">
                   {TERM_YEARS.map((years) => (
@@ -203,72 +206,72 @@ export default function CustomizeHome({
                   ))}
                 </div>
               </fieldset>
+            )}
+
+            <div className="mt-5">
+              <label htmlFor="customize-zip" className="mb-1 block text-sm font-semibold text-navy">
+                What&rsquo;s your ZIP code?
+              </label>
+              <input
+                id="customize-zip"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={5}
+                value={zip}
+                onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
+                className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy"
+                placeholder="Enter Texas ZIP"
+              />
+              <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p>
             </div>
-          )}
 
-          <div className="mt-4">
-            <label htmlFor="customize-zip" className="mb-1 block text-sm font-semibold text-navy">
-              What&rsquo;s your ZIP code?
-            </label>
-            <input
-              id="customize-zip"
-              inputMode="numeric"
-              autoComplete="postal-code"
-              maxLength={5}
-              value={zip}
-              onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
-              className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy"
-              placeholder="Enter Texas ZIP"
-            />
-            <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p>
+            <fieldset className="mt-5 border-0 p-0">
+              <legend className="mb-2 text-sm font-semibold text-navy">Optional add-on</legend>
+              <ul className="m-0 grid list-none gap-2 p-0">
+                {CUSTOMIZE_OPTIONS.map((opt) => (
+                  <li key={opt.id}>
+                    <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                      <span>
+                        <span className="block text-sm font-semibold text-navy">{opt.label}</span>
+                        <span className="block text-xs text-slate-600">{opt.rangeLabel}</span>
+                      </span>
+                      <input type="checkbox" checked={options[opt.id]} onChange={() => toggle(opt.id)} className="mt-1 h-5 w-5" />
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
           </div>
 
-          <fieldset className="mt-5 border-0 p-0">
-            <legend className="mb-2 text-sm font-semibold text-navy">Optional add-ons</legend>
-            <ul className="m-0 grid list-none gap-2 p-0">
-              {CUSTOMIZE_OPTIONS.map((opt) => (
-                <li key={opt.id}>
-                  <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-slate-200 p-3">
-                    <span>
-                      <span className="block text-sm font-semibold text-navy">{opt.label}</span>
-                      <span className="block text-xs text-slate-600">{opt.rangeLabel}</span>
-                      {opt.note ? <span className="mt-1 block text-xs text-slate-500">{opt.note}</span> : null}
-                    </span>
-                    <input type="checkbox" checked={options[opt.id]} onChange={() => toggle(opt.id)} className="mt-1 h-5 w-5" />
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </fieldset>
-
-          <div className="mt-5 rounded-2xl bg-navy-50 p-4">
-            <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Price breakdown</p>
-            <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
-              <div className="flex justify-between gap-3">
-                <dt>Home base price</dt>
-                <dd className="m-0">{formatStartingAt(price)}</dd>
-              </div>
-              <div className="flex justify-between gap-3">
-                <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
-                <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
-              </div>
-              {selectedAddons.map((opt) => (
-                <div key={opt.id} className="flex justify-between gap-3">
-                  <dt>+ {opt.label}</dt>
-                  <dd className="m-0">{formatCash(opt.defaultAmount)}</dd>
+          <div className="flex flex-col gap-4">
+            <div className="rounded-2xl bg-navy-50 p-5">
+              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Price breakdown</p>
+              <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
+                <div className="flex justify-between gap-3">
+                  <dt>Home base price</dt>
+                  <dd className="m-0">{formatStartingAt(price)}</dd>
                 </div>
-              ))}
-              <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-bold">
-                <dt>= Estimated total</dt>
-                <dd className="m-0">{formatCash(estimatedTotal)}</dd>
-              </div>
-            </dl>
-            <p className="mb-0 mt-3 text-sm font-semibold text-navy">Site improvements not included</p>
-            <p className="mb-0 mt-1 text-xs leading-relaxed text-slate-600">{SITE_IMPROVEMENTS_NOTE}</p>
-          </div>
+                <IncludedWithBasePrice />
+                <div className="flex justify-between gap-3">
+                  <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
+                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
+                </div>
+                {selectedAddons.map((opt) => (
+                  <div key={opt.id} className="flex justify-between gap-3">
+                    <dt>+ {opt.label}</dt>
+                    <dd className="m-0">{formatCash(opt.defaultAmount)}</dd>
+                  </div>
+                ))}
+                <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-bold">
+                  <dt>= Estimated total</dt>
+                  <dd className="m-0">{formatCash(estimatedTotal)}</dd>
+                </div>
+              </dl>
+              <p className="mb-0 mt-3 text-sm font-semibold text-navy">Site improvements not included</p>
+              <p className="mb-0 mt-1 text-xs leading-relaxed text-slate-600">{SITE_IMPROVEMENTS_NOTE}</p>
+            </div>
 
-          {tab === 'financing' && (
-            <div className="mt-4 rounded-2xl bg-navy-50 p-4">
+            <div className="rounded-2xl bg-navy-50 p-5">
               <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Monthly payment breakdown</p>
               <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
                 <div className="flex justify-between gap-3">
@@ -290,10 +293,10 @@ export default function CustomizeHome({
               </dl>
               <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
               <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative APR for credit class {tier.label}: {tier.illustrativeApr}%. Down payment {formatCash(downPayment)}. Est. financed amount {formatCash(financed)}.
+                Illustrative {termYears}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), credit class {tier.label}. APR {tier.illustrativeApr}%.
               </p>
             </div>
-          )}
+          </div>
         </div>
 
         <div className="border-t border-slate-200 p-5">

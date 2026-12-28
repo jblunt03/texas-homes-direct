@@ -15,20 +15,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
  const post = blogPosts.find((p) => p.slug === params.slug && isLaunchBlog(p.slug))
  if (!post) return { title: 'Article Not Found' }
+ const title = post.seoTitle ?? post.title
  return {
- title: post.title,
+ title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
  description: post.excerpt,
  openGraph: {
- title: post.title,
+ title,
  description: post.excerpt,
  type: 'article',
  url: `${SITE_ORIGIN}/blog/${post.slug}`,
- publishedTime: '2026-12-10',
+ publishedTime: post.date,
  authors: ['Texas Mobile Home Co'],
  },
  twitter: {
  card: 'summary_large_image' as const,
- title: post.title,
+ title,
  description: post.excerpt,
  },
  alternates: { canonical: `${SITE_ORIGIN}/blog/${post.slug}` },

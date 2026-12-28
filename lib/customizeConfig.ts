@@ -5,7 +5,7 @@
  * Other dollar amounts are illustrative defaults he can swap. None of these figures is a lender offer.
  */
 
-export type CustomizeOptionId = 'skirting' | 'ac' | 'steps'
+export type CustomizeOptionId = 'skirting'
 
 export type CustomizeOption = {
   id: CustomizeOptionId
@@ -23,20 +23,15 @@ export const CUSTOMIZE_OPTIONS: CustomizeOption[] = [
     defaultAmount: 2000,
     rangeLabel: 'Est. $1,500–$3,000',
   },
-  {
-    id: 'ac',
-    label: 'A/C',
-    defaultAmount: 0,
-    rangeLabel: 'Est. $0 unless an upgrade is added',
-    note: 'Placeholder. Confirm whether A/C is already in the starting price before charging an add-on.',
-  },
-  {
-    id: 'steps',
-    label: 'Steps',
-    defaultAmount: 250,
-    rangeLabel: 'Est. $0–$500',
-  },
 ]
+
+/** Shown under Home base price. These items are in the base price, not paid add-ons. */
+export const BASE_PRICE_INCLUDES = [
+  'A/C included & installed',
+  'Standard home setup',
+  'Trim out',
+  'Temporary wood steps',
+] as const
 
 export const DOWN_PAYMENT_OPTIONS = [
   { pct: 0, label: '0% down (if qualified)' },

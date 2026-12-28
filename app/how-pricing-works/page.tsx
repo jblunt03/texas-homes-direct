@@ -9,14 +9,14 @@ const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/how-pricing-works`
 
 export const metadata: Metadata = {
- title: 'How Pricing Works: Cash Price, Monthly Payment & Utility Costs',
+ title: 'How Pricing Works',
  description:
  'How the cash price and the estimated monthly payment work, what each covers, and how utility hookup costs are bid after a site visit.',
  alternates: {
  canonical: PAGE_URL,
  },
  openGraph: {
- title: 'How Pricing Works: Cash Price, Monthly Payment & Utility Costs',
+ title: 'How Pricing Works',
  description:
  'How the cash price and the estimated monthly payment work, what each covers, and how utility hookup costs are bid after a site visit.',
  url: PAGE_URL,

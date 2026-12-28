@@ -65,7 +65,7 @@ function packageFaq(acres: string, home: { beds: number; baths: number }) {
 }
 
 const DESCRIPTION: Record<string, string> = {
- '1.20': 'The largest Floresville land-home package: a 1.20-acre lot and a home, with all utilities. The home shown is a 4-bed, 2-bath double wide, or choose your own.',
+ '1.20': 'The largest Floresville land-home package: 1.20 acres and a home, with all utilities. Shown with a 4-bed, 2-bath double wide, or choose your own.',
  '1.05': 'A 1.05-acre Floresville, Texas lot sold together with a home and all utilities. The home shown is a 3-bed, 2-bath double wide; you can choose your own.',
  '0.75': 'The most compact Floresville land-home package: 0.75 acres plus a home, with all utilities. Shown with a 4-bed, 2-bath double wide, or pick your own home.',
 }
@@ -83,13 +83,13 @@ function pageUrl(p: LandHomePackage) {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
  const p = findPackage(params.slug)
  if (!LAND_HOME_PACKAGES || !p) return {}
- const title = `${packageName(p)} | Texas Mobile Home Co`
+ const title = packageName(p)
  return {
  title: { absolute: title },
  description: DESCRIPTION[p.acres],
  keywords: LAND_HOME_KEYWORDS,
  openGraph: {
- title,
+ title: `${title} | Texas Mobile Home Co`,
  description: DESCRIPTION[p.acres],
  url: pageUrl(p),
  siteName: 'Texas Mobile Home Co',

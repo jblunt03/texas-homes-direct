@@ -37,13 +37,14 @@ export async function generateMetadata({
  const listing = await fetchListingBySlug(params.slug)
  if (!listing) return { title: 'Home Not Found' }
  const wideType = listing.wideType ?? 'Manufactured'
- const title = isTinyHome(listing)
- ? `${listing.title} — ${listing.beds} Bed ${listing.baths} Bath Tiny Home`
- : `${listing.title} — ${listing.beds} Bed ${wideType} Manufactured Home`
+ const title = `${listing.title} ${listing.beds} Bed ${isTinyHome(listing) ? 'Tiny Home' : wideType}`
  const description = isTinyHome(listing)
  ? `${listing.title} is a ${listing.sqft.toLocaleString()} sq ft tiny home with ${listing.beds} bed and ${listing.baths} bath.`
  : `${listing.title} is a ${listing.sqft.toLocaleString()} sq ft ${wideType.toLowerCase()} with ${listing.beds} bed${listing.beds === 1 ? '' : 's'} and ${listing.baths} bath${listing.baths === 1 ? '' : 's'}. We deliver anywhere in Texas.`
  const url = `${SITE_URL}/homes/${listing.slug}`
+ if (!description.startsWith(listing.title)) {
+ throw new Error(`Home meta must start with the listing title: ${listing.slug}`)
+ }
  return {
  title,
  description,

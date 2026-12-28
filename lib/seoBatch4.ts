@@ -101,7 +101,7 @@ const ANALYSIS_LINKS: LinkFix[] = [
  { phrase: 'contact form', href: '/contact', linked: 'contact form' },
 ]
 
-export const CITIES_TITLE = 'Mobile & Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
+export const CITIES_TITLE = 'Mobile & Manufactured Homes in Texas | Texas Mobile Home Co'
 export const CITIES_DESCRIPTION =
  'Texas Mobile Home Co sells new manufactured homes and land-home packages and delivers to almost every city in Texas. Find your city, then get a free quote.'
 
@@ -252,7 +252,7 @@ export interface MetroPage {
 
 const METROS: Record<string, MetroPage> = {
  houston: {
- title: 'Manufactured Homes for Sale in Houston, TX | Texas Mobile Home Co',
+ title: 'Mobile Homes in Houston, TX | Texas Mobile Home Co',
  description:
  'New manufactured and mobile homes delivered to Houston and the greater Houston area. Call (830) 381-1309.',
  intro:
@@ -323,7 +323,7 @@ const METROS: Record<string, MetroPage> = {
  ],
  },
  'san-antonio': {
- title: 'Manufactured Homes for Sale in San Antonio, TX | Texas Mobile Home Co',
+ title: 'Mobile Homes in San Antonio, TX | Texas Mobile Home Co',
  description:
  'New manufactured and mobile homes delivered to San Antonio and Bexar County. Call (830) 381-1309.',
  intro:
@@ -354,7 +354,7 @@ const METROS: Record<string, MetroPage> = {
  ],
  },
  dallas: {
- title: 'Manufactured Homes for Sale in Dallas, TX | Texas Mobile Home Co',
+ title: 'Mobile Homes in Dallas, TX | Texas Mobile Home Co',
  description:
  'New manufactured and mobile homes delivered to Dallas and the DFW area. Call (830) 381-1309.',
  intro:

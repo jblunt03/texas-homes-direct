@@ -86,6 +86,56 @@ const LIST_META: Record<string, { cat: BlogCat; catLabel: string; phLabel: strin
  catLabel: 'Delivery & setup',
  phLabel: 'A clear route onto the property before delivery',
  },
+ 'how-much-does-a-manufactured-home-cost-in-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Manufactured home cash prices in Texas',
+ },
+ 'how-to-buy-a-manufactured-home-in-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Steps to buy a manufactured home in Texas',
+ },
+ 'manufactured-home-vs-modular-home-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Manufactured home beside a modular home',
+ },
+ 'tiny-home-rules-in-texas': {
+ cat: 'land',
+ catLabel: 'Land & permits',
+ phLabel: 'Tiny home rules to check in Texas',
+ },
+ 'new-vs-used-manufactured-homes-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'New manufactured home compared with a used home',
+ },
+ 'deed-restrictions-manufactured-homes-texas': {
+ cat: 'land',
+ catLabel: 'Land & permits',
+ phLabel: 'Recorded deed restrictions on Texas land',
+ },
+ 'do-manufactured-homes-lose-value-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Manufactured home value over time',
+ },
+ 'manufactured-home-property-taxes-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Property tax questions for a manufactured home',
+ },
+ 'manufactured-home-insurance-texas': {
+ cat: 'buying',
+ catLabel: 'First-time buyers',
+ phLabel: 'Insurance questions for a manufactured home',
+ },
+ '3-bedroom-vs-4-bedroom-manufactured-homes-texas': {
+ cat: 'floorplans',
+ catLabel: 'Floor plans',
+ phLabel: 'Three-bedroom and four-bedroom floor plans',
+ },
 }
 
 const POSTS: BlogPostItem[] = blogPosts.filter((post) => isLaunchBlog(post.slug)).map((post) => {
