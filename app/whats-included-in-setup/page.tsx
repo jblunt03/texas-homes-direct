@@ -15,6 +15,15 @@ export const metadata: Metadata = {
  alternates: {
  canonical: PAGE_URL,
  },
+ openGraph: {
+ title: 'What’s Included in Setup? Full Site-Work Checklist',
+ description:
+ 'Everything that happens on your property between delivery and move-in — base pad, block, tie-down, underpinning, skirting, trim out, and AC — explained item by item.',
+ url: PAGE_URL,
+ siteName: 'Texas Mobile Home Co',
+ locale: 'en_US',
+ type: 'website',
+ },
 }
 
 const CheckIcon = () => (

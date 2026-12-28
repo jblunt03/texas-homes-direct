@@ -12,6 +12,7 @@ import { trackLandHome } from '@/components/landHome/TrackedLink'
 // Launch pages only (lib/launch.ts). Land-Home Packages is also behind lib/features.json.
 const NAV_LINKS = [
   { href: '/browse', label: 'Shop Homes' },
+  { href: '/tiny-homes', label: 'Tiny Homes' },
   ...(LAND_HOME_PACKAGES ? [{ href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages' }] : []),
   { href: '/how-pricing-works', label: 'How Pricing Works' },
   { href: '/cities', label: 'Cities' },
@@ -21,8 +22,18 @@ const NAV_LINKS = [
 
 const PHONE_DISPLAY = '(830) 381-1309'
 const PHONE_HREF = 'tel:+18303811309'
-// "Get info" goes to the lead form on /contact (pages with their own #get-info form scroll to it in later passes).
-const GET_INFO_HREF = '/contact#get-info'
+function getInfoHref(pathname: string): string {
+  if (
+    pathname === '/contact' ||
+    pathname === '/blog' ||
+    pathname === '/tiny-homes' ||
+    pathname.startsWith('/homes/') ||
+    pathname.startsWith('/blog/')
+  ) {
+    return '#get-info'
+  }
+  return '/contact#get-info'
+}
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
@@ -89,6 +100,7 @@ export default function Navbar() {
 
   const isActive = (href: string) =>
     pathname === href || (href === LAND_HOME_HUB_PATH && pathname.startsWith(LAND_HOME_HUB_PATH))
+  const infoHref = getInfoHref(pathname)
 
   return (
     <>
@@ -102,7 +114,7 @@ export default function Navbar() {
             <BrandLogo priority className="h-9 w-auto lg:h-11" />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Primary">
+          <nav className="hidden items-center gap-4 lg:flex xl:gap-5" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -122,14 +134,14 @@ export default function Navbar() {
             <a
               href={PHONE_HREF}
               aria-label={`Call ${PHONE_DISPLAY}`}
-              className={`hidden h-11 items-center gap-2 rounded-full border border-navy/20 px-3 text-sm font-semibold text-navy no-underline transition-colors hover:border-navy lg:inline-flex xl:px-4 ${focusRing}`}
+              className={`hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-navy/20 px-3 text-sm font-semibold text-navy no-underline transition-colors hover:border-navy lg:inline-flex xl:px-4 ${focusRing}`}
             >
               <PhoneIcon />
-              <span className="hidden xl:inline">{PHONE_DISPLAY}</span>
+              <span className="hidden whitespace-nowrap xl:inline">{PHONE_DISPLAY}</span>
             </a>
             <Link
-              href={GET_INFO_HREF}
-              className={`hidden h-11 items-center rounded-full bg-red px-5 text-sm font-semibold text-white no-underline transition-colors hover:bg-red-dark sm:inline-flex ${focusRing}`}
+              href={infoHref}
+              className={`hidden h-11 items-center whitespace-nowrap rounded-full bg-red px-5 text-sm font-semibold text-white no-underline transition-colors hover:bg-red-dark sm:inline-flex ${focusRing}`}
             >
               Get info
             </Link>
@@ -194,7 +206,7 @@ export default function Navbar() {
               Call {PHONE_DISPLAY}
             </a>
             <Link
-              href={GET_INFO_HREF}
+              href={infoHref}
               onClick={() => setMenuOpen(false)}
               className={`flex h-14 items-center justify-center rounded-full bg-red text-base font-semibold text-white no-underline ${focusRing}`}
             >
@@ -213,7 +225,7 @@ export default function Navbar() {
           <PhoneIcon />
           Call
         </a>
-        <Link href={GET_INFO_HREF} className={`flex h-12 items-center justify-center rounded-full bg-red text-sm font-semibold text-white no-underline ${focusRing}`}>
+        <Link href={infoHref} className={`flex h-12 items-center justify-center rounded-full bg-red text-sm font-semibold text-white no-underline ${focusRing}`}>
           Get info
         </Link>
       </div>

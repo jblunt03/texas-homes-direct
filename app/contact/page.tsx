@@ -5,10 +5,10 @@ import PageSection from '@/components/ui/PageSection'
 import ContactForm from '@/components/ContactForm'
 import JsonLd from '@/components/JsonLd'
 import { SITE_ORIGIN } from '@/lib/launch'
-import { breadcrumb, graph, orgRef } from '@/lib/schema'
+import { breadcrumb, faqPage, graph, orgRef } from '@/lib/schema'
 import FaqAccordion from '@/components/FaqAccordion'
 
-const TITLE = 'Contact Texas Mobile Home Co | Texas Mobile Home Co'
+const TITLE = 'Contact Texas Mobile Home Co'
 const DESCRIPTION =
  'Drop us a note or give us a call. We answer the phone ourselves. Serving all of Texas.'
 const CANONICAL = 'https://texasmobilehomeco.com/contact'
@@ -61,6 +61,7 @@ export default function ContactPage() {
           url: `${SITE_ORIGIN}/contact`,
           name: 'Contact Texas Mobile Home Co',
         },
+        faqPage(FAQ_ITEMS),
         breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
       ])} />
 

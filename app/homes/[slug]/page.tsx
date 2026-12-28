@@ -40,7 +40,9 @@ export async function generateMetadata({
  const title = isTinyHome(listing)
  ? `${listing.title} — ${listing.beds} Bed ${listing.baths} Bath Tiny Home`
  : `${listing.title} — ${listing.beds} Bed ${wideType} Manufactured Home`
- const description = `${listing.beds} bed / ${listing.baths} bath ${wideType.toLowerCase()} manufactured home, ${listing.sqft.toLocaleString()} sqft. We deliver anywhere in Texas. ${listing.description.slice(0, 100)}`
+ const description = isTinyHome(listing)
+ ? `${listing.beds} bed / ${listing.baths} bath tiny home, ${listing.sqft.toLocaleString()} sqft. ${listing.description.slice(0, 100)}`
+ : `${listing.beds} bed / ${listing.baths} bath ${wideType.toLowerCase()} manufactured home, ${listing.sqft.toLocaleString()} sqft. We deliver anywhere in Texas. ${listing.description.slice(0, 100)}`
  const url = `${SITE_URL}/homes/${listing.slug}`
  return {
  title,
@@ -50,7 +52,13 @@ export async function generateMetadata({
  title,
  description,
  url,
+ siteName: 'Texas Mobile Home Co',
  ...(listing.images[0] ? { images: [{ url: absUrl(listing.images[0]) }] } : {}),
+ },
+ twitter: {
+ card: 'summary_large_image',
+ title,
+ description,
  },
  }
 }

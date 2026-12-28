@@ -117,7 +117,7 @@ export default function BlogPostContent({
  : undefined
  const articleSchema: Record<string, unknown> = {
  '@context': 'https://schema.org',
- '@type': 'Article',
+ '@type': ['Article', 'BlogPosting'],
  headline: post.title,
  datePublished: '2026-12-10',
  dateModified: '2026-12-10',

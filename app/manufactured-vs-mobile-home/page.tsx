@@ -14,6 +14,15 @@ export const metadata: Metadata = {
  alternates: {
  canonical: PAGE_URL,
  },
+ openGraph: {
+ title: 'Mobile Home vs. Manufactured Home: What’s Actually Different',
+ description:
+ 'Mobile home or manufactured home — same thing? Not legally. The real difference comes down to a single date, June 1976, and what it changed about how these homes are built.',
+ url: PAGE_URL,
+ siteName: 'Texas Mobile Home Co',
+ locale: 'en_US',
+ type: 'website',
+ },
 }
 
 const FAQ = [

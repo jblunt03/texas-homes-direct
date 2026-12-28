@@ -7,6 +7,8 @@ import Footer from '@/components/Footer'
 import { LanguageProvider } from '@/components/LanguageContext'
 import { PRICE_MODE_BOOT_SCRIPT } from '@/lib/priceMode'
 import { siteLaunched } from '@/lib/indexing'
+import JsonLd from '@/components/JsonLd'
+import { graph, organizationNode, websiteNode } from '@/lib/schema'
 
 const inter = Inter({
  subsets: ['latin'],
@@ -34,6 +36,7 @@ export const metadata: Metadata = {
  'mobile homes for sale Texas',
  'Clayton homes Texas',
  'manufactured home financing Texas',
+ 'tiny homes Texas',
  'San Antonio mobile homes',
  'Houston mobile homes',
  ],
@@ -71,6 +74,7 @@ export default function RootLayout({
  <script dangerouslySetInnerHTML={{ __html: PRICE_MODE_BOOT_SCRIPT }} />
  </head>
  <body className="font-sans antialiased">
+ <JsonLd data={graph([organizationNode(), websiteNode()])} />
  <LanguageProvider>
  <Navbar />
  <main className="min-h-[60vh]">{children}</main>

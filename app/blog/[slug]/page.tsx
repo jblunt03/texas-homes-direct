@@ -26,15 +26,11 @@ export async function generateMetadata({
  publishedTime: '2026-12-10',
  authors: ['Texas Mobile Home Co'],
  },
- ...(post.dateModified
- ? {
  twitter: {
  card: 'summary_large_image' as const,
  title: post.title,
  description: post.excerpt,
  },
- }
- : {}),
  alternates: { canonical: `${SITE_ORIGIN}/blog/${post.slug}` },
  }
 }

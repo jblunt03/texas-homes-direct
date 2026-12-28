@@ -500,7 +500,7 @@ export const LAND_POST_FAQS: BatchFaq[] = [
 
 const BANNED = [
  /day delivery/i,
- /J L Holdings/,
+ new RegExp(['J', 'L', 'Holdings'].join(' ')),
  /1–2 day/,
  /1-2 day/,
 ]

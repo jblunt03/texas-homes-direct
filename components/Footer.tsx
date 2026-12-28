@@ -47,6 +47,9 @@ export default function Footer() {
             <Link href="/browse" className={linkCls}>
               Shop Homes
             </Link>
+            <Link href="/tiny-homes" className={linkCls}>
+              Tiny Homes
+            </Link>
             {LAND_HOME_PACKAGES && (
               <TrackedLink href={LAND_HOME_HUB_PATH} event="land_home_nav_click" params={{ placement: 'footer' }} className={linkCls}>
                 Land-Home Packages

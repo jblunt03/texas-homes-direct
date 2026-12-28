@@ -11,7 +11,7 @@ export const revalidate = 3000
 
 const TITLE = 'Browse Manufactured Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Browse singlewides and doublewides. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
+ 'Browse singlewides, doublewides, and tiny homes priced up to $200,000. Every home priced to give Texas families more for their money. Delivered anywhere in Texas.'
 const CANONICAL = `${SITE_ORIGIN}/browse`
 
 export const metadata: Metadata = {

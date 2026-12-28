@@ -15,6 +15,15 @@ export const metadata: Metadata = {
  alternates: {
  canonical: PAGE_URL,
  },
+ openGraph: {
+ title: 'How Pricing Works: Cash Price, Monthly Payment & Utility Costs',
+ description:
+ 'How the cash price and the estimated monthly payment work, what each covers, and how utility hookup costs are bid after a site visit.',
+ url: PAGE_URL,
+ siteName: 'Texas Mobile Home Co',
+ locale: 'en_US',
+ type: 'website',
+ },
 }
 
 const CheckIcon = () => (

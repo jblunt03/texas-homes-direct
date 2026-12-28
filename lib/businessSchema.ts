@@ -29,7 +29,7 @@ export function usesUpgradedBusinessSchema(pathname: string): boolean {
 export const UPGRADED_BUSINESS_JSON_LD = {
  '@context': 'https://schema.org',
  '@type': ['Organization', 'HomeAndConstructionBusiness'],
- '@id': 'https://texasmobilehomeco.com/#business',
+ '@id': 'https://texasmobilehomeco.com/#org',
  name: 'Texas Mobile Home Co',
  description:
  "Texas's most transparent manufactured home marketplace. Owned and operated by Justin.",

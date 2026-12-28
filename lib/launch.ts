@@ -10,7 +10,9 @@ export const LAUNCH_DATE = '2026-12-10'
 export const LAUNCH_PAGES = [
  '/',
  '/browse',
+ '/tiny-homes',
  '/land-home-packages',
+ '/land-home-packages-floresville-tx',
  '/how-pricing-works',
  '/whats-included-in-setup',
  '/cities',

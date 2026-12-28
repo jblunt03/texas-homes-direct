@@ -6,9 +6,8 @@ import type { Listing } from '@/lib/sampleListings'
 import FeaturableReviews from '@/components/FeaturableReviews'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import JsonLd from '@/components/JsonLd'
-import { graph, organizationNode, WEBSITE_ID, ORG_ID } from '@/lib/schema'
+import { graph, WEBSITE_ID, ORG_ID } from '@/lib/schema'
 import { SITE_ORIGIN } from '@/lib/launch'
-import ListingPrice from '@/components/ListingPrice'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
 import { isFeatured, featuredRank } from '@/lib/featured'
 import { LAUNCH_CITY_SLUGS, cityPath } from '@/lib/launch'
@@ -54,6 +53,7 @@ export default async function HomePage() {
  node: <HomeCard listing={l} priority={i < 4} />,
  }))
  const tileImage = (t: 'single' | 'double') => featured.find((l) => typeOf(l) === t && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
+ const tinyImage = allListings.find((l) => l.beds === 1 && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const launchCities = LAUNCH_CITY_SLUGS.map((slug) => getCityBySlug(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
 
  const homeGraph = graph([
@@ -72,7 +72,6 @@ export default async function HomePage() {
  isPartOf: { '@id': WEBSITE_ID },
  about: { '@id': ORG_ID },
  },
- organizationNode(),
  ])
 
  const wrap = 'mx-auto w-full max-w-[1240px] px-5 lg:px-8'
@@ -109,8 +108,7 @@ export default async function HomePage() {
 
  {/* Search card overlaps the hero's bottom edge. */}
  <section aria-label="Search homes" className={`${wrap} relative z-10 -mt-20 sm:-mt-24`}>
- {/* Query params for /browse: type (all|single|double), beds (1-4), max (max cash price, dollars).
- BrowseClient currently reads type and beds; pass 2 adds max. */}
+ {/* Query params for /browse: type (all|single|double), beds (1-4), max (max cash price, dollars). */}
  <form action="/browse" method="get" className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card-hover sm:p-6">
  <fieldset className="m-0 border-0 p-0">
  <legend className={fieldLabel}>Home type</legend>
@@ -147,6 +145,7 @@ export default async function HomePage() {
  <option value="80000">Up to $80,000</option>
  <option value="100000">Up to $100,000</option>
  <option value="130000">Up to $130,000</option>
+ <option value="200000">Up to $200,000</option>
  </select>
  </div>
  <button
@@ -164,7 +163,10 @@ export default async function HomePage() {
  <div className={wrap}>
  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
  <SectionHeading eyebrow="Inventory" title="Featured homes this week." />
+ <div className="flex flex-wrap gap-3">
+ <Button href="/browse?max=200000" variant="outline">Homes up to $200,000</Button>
  <Button href="/browse" variant="outline">Browse all homes</Button>
+ </div>
  </div>
  <FeaturedStrip items={stripItems} />
  {featured.some(showsMonthlyPayment) && <PaymentFootnote />}
@@ -261,19 +263,21 @@ export default async function HomePage() {
  <section className="py-16 sm:py-20">
  <div className={wrap}>
  <SectionHeading eyebrow="Browse your way" title="Find the right fit." />
- <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-4">
+ <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
  {[
- { href: '/browse?type=single', label: 'Single-Wide', img: tileImage('single') },
- { href: '/browse?type=double', label: 'Double-Wide', img: tileImage('double') },
- { href: '/land-home-packages', label: 'Land-Home Packages', img: '/lifestyle-hillcountry.jpg' },
- { href: '/cities', label: 'Cities', img: '/pearl.jpg' },
+ { href: '/browse?type=single', label: 'Single-Wide', img: tileImage('single'), alt: 'Single-wide manufactured home' },
+ { href: '/browse?type=double', label: 'Double-Wide', img: tileImage('double'), alt: 'Double-wide manufactured home' },
+ { href: '/tiny-homes', label: 'Tiny Homes', img: tinyImage, alt: 'One-bedroom tiny home' },
+ { href: '/browse?max=200000', label: 'Homes up to $200,000', img: tileImage('double'), alt: 'Manufactured homes priced up to $200,000' },
+ { href: '/land-home-packages', label: 'Land-Home Packages', img: '/lifestyle-hillcountry.jpg', alt: 'Texas land and home package setting' },
+ { href: '/cities', label: 'Cities', img: '/pearl.jpg', alt: 'Manufactured home in Texas' },
  ].map((t) => (
  <li key={t.label}>
  <Link
  href={t.href}
  className="group relative flex aspect-[4/3] items-end overflow-hidden rounded-2xl no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
  >
- <Image src={t.img} alt="" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+ <Image src={t.img} alt={t.alt} fill sizes="(max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
  <span className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy/20 to-transparent" aria-hidden="true" />
  <span className="relative p-4 text-lg font-bold text-white">{t.label} →</span>
  </Link>
@@ -305,6 +309,7 @@ export default async function HomePage() {
  <nav aria-label="On this site" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
  <Link href="/how-pricing-works" className="text-navy">How pricing works</Link>
  <Link href="/whats-included-in-setup" className="text-navy">What&rsquo;s included in setup</Link>
+ <Link href="/tiny-homes" className="text-navy">Tiny homes</Link>
  <Link href="/blog" className="text-navy">Buyer&rsquo;s blog</Link>
  </nav>
  </div>

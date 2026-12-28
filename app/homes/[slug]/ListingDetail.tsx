@@ -220,7 +220,7 @@ export default function ListingDetail({
           {/* Spec grid */}
           <section className={card} aria-labelledby="specs-h">
             <h2 id="specs-h" className={h2}>Home details</h2>
-            <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 ['Beds', listing.beds],
                 ['Baths', listing.baths],
@@ -229,7 +229,7 @@ export default function ListingDetail({
                 ['Year', listing.year],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-xl bg-slate-50 p-4 text-center">
-                  <dd className="m-0 text-xl font-bold text-navy">{v}</dd>
+                  <dd className="m-0 whitespace-nowrap text-lg font-bold text-navy sm:text-xl">{v}</dd>
                   <dt className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-600">{k}</dt>
                 </div>
               ))}

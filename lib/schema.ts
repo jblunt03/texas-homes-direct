@@ -10,10 +10,14 @@ export function absUrl(path: string): string {
  return `${SITE_ORIGIN}${p}`
 }
 
-/** Full Organization + LocalBusiness node. Emit only on `/`. No address, geo, or sameAs. Hours match the existing site. */
+/**
+ * Full Organization + HomeAndConstructionBusiness node.
+ * Texas-wide areaServed only — no street address, ZIP, geo, or sameAs.
+ * Hours match the existing site.
+ */
 export function organizationNode() {
  return {
- '@type': ['Organization', 'LocalBusiness'],
+ '@type': ['Organization', 'HomeAndConstructionBusiness'],
  '@id': ORG_ID,
  name: 'Texas Mobile Home Co',
  url: `${SITE_ORIGIN}/`,
@@ -21,6 +25,7 @@ export function organizationNode() {
  description:
  'Texas Mobile Home Co sells new single-wide and double-wide manufactured homes and land-home packages, delivered anywhere in Texas.',
  telephone: '+1-830-381-1309',
+ priceRange: '$$',
  areaServed: { '@type': 'State', name: 'Texas' },
  contactPoint: [
  {
@@ -39,6 +44,16 @@ export function organizationNode() {
  closes: '20:00',
  },
  ],
+ }
+}
+
+export function websiteNode() {
+ return {
+ '@type': 'WebSite',
+ '@id': WEBSITE_ID,
+ url: `${SITE_ORIGIN}/`,
+ name: 'Texas Mobile Home Co',
+ publisher: { '@id': ORG_ID },
  }
 }
 

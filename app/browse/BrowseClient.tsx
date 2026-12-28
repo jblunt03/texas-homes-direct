@@ -30,8 +30,9 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'price-desc', label: 'Price: high to low' },
   { value: 'size-desc', label: 'Largest first' },
 ]
-// Same ceilings as the homepage search. Only those inside the inventory's price range are offered.
-const MAX_STEPS = [80000, 100000, 130000]
+// Same ceilings as the homepage search. $200,000 is always offered so every
+// current listing (all priced under that cap) can be browsed from one chip.
+const MAX_STEPS = [80000, 100000, 130000, 200000]
 const EAGER_CARDS = 4
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
@@ -70,32 +71,32 @@ type Controls = {
   maxOptions: number[]
 }
 
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
+function Row({ label, wrap, children }: { label: string; wrap?: boolean; children: React.ReactNode }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-2">
-      <span className="w-14 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</span>
-      <div className="flex gap-2 overflow-x-auto py-1">{children}</div>
+    <div role="group" aria-label={label} className={`flex gap-2 ${wrap ? 'flex-col items-stretch' : 'items-center'}`}>
+      <span className={`${wrap ? '' : 'w-14 shrink-0'} text-xs font-semibold uppercase tracking-wider text-slate-600`}>{label}</span>
+      <div className={`flex gap-2 py-1 ${wrap ? 'flex-wrap' : 'overflow-x-auto'}`}>{children}</div>
     </div>
   )
 }
 
-function ChipRows({ c }: { c: Controls }) {
+function ChipRows({ c, wrap = false }: { c: Controls; wrap?: boolean }) {
   return (
     <>
-      <Row label="Price">
+      <Row label="Price" wrap={wrap}>
         <Chip active={c.max === ''} onClick={() => c.setMax('')}>Any</Chip>
         {c.maxOptions.map((m) => (
           <Chip key={m} active={c.max === String(m)} onClick={() => c.setMax(String(m))}>
-            Under {shortMoney(m)}
+            {m === 200000 ? 'Up to $200K' : `Under ${shortMoney(m)}`}
           </Chip>
         ))}
       </Row>
-      <Row label="Beds">
+      <Row label="Beds" wrap={wrap}>
         {BEDS.map((b) => (
           <Chip key={b.value} active={c.beds === b.value} onClick={() => c.setBeds(b.value)}>{b.label}</Chip>
         ))}
       </Row>
-      <Row label="Type">
+      <Row label="Type" wrap={wrap}>
         {TYPES.map((t) => (
           <Chip key={t.value} active={c.type === t.value} onClick={() => c.setType(t.value)}>{t.label}</Chip>
         ))}
@@ -140,7 +141,10 @@ export default function BrowseClient({
   const prices = listings.map((l) => l.price).filter((p) => p > 0)
   const lo = Math.min(...prices)
   const hi = Math.max(...prices)
-  const maxOptions = useMemo(() => MAX_STEPS.filter((m) => m > lo && m < hi), [lo, hi])
+  const maxOptions = useMemo(
+    () => MAX_STEPS.filter((m) => m > lo && (m < hi || m === 200000)),
+    [lo, hi],
+  )
 
   const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
   const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
@@ -226,6 +230,9 @@ export default function BrowseClient({
             Every home on our lot is priced to give Texas families more for their money. Filter by type, walk through the
             specs, and call us when you find the one — we&rsquo;ll handle delivery and setup from there.
           </p>
+          <p className="mt-3 max-w-2xl text-sm font-semibold text-white/90 sm:text-base">
+            Current inventory is priced from {money(lo)} to {money(hi)}. Every listed home is under $200,000.
+          </p>
           <div className="mt-6">
             <PriceModeToggle placement="browse" />
           </div>
@@ -279,7 +286,7 @@ export default function BrowseClient({
               <button type="button" onClick={closeSheet} className={`h-10 rounded-full px-3 text-sm font-semibold text-navy ${ring}`}>Close</button>
             </div>
             <div className="flex flex-col gap-3 overflow-y-auto pb-4">
-              <ChipRows c={controls} />
+              <ChipRows c={controls} wrap />
               <SortSelect c={controls} id="sort-s" />
             </div>
             <div className="flex gap-3 border-t border-slate-200 pt-4">

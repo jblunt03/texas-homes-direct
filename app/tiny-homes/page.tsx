@@ -1,225 +1,197 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
-import ListingCard from '@/components/ListingCard'
+import GhlForm from '@/components/GhlForm'
+import JsonLd from '@/components/JsonLd'
+import PageHero from '@/components/ui/PageHero'
+import PageSection from '@/components/ui/PageSection'
+import CtaBand from '@/components/ui/CtaBand'
+import HomeCard from '@/components/ui/HomeCard'
+import Button from '@/components/ui/Button'
 import { fetchAllListings } from '@/lib/notion'
-import { isPromoActive } from '@/lib/promo'
 import { isTinyHome } from '@/lib/tinyHomes'
+import { SITE_ORIGIN } from '@/lib/launch'
+import { breadcrumb, faqPage, graph, orgRef } from '@/lib/schema'
 
-// Content limits for this page (see CLAUDE.md "Tiny homes"): call these
-// "tiny homes" or "homes" only — never "manufactured homes" or "HUD-code" —
-// and make no financing, setup, delivery or placement claims (several are
-// park models, and those can't be verified for every listing). No payment
-// amounts: no estimated-payment disclaimer is deployed.
+// Content limits for this page: call these "tiny homes" or "homes" only —
+// never "manufactured homes" or "HUD-code" — and make no financing, setup,
+// delivery or placement claims (several are park models). Cash price only.
 
 export const revalidate = 3000
 
-const SITE_URL = 'https://texasmobilehomeco.com'
-const PAGE_URL = `${SITE_URL}/tiny-homes`
-const TITLE = 'Tiny Homes for Sale in Texas'
+const PAGE_URL = `${SITE_ORIGIN}/tiny-homes`
+const TITLE = 'Tiny Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Browse one-bedroom tiny homes from Texas Mobile Home Co. Every listing shows its exact square footage, floor plan, and photos or a 3D tour where available.'
+  'Browse one-bedroom tiny homes from Texas Mobile Home Co. Every listing shows its exact square footage, floor plan, and photos or a 3D tour where available.'
 
 export const metadata: Metadata = {
- title: TITLE,
- description: DESCRIPTION,
- alternates: { canonical: PAGE_URL },
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    siteName: 'Texas Mobile Home Co',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 }
 
 const FAQ = [
- {
- q: 'What does Texas Mobile Home Co mean by a tiny home?',
- a: 'A tiny home is any home we offer with exactly one bedroom, including the ones listed as park models. Definitions of “tiny home” vary, so each listing shows its exact square footage instead of relying on the label.',
- },
- {
- q: 'How can I see a tiny home’s size and layout?',
- a: 'Open the home’s listing. It shows the square footage, the bedroom and bathroom count, and the floor plan.',
- },
- {
- q: 'Do your tiny homes have photos and 3D tours?',
- a: 'Each listing has a floor plan, and most also have photos. Where a home has a 3D tour, you’ll find it on that home’s listing page, so you can walk through it.',
- },
- {
- q: 'Are park models included on this page?',
- a: 'Yes. Every one-bedroom home we list appears here, including the homes described as park models.',
- },
- {
- q: 'How do I request a quote for a tiny home?',
- a: 'Call (830) 381-1309 or send a request through our contact form.',
- },
+  {
+    q: 'What does Texas Mobile Home Co mean by a tiny home?',
+    a: 'A tiny home is any home we offer with exactly one bedroom, including the ones listed as park models. Definitions of “tiny home” vary, so each listing shows its exact square footage instead of relying on the label.',
+  },
+  {
+    q: 'How can I see a tiny home’s size and layout?',
+    a: 'Open the home’s listing. It shows the square footage, the bedroom and bathroom count, and the floor plan.',
+  },
+  {
+    q: 'Do your tiny homes have photos and 3D tours?',
+    a: 'Each listing has a floor plan, and most also have photos. Where a home has a 3D tour, you’ll find it on that home’s listing page, so you can walk through it.',
+  },
+  {
+    q: 'Are park models included on this page?',
+    a: 'Yes. Every one-bedroom home we list appears here, including the homes described as park models.',
+  },
+  {
+    q: 'How do I request a quote for a tiny home?',
+    a: 'Call (830) 381-1309 or send a request through our contact form.',
+  },
 ]
 
 export default async function TinyHomesPage() {
- const all = await fetchAllListings()
- const homes = all
- .filter((l) => (l.status === 'Active' || l.status === 'Repo Deal') && isTinyHome(l))
- .sort((a, b) => a.sqft - b.sqft)
+  const all = await fetchAllListings()
+  const homes = all
+    .filter((l) => (l.status === 'Active' || l.status === 'Repo Deal') && isTinyHome(l))
+    .sort((a, b) => a.sqft - b.sqft)
 
- const minSqft = homes.length ? homes[0].sqft : 0
- const maxSqft = homes.length ? homes[homes.length - 1].sqft : 0
- const rangeLine =
- homes.length === 0
- ? null
- : minSqft === maxSqft
- ? `Our tiny homes are ${minSqft.toLocaleString()} square feet.`
- : `Our tiny homes range from ${minSqft.toLocaleString()} to ${maxSqft.toLocaleString()} square feet.`
+  const minSqft = homes.length ? homes[0].sqft : 0
+  const maxSqft = homes.length ? homes[homes.length - 1].sqft : 0
+  const rangeLine =
+    homes.length === 0
+      ? null
+      : minSqft === maxSqft
+        ? `Our tiny homes are ${minSqft.toLocaleString()} square feet.`
+        : `Our tiny homes range from ${minSqft.toLocaleString()} to ${maxSqft.toLocaleString()} square feet.`
 
- const breadcrumbJsonLd = {
- '@context': 'https://schema.org',
- '@type': 'BreadcrumbList',
- itemListElement: [
- { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
- { '@type': 'ListItem', position: 2, name: 'Browse', item: `${SITE_URL}/browse` },
- { '@type': 'ListItem', position: 3, name: 'Tiny Homes', item: PAGE_URL },
- ],
- }
+  const itemList = {
+    '@type': 'ItemList',
+    name: 'Tiny homes',
+    numberOfItems: homes.length,
+    itemListElement: homes.map((l, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: l.title,
+      url: `${SITE_ORIGIN}/homes/${l.slug}`,
+      ...(l.images[0] ? { image: `${SITE_ORIGIN}${l.images[0]}` } : {}),
+    })),
+  }
 
- const faqJsonLd = {
- '@context': 'https://schema.org',
- '@type': 'FAQPage',
- mainEntity: FAQ.map((item) => ({
- '@type': 'Question',
- name: item.q,
- acceptedAnswer: { '@type': 'Answer', text: item.a },
- })),
- }
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          orgRef(),
+          {
+            '@type': 'CollectionPage',
+            '@id': PAGE_URL,
+            url: PAGE_URL,
+            name: TITLE,
+            description: DESCRIPTION,
+            dateModified: '2026-12-10',
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['.bmh-faq-speakable'],
+            },
+            mainEntity: itemList,
+          },
+          faqPage(FAQ),
+          breadcrumb([
+            { name: 'Home', path: '/' },
+            { name: 'Browse', path: '/browse' },
+            { name: 'Tiny Homes', path: '/tiny-homes' },
+          ]),
+        ])}
+      />
 
- const webPageJsonLd = {
- '@context': 'https://schema.org',
- '@type': 'WebPage',
- '@id': PAGE_URL,
- url: PAGE_URL,
- name: TITLE,
- description: DESCRIPTION,
- dateModified: '2026-11-10',
- speakable: {
- '@type': 'SpeakableSpecification',
- cssSelector: ['.bmh-faq-speakable', '.bmh-explainer-lead'],
- },
- }
+      <PageHero
+        eyebrow="Tiny homes"
+        title="Tiny homes for sale in Texas"
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Browse', href: '/browse' },
+          { label: 'Tiny Homes' },
+        ]}
+        actions={
+          <>
+            <Button href="#get-info" size="lg">Get info</Button>
+            <Button href="/browse" variant="white" size="lg">Browse all homes</Button>
+          </>
+        }
+      >
+        <p>
+          At Texas Mobile Home Co, a tiny home is any home with one bedroom. Definitions of
+          &ldquo;tiny home&rdquo; vary, so we don&rsquo;t lean on the label: every listing below
+          shows its exact square footage and floor plan, so you can compare the real size of each
+          home before you reach out.
+        </p>
+        {rangeLine && <p>{rangeLine}</p>}
+      </PageHero>
 
- // Name, URL and image only — no offers, price or ratings.
- const itemListJsonLd = {
- '@context': 'https://schema.org',
- '@type': 'ItemList',
- name: 'Tiny homes',
- numberOfItems: homes.length,
- itemListElement: homes.map((l, i) => ({
- '@type': 'ListItem',
- position: i + 1,
- name: l.title,
- url: `${SITE_URL}/homes/${l.slug}`,
- ...(l.images[0] ? { image: `${SITE_URL}${l.images[0]}` } : {}),
- })),
- }
+      <PageSection>
+        {homes.length > 0 ? (
+          <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {homes.map((listing, i) => (
+              <li key={listing.id}>
+                <HomeCard listing={listing} cashOnly priority={i < 3} alt={`${listing.title} tiny home`} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="rounded-2xl border border-slate-200 bg-navy-50 p-8 text-center">
+            <p className="m-0 text-lg text-slate-600">We don&rsquo;t have any one-bedroom homes listed right now.</p>
+            <div className="mt-5">
+              <Button href="/browse" size="lg">Browse all homes</Button>
+            </div>
+          </div>
+        )}
+        <p className="mt-8 text-sm">
+          <Link href="/browse" className="font-semibold text-navy">See every home in inventory →</Link>
+          {' · '}
+          <Link href="/cities" className="font-semibold text-navy">Cities we serve →</Link>
+        </p>
+      </PageSection>
 
- return (
- <>
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
- <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
+      <PageSection tone="soft" width="prose">
+        <div className="bmh-faq-speakable">
+          <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Frequently asked questions</h2>
+          <div className="mt-5">
+            <FaqAccordion items={FAQ} defaultOpen={0} />
+          </div>
+        </div>
+      </PageSection>
 
- <div className="bmh-wide-inventory">
- {/* BREADCRUMBS */}
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--color-muted, #6b7280)' }}>
- <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
- <span aria-hidden="true">/</span>
- <Link href="/browse" style={{ color: 'inherit', textDecoration: 'none' }}>Browse</Link>
- <span aria-hidden="true">/</span>
- <span>Tiny Homes</span>
- </div>
- </nav>
+      <section id="get-info" aria-labelledby="tiny-form-heading" className="scroll-mt-28 bg-white py-12 sm:py-14">
+        <div className="mx-auto max-w-3xl px-5 lg:px-8">
+          <h2 id="tiny-form-heading" className="m-0 mb-6 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+            Ask about a tiny home
+          </h2>
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
+            <GhlForm />
+          </div>
+        </div>
+      </section>
 
- {/* PAGE HEADER */}
- <section className="bmh-page-header" style={{ background: 'var(--color-canvas)' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">Tiny homes</span>
- <h1>
- Tiny homes for sale
- <br />
- <em>in Texas.</em>
- </h1>
- <p className="bmh-lead bmh-explainer-lead">
- At Texas Mobile Home Co, a tiny home is any home with one bedroom. Definitions of &ldquo;tiny
- home&rdquo; vary, so we don&rsquo;t lean on the label: every listing below shows its exact
- square footage and floor plan, so you can compare the real size of each home before you
- reach out.
- </p>
- {rangeLine && (
- <p className="bmh-caption" style={{ marginTop: 12 }}>
- {rangeLine}
- </p>
- )}
- </div>
- </section>
-
- {/* GRID */}
- <section className="bmh-section" style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)' }}>
- <div className="bmh-container">
- {homes.length > 0 ? (
- <div className="bmh-inv-grid">
- {homes.map((listing, i) => (
- <ListingCard
- key={listing.id}
- listing={listing}
- promoActiveAtRender={isPromoActive()}
- showPayment={false}
- priority={i < 4}
- />
- ))}
- </div>
- ) : (
- <div style={{ textAlign: 'center', padding: '32px 0' }}>
- <p className="bmh-lead" style={{ marginBottom: 20 }}>
- We don&rsquo;t have any one-bedroom homes listed right now.
- </p>
- <Link href="/browse" className="bmh-btn bmh-btn-primary">
- Browse all homes →
- </Link>
- </div>
- )}
- </div>
- </section>
-
- {/* FAQ */}
- <section className="bmh-surface-card" style={{ padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose bmh-faq-speakable">
- <h2 className="bmh-city-h2">Frequently Asked Questions</h2>
- <div className="bmh-spacer-sm" />
- <FaqAccordion items={FAQ} defaultOpen={0} />
- </div>
- </div>
- </section>
-
- {/* CTA */}
- <section style={{ background: 'var(--color-canvas)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
- Found a tiny home you like?
- </h2>
- <div className="bmh-spacer-lg" />
- <div className="bmh-city-cta-row bmh-city-cta-row-center">
- <div className="bmh-city-cta-item">
- <Link href="/contact" className="bmh-btn bmh-btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
- Request a Quote →
- </Link>
- </div>
- <div className="bmh-city-cta-item bmh-city-cta-phone">
- <a href="tel:+18303811309" style={{ color: 'var(--color-primary)', fontWeight: 500, textDecoration: 'none', fontSize: 15 }}>
- Or call (830) 381-1309
- </a>
- </div>
- </div>
- <div className="bmh-spacer-lg" />
- <Link href="/browse" className="bmh-pill bmh-pill-static">
- Browse all homes →
- </Link>
- </div>
- </section>
- </div>
- </>
- )
+      <CtaBand heading="Found a tiny home you like?" getInfoHref="#get-info">
+        Call (830) 381-1309 or send a request and we&rsquo;ll answer your questions.
+      </CtaBand>
+    </>
+  )
 }

@@ -1090,7 +1090,7 @@ body.bmh-pay-open chat-widget {
 html[data-price-mode="payment"] .bmh-pm-cash { display: none; }
 html[data-price-mode="payment"] .bmh-pm-pay { display: flex; }
 html[data-price-mode="payment"] .bmh-pm-pay-block { display: block; }
-.bmh-price-figure { display: block; height: 1.2em; line-height: 1.2em; white-space: nowrap; }
+.bmh-price-figure { display: block; height: 1.2em; line-height: 1.2em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bmh-price .bmh-pay { flex-wrap: nowrap; }
 .bmh-price-request { font-family: var(--font-sans); font-size: 0.55em; font-weight: 600; letter-spacing: 0; color: var(--color-body-strong); vertical-align: middle; }
 .bmh-price-label {
@@ -1248,7 +1248,10 @@ body.bmh-lh-lightbox-open chat-widget { display: none !important; }
 }
 
 /* Room for the mobile sticky Call / Get info bar (components/Navbar.tsx). */
-@media (max-width: 639px) { body { padding-bottom: 64px; } }
+@media (max-width: 639px) {
+  html { scroll-padding-bottom: 88px; }
+  body { padding-bottom: 88px; }
+}
 
 /* Homepage deal band (components/DealNotice.tsx inside a red band). */
 .bmh-deal-notice { background: transparent; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 40px; }
@@ -1326,3 +1329,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .bmh-lh-panel.bmh-lh-price { margin-top: 0; }
 .bmh-lh-strip { border: 0; padding: 0; gap: 10px; }
 .bmh-lh-strip li { background: #f7f8fb; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 8px 16px; }
+
+/* GHL embed: keep the iframe inside the card on every viewport. */
+.bmh-ghl-form { width: 100%; max-width: 100%; overflow: hidden; }
+.bmh-ghl-form iframe { display: block; width: 100% !important; max-width: 100%; }
