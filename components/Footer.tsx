@@ -11,6 +11,7 @@ const linkCls =
 // Launch pages only (lib/launch.ts).
 const LEARN_LINKS = [
   { href: '/how-pricing-works', label: 'How pricing works' },
+  { href: '/calculator', label: 'Payment calculator' },
   { href: '/whats-included-in-setup', label: 'What’s included in setup' },
   { href: '/manufactured-vs-mobile-home', label: 'Manufactured vs. mobile home' },
   { href: '/blog', label: 'Blog & guides' },

@@ -35,6 +35,7 @@ payment.
 - Single wide manufactured and mobile homes
 - Double wide manufactured and mobile homes
 - Tiny homes (one-bedroom homes, including park models): https://texasmobilehomeco.com/tiny-homes
+- Payment and affordability calculator: https://texasmobilehomeco.com/calculator
 ` +
  LAND_HOME_LINE +
  `- Full site setup and installation

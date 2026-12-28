@@ -21,6 +21,7 @@ const PAGE_LASTMOD: Record<string, string> = {
  '/land-home-packages': '2026-12-28',
  '/land-home-packages-floresville-tx': '2026-12-28',
  '/how-pricing-works': '2026-12-28',
+ '/calculator': '2026-12-28',
  '/whats-included-in-setup': '2026-12-28',
  '/cities': '2026-12-10',
  '/blog': '2026-12-11',

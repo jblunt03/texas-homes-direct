@@ -218,7 +218,7 @@ export default function BrowseClient({
   const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
   const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
   const [baths, setBaths] = useState(BATHS.some((b) => b.value === initialBaths) ? initialBaths : '')
-  const [max, setMax] = useState(MAX_STEPS.map(String).includes(initialMax) ? initialMax : '')
+  const [max, setMax] = useState(/^\d+$/.test(initialMax) && Number(initialMax) > 0 ? initialMax : '')
   const [sqft, setSqft] = useState<SqftBucket>(SQFT_BUCKETS.some((b) => b.value === initialSqft) ? (initialSqft as SqftBucket) : '')
   const [mfr, setMfr] = useState(manufacturers.includes(initialMfr) ? initialMfr : '')
   const [sort, setSort] = useState<Sort>(SORTS.some((s) => s.value === initialSort) ? (initialSort as Sort) : 'featured')

@@ -1,8 +1,8 @@
 /**
  * Customize Home estimates and illustrative financing defaults.
  *
- * PLACEHOLDER NUMBERS — Justin should replace these with confirmed figures.
- * Every dollar amount here is an estimate, not a quoted price or lender offer.
+ * Delivery amounts below are Justin's confirmed Texas estimates by home type and distance.
+ * Other dollar amounts are illustrative defaults he can swap. None of these figures is a lender offer.
  */
 
 export type CustomizeOptionId = 'skirting' | 'ac' | 'steps'
@@ -69,66 +69,76 @@ export const CREDIT_TIERS: CreditTier[] = [
 
 export const DEFAULT_CREDIT_TIER: CreditTierId = 'good'
 
-/** Statewide baseline shown before a valid Texas ZIP is entered. */
-export const BASELINE_DELIVERY_ESTIMATE = 4500
+export type DeliveryHomeType = 'single' | 'double'
+
+export type DeliveryBand = 'near' | 'metro' | 'farther' | 'far'
 
 /**
- * Estimated delivery by Texas ZIP prefix (first 3 digits).
- * Placeholder regional amounts — Justin can swap these easily.
+ * Estimated delivery by Texas distance band and home type.
+ * Single-Wide / Tiny Home: $5,000–$8,000. Double-Wide: $9,000–$14,000.
+ * Justin can swap these bands and amounts.
  */
-export const DELIVERY_ESTIMATE_BY_ZIP_PREFIX: Record<string, { zone: string; amount: number }> = {
-  '733': { zone: 'Central Texas', amount: 4200 },
-  '750': { zone: 'Dallas–Fort Worth', amount: 4800 },
-  '751': { zone: 'Dallas–Fort Worth', amount: 4800 },
-  '752': { zone: 'Dallas–Fort Worth', amount: 4800 },
-  '753': { zone: 'Dallas–Fort Worth', amount: 4800 },
-  '754': { zone: 'Northeast Texas', amount: 5200 },
-  '755': { zone: 'Northeast Texas', amount: 5400 },
-  '756': { zone: 'East Texas', amount: 5400 },
-  '757': { zone: 'East Texas', amount: 5200 },
-  '758': { zone: 'East Texas', amount: 5000 },
-  '759': { zone: 'East Texas', amount: 5400 },
-  '760': { zone: 'North Central Texas', amount: 4600 },
-  '761': { zone: 'North Central Texas', amount: 4600 },
-  '762': { zone: 'North Central Texas', amount: 4800 },
-  '763': { zone: 'North Texas', amount: 5400 },
-  '764': { zone: 'North Central Texas', amount: 5000 },
-  '765': { zone: 'Central Texas', amount: 4400 },
-  '766': { zone: 'Central Texas', amount: 4600 },
-  '767': { zone: 'Central Texas', amount: 4400 },
-  '768': { zone: 'West Central Texas', amount: 5600 },
-  '769': { zone: 'West Central Texas', amount: 5800 },
-  '770': { zone: 'Houston', amount: 5000 },
-  '771': { zone: 'Houston', amount: 5000 },
-  '772': { zone: 'Houston', amount: 5000 },
-  '773': { zone: 'Houston', amount: 5000 },
-  '774': { zone: 'Houston', amount: 5000 },
-  '775': { zone: 'Houston', amount: 5200 },
-  '776': { zone: 'Southeast Texas', amount: 5400 },
-  '777': { zone: 'Southeast Texas', amount: 5400 },
-  '778': { zone: 'Brazos Valley', amount: 4600 },
-  '779': { zone: 'Gulf Coast', amount: 5000 },
-  '780': { zone: 'South Texas', amount: 4200 },
-  '781': { zone: 'South Texas', amount: 4000 },
-  '782': { zone: 'San Antonio', amount: 4000 },
-  '783': { zone: 'Coastal Bend', amount: 4800 },
-  '784': { zone: 'Coastal Bend', amount: 4800 },
-  '785': { zone: 'Rio Grande Valley', amount: 5200 },
-  '786': { zone: 'Central Texas', amount: 4200 },
-  '787': { zone: 'Austin', amount: 4200 },
-  '788': { zone: 'Southwest Texas', amount: 5000 },
-  '789': { zone: 'Central Texas', amount: 4400 },
-  '790': { zone: 'Panhandle', amount: 6800 },
-  '791': { zone: 'Panhandle', amount: 6800 },
-  '792': { zone: 'South Plains', amount: 6400 },
-  '793': { zone: 'South Plains', amount: 6400 },
-  '794': { zone: 'South Plains', amount: 6200 },
-  '795': { zone: 'West Texas', amount: 6200 },
-  '796': { zone: 'West Texas', amount: 6000 },
-  '797': { zone: 'West Texas', amount: 7000 },
-  '798': { zone: 'Far West Texas', amount: 7400 },
-  '799': { zone: 'El Paso', amount: 7600 },
-  '885': { zone: 'El Paso', amount: 7600 },
+export const DELIVERY_BY_BAND: Record<DeliveryBand, { zone: string; single: number; double: number }> = {
+  near: { zone: 'South/Central Texas', single: 5000, double: 9000 },
+  metro: { zone: 'Houston/DFW', single: 6500, double: 11000 },
+  farther: { zone: 'West/East Texas', single: 7200, double: 12500 },
+  far: { zone: 'El Paso/Panhandle', single: 8000, double: 14000 },
+}
+
+/** Texas ZIP prefix (first 3 digits) to distance band. */
+export const DELIVERY_BAND_BY_ZIP_PREFIX: Record<string, DeliveryBand> = {
+  '733': 'near',
+  '750': 'metro',
+  '751': 'metro',
+  '752': 'metro',
+  '753': 'metro',
+  '754': 'farther',
+  '755': 'farther',
+  '756': 'farther',
+  '757': 'farther',
+  '758': 'farther',
+  '759': 'farther',
+  '760': 'metro',
+  '761': 'metro',
+  '762': 'metro',
+  '763': 'farther',
+  '764': 'farther',
+  '765': 'near',
+  '766': 'near',
+  '767': 'near',
+  '768': 'farther',
+  '769': 'farther',
+  '770': 'metro',
+  '771': 'metro',
+  '772': 'metro',
+  '773': 'metro',
+  '774': 'metro',
+  '775': 'metro',
+  '776': 'farther',
+  '777': 'farther',
+  '778': 'near',
+  '779': 'farther',
+  '780': 'near',
+  '781': 'near',
+  '782': 'near',
+  '783': 'farther',
+  '784': 'farther',
+  '785': 'farther',
+  '786': 'near',
+  '787': 'near',
+  '788': 'near',
+  '789': 'near',
+  '790': 'far',
+  '791': 'far',
+  '792': 'farther',
+  '793': 'farther',
+  '794': 'farther',
+  '795': 'farther',
+  '796': 'farther',
+  '797': 'farther',
+  '798': 'farther',
+  '799': 'far',
+  '885': 'far',
 }
 
 /** Illustrative monthly insurance estimate. Justin can swap this. */
@@ -170,14 +180,17 @@ export function isTexasZip(zip: string): boolean {
 export type DeliveryEstimate = {
   amount: number
   zone: string
-  source: 'baseline' | 'zip'
+  zip: string
 }
 
-export function deliveryEstimate(zip: string): DeliveryEstimate {
-  if (isTexasZip(zip)) {
-    const prefix = zip.slice(0, 3)
-    const row = DELIVERY_ESTIMATE_BY_ZIP_PREFIX[prefix]
-    if (row) return { amount: row.amount, zone: row.zone, source: 'zip' }
-  }
-  return { amount: BASELINE_DELIVERY_ESTIMATE, zone: 'Texas baseline', source: 'baseline' }
+/** Returns a delivery estimate only after a valid 5-digit Texas ZIP is entered. */
+export function deliveryEstimate(zip: string, homeType: DeliveryHomeType): DeliveryEstimate | null {
+  if (!isTexasZip(zip)) return null
+  const band = DELIVERY_BAND_BY_ZIP_PREFIX[zip.slice(0, 3)] ?? 'farther'
+  const row = DELIVERY_BY_BAND[band]
+  return { amount: homeType === 'double' ? row.double : row.single, zone: row.zone, zip }
+}
+
+export function deliveryHomeType(listing: { wideType?: string | null }): DeliveryHomeType {
+  return listing.wideType === 'Double Wide' ? 'double' : 'single'
 }

@@ -11,8 +11,10 @@ import {
   SITE_IMPROVEMENTS_NOTE,
   creditTier,
   deliveryEstimate,
+  isTexasZip,
   type CreditTierId,
   type CustomizeOptionId,
+  type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
 
@@ -51,15 +53,17 @@ const LAND_LABEL: Record<LandStatus, string> = {
   package: 'Need a land-home package',
 }
 
-export function quoteText(homeName: string, price: number, quote: QuoteState): string {
+export function quoteText(homeName: string, price: number, quote: QuoteState, homeType: DeliveryHomeType): string {
   const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
-  const delivery = deliveryEstimate(quote.countyZip)
+  const delivery = deliveryEstimate(quote.countyZip, homeType)
   const extras = selected.reduce((sum, o) => sum + o.defaultAmount, 0)
-  const total = price + delivery.amount + extras
+  const total = price + (delivery?.amount ?? 0) + extras
   const lines = [
     `Home: ${homeName}`,
     `Home base price: ${formatStartingAt(price)}`,
-    `Estimated delivery: ${formatCash(delivery.amount)} (${delivery.zone}, estimate)`,
+    delivery
+      ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)} (${delivery.zone}, estimate)`
+      : 'Estimated delivery: Enter Texas ZIP',
     `Optional add-ons: ${selected.length ? selected.map((o) => `${o.label} ${formatCash(o.defaultAmount)}`).join(', ') : 'None selected'}`,
     `Estimated total: ${formatCash(total)}`,
     SITE_IMPROVEMENTS_NOTE,
@@ -81,16 +85,18 @@ export function quoteText(homeName: string, price: number, quote: QuoteState): s
 export default function QuoteSummary({
   homeName,
   price,
+  homeType,
   quote,
   onChange,
 }: {
   homeName: string
   price: number
+  homeType: DeliveryHomeType
   quote: QuoteState
   onChange: (next: QuoteState) => void
 }) {
   const [copied, setCopied] = useState(false)
-  const summary = useMemo(() => quoteText(homeName, price, quote), [homeName, price, quote])
+  const summary = useMemo(() => quoteText(homeName, price, quote, homeType), [homeName, price, quote, homeType])
 
   async function copySummary() {
     try {
@@ -159,8 +165,11 @@ export default function QuoteSummary({
             value={quote.countyZip}
             onChange={(e) => onChange({ ...quote, countyZip: e.target.value.replace(/\D/g, '').slice(0, 5) })}
             className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-navy"
-            placeholder="5-digit ZIP"
+            placeholder="Enter Texas ZIP"
           />
+          {quote.countyZip.length === 5 && !isTexasZip(quote.countyZip) ? (
+            <p className="mb-0 mt-1 text-xs text-slate-600">Enter Texas ZIP</p>
+          ) : null}
         </div>
         <div>
           <label htmlFor="quote-land" className="mb-1 block text-sm font-semibold text-navy">

@@ -20,6 +20,7 @@ import {
   optionTotal,
   type CreditTierId,
   type CustomizeOptionId,
+  type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
 import { EMPTY_OPTIONS, type PayMode, type QuoteState } from '@/components/QuoteSummary'
@@ -33,12 +34,14 @@ function moneyMo(n: number) {
 export default function CustomizeHome({
   homeName,
   price,
+  homeType,
   open,
   onClose,
   onQuote,
 }: {
   homeName: string
   price: number
+  homeType: DeliveryHomeType
   open: boolean
   onClose: () => void
   onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'creditTier' | 'options' | 'countyZip'>) => void
@@ -64,9 +67,9 @@ export default function CustomizeHome({
     }
   }, [open, onClose])
 
-  const delivery = deliveryEstimate(zip)
+  const delivery = deliveryEstimate(zip, homeType)
   const extras = optionTotal(options)
-  const estimatedTotal = price + delivery.amount + extras
+  const estimatedTotal = price + (delivery?.amount ?? 0) + extras
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const financed = Math.max(0, estimatedTotal - downPayment)
   const tier = creditTier(tierId)
@@ -78,13 +81,9 @@ export default function CustomizeHome({
 
   const zipReady = zip.length === 5
   const texasZip = isTexasZip(zip)
-  const zipMessage = !zip
-    ? `Baseline Texas delivery estimate: ${formatCash(delivery.amount)}. Enter a 5-digit Texas ZIP to update the regional estimate.`
-    : !zipReady
-      ? 'ZIP codes are 5 digits. The baseline Texas delivery estimate stays in place until a full ZIP is entered.'
-      : texasZip
-        ? `ZIP ${zip} is in Texas (${delivery.zone}). Estimated delivery: ${formatCash(delivery.amount)}.`
-        : `ZIP ${zip} is outside Texas. Showing the baseline Texas delivery estimate of ${formatCash(delivery.amount)}.`
+  const zipMessage = !zip || !zipReady || !texasZip
+    ? 'Enter Texas ZIP'
+    : `ZIP ${zip} is in Texas (${delivery?.zone}). Estimated delivery is shown as its own line below.`
 
   if (!open) return null
 
@@ -219,7 +218,7 @@ export default function CustomizeHome({
               value={zip}
               onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
               className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy"
-              placeholder="5-digit Texas ZIP"
+              placeholder="Enter Texas ZIP"
             />
             <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p>
           </div>
@@ -250,8 +249,8 @@ export default function CustomizeHome({
                 <dd className="m-0">{formatStartingAt(price)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt>+ Estimated delivery{delivery.source === 'zip' ? ` (${delivery.zone})` : ' (Texas baseline)'}</dt>
-                <dd className="m-0">{formatCash(delivery.amount)}</dd>
+                <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
+                <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
               </div>
               {selectedAddons.map((opt) => (
                 <div key={opt.id} className="flex justify-between gap-3">

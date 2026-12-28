@@ -14,6 +14,7 @@ export const LAUNCH_PAGES = [
  '/land-home-packages',
  '/land-home-packages-floresville-tx',
  '/how-pricing-works',
+ '/calculator',
  '/whats-included-in-setup',
  '/cities',
  '/blog',

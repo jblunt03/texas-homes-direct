@@ -20,6 +20,7 @@ import Button from '@/components/ui/Button'
 import DealNotice from '@/components/DealNotice'
 import CustomizeHome from '@/components/CustomizeHome'
 import QuoteSummary, { DEFAULT_QUOTE, type QuoteState } from '@/components/QuoteSummary'
+import { deliveryHomeType } from '@/lib/customizeConfig'
 
 // Loaded only while listing videos aren't archived (lib/archived.json
 // "videos"); with the flag set the panel and its reserved space don't render.
@@ -397,7 +398,7 @@ export default function ListingDetail({
           <div className={card}>
             <h2 id="get-info-h" className="m-0 text-2xl font-bold text-navy">Ask about this home</h2>
             <p className="mb-6 mt-1 text-sm text-slate-600">No obligation — we&rsquo;ll answer every question.</p>
-            <QuoteSummary homeName={listing.title} price={listing.price} quote={quote} onChange={setQuote} />
+            <QuoteSummary homeName={listing.title} price={listing.price} homeType={deliveryHomeType(listing)} quote={quote} onChange={setQuote} />
             <GhlForm />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
@@ -461,6 +462,7 @@ export default function ListingDetail({
       <CustomizeHome
         homeName={listing.title}
         price={listing.price}
+        homeType={deliveryHomeType(listing)}
         open={customizeOpen}
         onClose={() => setCustomizeOpen(false)}
         onQuote={(next) => setQuote((prev) => ({ ...prev, ...next }))}
