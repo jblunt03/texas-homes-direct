@@ -34,7 +34,7 @@ import {
 const PRICE_MIN = 45000
 const PRICE_MAX = 170000
 const PRICE_DEFAULT = 95000
-const TERM_YEARS = 20
+const TERM_YEARS = 25
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
 function moneyMo(n: number) {
@@ -224,7 +224,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </dl>
               <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
               <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative {TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), credit class {tier.label}.
+                Illustrative {TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), 9% APR.
               </p>
             </div>
 

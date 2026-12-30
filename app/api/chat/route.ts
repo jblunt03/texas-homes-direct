@@ -29,7 +29,7 @@ VOICE:
 INVENTORY KNOWLEDGE:
 - Single wides: $48k-$80k, 900-1300 sqft
 - Double wides: $85k-$145k, 1300-2100 sqft
-- Typical financing: 8-10% rate, 10-20% down, 15-23 year terms
+- Our payment estimates use a 25-year term. A lender sets the actual rate, down payment, and term.
 - HUD certification required for most financing
 
 TEXAS MARKET CONTEXT:

@@ -37,7 +37,7 @@ export const EMPTY_OPTIONS: Record<CustomizeOptionId, boolean> = {
 export const DEFAULT_QUOTE: QuoteState = {
   payMode: 'cash',
   downPaymentPct: DEFAULT_DOWN_PAYMENT_PCT,
-  termYears: 20,
+  termYears: 25,
   creditTier: DEFAULT_CREDIT_TIER,
   options: { ...EMPTY_OPTIONS },
   countyZip: '',
@@ -64,7 +64,7 @@ export function quoteText(homeName: string, price: number, quote: QuoteState, ho
     const tier = creditTier(quote.creditTier)
     lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (if qualified)' : ''}`)
     lines.push(`Credit class: ${tier.label}`)
-    lines.push(`Term: ${quote.termYears} years`)
+    lines.push('Term: 25 years')
   }
   lines.push(
     delivery

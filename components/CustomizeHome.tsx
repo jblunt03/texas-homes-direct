@@ -254,7 +254,7 @@ export default function CustomizeHome({
               </dl>
               <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
               <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative {termYears}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), credit class {tier.label}. APR {tier.illustrativeApr}%.
+                Illustrative 25-year term, {downPaymentPct}% down ({formatCash(downPayment)}), 9% APR.
               </p>
             </div>
             )}
