@@ -14,10 +14,10 @@ export function isDeliveryOrSetup(item: string): boolean {
   return CASH_EXCLUDED_RE.test(item)
 }
 
-export const INCLUDED_HEADING = {
-  cash: 'Included in the cash price',
-  payment: 'Included in the estimated monthly payment',
-} as const
+export const INCLUDED_HEADING = 'Included in the price'
 
 /** Shown under the included list in both price modes. */
 export const CASH_DELIVERY_NOTE = 'Delivery and setup are quoted separately and are not included in the listed monthly estimate.'
+
+/** Tiny homes are cash-only, so this note does not mention a monthly estimate. */
+export const CASH_ONLY_DELIVERY_NOTE = 'Delivery and setup are quoted separately.'

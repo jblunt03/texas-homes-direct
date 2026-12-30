@@ -15,7 +15,7 @@ import { escapeHtml } from '@/lib/flaggedCopy'
 export const BATCH4_MODIFIED = '2026-11-28'
 
 const CREDIT_DOWN =
- 'Buyers with 680+ credit may qualify for 0 down; in the mid-500s, the down payment is about 5%.'
+ 'Down payments for our homes are 0–5% down. 0% down is available with 680+ credit.'
 const LAND_COLLATERAL = 'Land you already own can stand in for a down payment.'
 const ANALYSIS =
  'A quote is free and comes with no obligation. Call (830) 381-1309 or send a request through the contact form to talk through financing.'

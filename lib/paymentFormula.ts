@@ -4,6 +4,10 @@
  * existing monthly insurance and tax-escrow estimates. Delivery and add-ons
  * are not in the listing payment. The calculator adds them only after the
  * buyer enters a ZIP or turns an add-on on.
+ *
+ * Down payment choices for the calculator and Customize Home live here.
+ * Listing estimates keep the 5% default and do not change when a visitor
+ * picks another option on those tools.
  */
 
 export const PAYMENT_DOWN_PAYMENT_PCT = 5
@@ -11,6 +15,16 @@ export const PAYMENT_TERM_YEARS = 25
 export const PAYMENT_APR = 9
 export const PAYMENT_INSURANCE_MONTHLY = 95
 export const PAYMENT_TAX_ESCROW_MONTHLY = 140
+export const PAYMENT_ZERO_DOWN_CREDIT = 680
+
+export const DOWN_PAYMENT_OPTIONS = [
+  { pct: 0, label: '0% down (680+ credit)' },
+  { pct: 5, label: '5% down', badge: 'default' },
+  { pct: 10, label: '10% down' },
+  { pct: 20, label: '20% down' },
+] as const
+
+export type DownPaymentPct = (typeof DOWN_PAYMENT_OPTIONS)[number]['pct']
 
 export function amortizedPayment(principal: number, apr: number, years: number): number {
   if (principal <= 0) return 0
@@ -35,5 +49,5 @@ export function estimatedMonthlyPayment(
 }
 
 export function paymentAssumptionText(): string {
-  return `This estimate assumes ${PAYMENT_DOWN_PAYMENT_PCT}% down, a ${PAYMENT_TERM_YEARS}-year term, and a ${PAYMENT_APR}% APR. It includes about $${PAYMENT_INSURANCE_MONTHLY} a month for insurance and about $${PAYMENT_TAX_ESCROW_MONTHLY} a month for tax escrow. Delivery and setup are not in the listing payment. They are quoted separately and are not included in the listed monthly estimate.`
+  return `This estimate assumes ${PAYMENT_DOWN_PAYMENT_PCT}% down, a ${PAYMENT_TERM_YEARS}-year term, and a ${PAYMENT_APR}% APR. 0% down is available with ${PAYMENT_ZERO_DOWN_CREDIT}+ credit. It includes about $${PAYMENT_INSURANCE_MONTHLY} a month for insurance and about $${PAYMENT_TAX_ESCROW_MONTHLY} a month for tax escrow. Delivery and setup are quoted separately and are not included in the listed monthly estimate.`
 }

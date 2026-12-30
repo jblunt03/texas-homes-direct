@@ -82,7 +82,7 @@ export default function AboutPage() {
       <PageSection tone="soft" width="prose">
         <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">How buying works</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 text-base leading-relaxed text-slate-600">
-          <li>Pick a floor plan on <Link href="/browse" className="font-semibold text-navy">browse</Link>.</li>
+          <li>Pick a floor plan from <Link href="/browse" className="font-semibold text-navy">browse our homes</Link>.</li>
           <li>Tell us the property address so delivery can be quoted for that site.</li>
           <li>Utility hookups are estimated by phone, then bid after a contractor visits the land. You approve that bid before it is final.</li>
           <li>Call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a> or use the <Link href="/contact" className="font-semibold text-navy">contact form</Link> to talk through the home, the land, and financing.</li>

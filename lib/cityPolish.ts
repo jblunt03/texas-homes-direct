@@ -22,7 +22,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "From choosing a home to delivery around Austin",
-        body: "Most Austin-area purchases start with the home. Compare single wide and double wide floor plans on [browse](/browse), and look at [tiny homes](/tiny-homes) if one bedroom is enough. If you are weighing one section against two, [single-wide vs. double-wide manufactured homes in Texas](/blog/single-wide-vs-double-wide-texas) walks through the tradeoffs. If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. Before delivery, confirm the route to the site: a double wide travels as two sections, so the driveway or county road needs room for the transport and the setup crew. Low branches, narrow gates, creek crossings and soft ground after rain can all affect access. Send photos of the entrance with the address, and we will confirm the delivery plan. Once the home is set, the crew handles blocking, anchoring, skirting and utility connections, and [what's included in setup](/whats-included-in-setup) lists each item.",
+        body: "Most Austin-area purchases start with the home. Compare single wide and double wide floor plans when you [browse our homes](/browse), and look at [tiny homes](/tiny-homes) if one bedroom is enough. If you are weighing one section against two, [single-wide vs. double-wide manufactured homes in Texas](/blog/single-wide-vs-double-wide-texas) walks through the tradeoffs. If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. Before delivery, confirm the route to the site: a double wide travels as two sections, so the driveway or county road needs room for the transport and the setup crew. Low branches, narrow gates, creek crossings and soft ground after rain can all affect access. Send photos of the entrance with the address, and we will confirm the delivery plan. Once the home is set, the crew handles blocking, anchoring, skirting and utility connections, and [what's included in setup](/whats-included-in-setup) lists each item.",
       },
     ],
     faq: [
@@ -57,7 +57,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Planning delivery to acreage around Dallas",
-        body: "North Texas acreage often sits at the end of a county road, so delivery access is worth checking early. Look at the road surface, the width of the gate or entrance, culverts, low power lines and trees along the route. A double wide arrives in two sections, and each section needs room to reach the pad and be set. If the ground is soft after heavy rain, delivery may need to wait until the site can carry the transport. Send us the address and a few photos of the entrance, and we will confirm the plan for that property. Delivery is priced per mile and quoted separately from the home's cash price; [how delivery is priced in Texas](/blog/how-manufactured-home-delivery-is-priced-in-texas) explains what goes into that quote. To compare homes first, start on [browse](/browse) or see [tiny homes](/tiny-homes) for one-bedroom options. If you still need land, see [land and home packages](/land-home-packages).",
+        body: "North Texas acreage often sits at the end of a county road, so delivery access is worth checking early. Look at the road surface, the width of the gate or entrance, culverts, low power lines and trees along the route. A double wide arrives in two sections, and each section needs room to reach the pad and be set. If the ground is soft after heavy rain, delivery may need to wait until the site can carry the transport. Send us the address and a few photos of the entrance, and we will confirm the plan for that property. Delivery is priced per mile and quoted separately from the home's cash price; [how delivery is priced in Texas](/blog/how-manufactured-home-delivery-is-priced-in-texas) explains what goes into that quote. To compare homes first, start with [browse our homes](/browse) or see [tiny homes](/tiny-homes) for one-bedroom options. If you still need land, see [land and home packages](/land-home-packages).",
       },
     ],
     faq: [
@@ -92,7 +92,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Single wide or double wide on land around San Antonio",
-        body: "The right size depends on the household and the land. A single wide is one section, which can suit a smaller tract or a tighter budget. A double wide arrives in two sections that are joined on site, and it gives a larger family more bedrooms and living space. Around San Antonio, a rural tract in Medina, Atascosa or Wilson County often has room for either, while a smaller property may fit a single wide more easily. Compare current floor plans on [browse](/browse), see [tiny homes](/tiny-homes) for one-bedroom homes, and read [single-wide vs. double-wide manufactured homes in Texas](/blog/single-wide-vs-double-wide-texas) for a side-by-side look. If you are buying land and a home together, [land and home packages](/land-home-packages) shows current options. Before delivery, check that the entrance and the route to the pad can take the transport, and send us photos with the address so we can confirm the plan.",
+        body: "The right size depends on the household and the land. A single wide is one section, which can suit a smaller tract or a tighter budget. A double wide arrives in two sections that are joined on site, and it gives a larger family more bedrooms and living space. Around San Antonio, a rural tract in Medina, Atascosa or Wilson County often has room for either, while a smaller property may fit a single wide more easily. Compare current floor plans when you [browse our homes](/browse), see [tiny homes](/tiny-homes) for one-bedroom homes, and read [single-wide vs. double-wide manufactured homes in Texas](/blog/single-wide-vs-double-wide-texas) for a side-by-side look. If you are buying land and a home together, [land and home packages](/land-home-packages) shows current options. Before delivery, check that the entrance and the route to the pad can take the transport, and send us photos with the address so we can confirm the plan.",
       },
     ],
     faq: [
@@ -110,7 +110,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         q: "Should I choose a single wide or a double wide for land near San Antonio?",
-        a: "It depends on your household and the property. A single wide is one section and can fit a smaller tract or budget. A double wide comes in two sections joined on site and offers more space. Compare floor plans on our browse page, and we can go over which fits your land.",
+        a: "It depends on your household and the property. A single wide is one section and can fit a smaller tract or budget. A double wide comes in two sections joined on site and offers more space. Browse our homes to compare floor plans, and we can go over which fits your land.",
       },
     ],
   },
@@ -127,7 +127,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Timing and access for delivery around Houston",
-        body: "Gulf Coast weather affects delivery timing. Heavy rain can leave rural roads and homesites soft, and a transport needs firm ground to reach the pad, so a delivery date can move when the site is wet. Plan the route as well: check the driveway or county road, gate width, culverts, low lines and trees. If the property is in a mapped floodplain, settle the county's elevation requirements before the pad is built, because changing the pad later costs time. [How long delivery and setup take in Texas](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas) explains the steps from order to move-in. To compare homes, start on [browse](/browse), or see [tiny homes](/tiny-homes) for one-bedroom options. If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. Send us the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "Gulf Coast weather affects delivery timing. Heavy rain can leave rural roads and homesites soft, and a transport needs firm ground to reach the pad, so a delivery date can move when the site is wet. Plan the route as well: check the driveway or county road, gate width, culverts, low lines and trees. If the property is in a mapped floodplain, settle the county's elevation requirements before the pad is built, because changing the pad later costs time. [How long delivery and setup take in Texas](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas) explains the steps from order to move-in. To compare homes, start with [browse our homes](/browse), or see [tiny homes](/tiny-homes) for one-bedroom options. If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. Send us the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
@@ -162,7 +162,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Buying a manufactured home near New Braunfels, step by step",
-        body: "Start with the household. Count the bedrooms you need, then compare floor plans on [browse](/browse), from compact single-section homes to four-bedroom double wides. If one bedroom is enough, see [tiny homes](/tiny-homes). Next, look at the land. If you already own a tract or are buying one, check the county, any deed restrictions, water, septic and electric, and the route in for delivery. [What to check on Texas land before a manufactured home](/blog/what-to-check-on-texas-land-before-a-manufactured-home) has the full checklist, and [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas) explains the licensed-installer rule. If you need land and a home together, see [land and home packages](/land-home-packages). Hill Country tracts north and west of town can be sloped or rocky, so a site visit matters before anyone quotes the pad and utility work. Send us the address and photos of the entrance, and we will confirm delivery and setup for that property. Then review [how pricing works](/how-pricing-works) so you know what the cash price covers and what is quoted separately.",
+        body: "Start with the household. Count the bedrooms you need, then compare floor plans when you [browse our homes](/browse), from compact single-section homes to four-bedroom double wides. If one bedroom is enough, see [tiny homes](/tiny-homes). Next, look at the land. If you already own a tract or are buying one, check the county, any deed restrictions, water, septic and electric, and the route in for delivery. [What to check on Texas land before a manufactured home](/blog/what-to-check-on-texas-land-before-a-manufactured-home) has the full checklist, and [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas) explains the licensed-installer rule. If you need land and a home together, see [land and home packages](/land-home-packages). Hill Country tracts north and west of town can be sloped or rocky, so a site visit matters before anyone quotes the pad and utility work. Send us the address and photos of the entrance, and we will confirm delivery and setup for that property. Then review [how pricing works](/how-pricing-works) so you know what the cash price covers and what is quoted separately.",
       },
     ],
     faq: [
@@ -197,7 +197,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for an El Paso County site",
-        body: "Compare single wide and double wide floor plans on [browse](/browse). If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. A double wide travels as two sections, so the driveway or road needs room for the transport. Send photos of the entrance with the address, and we will confirm the delivery plan. See [how pricing works](/how-pricing-works) for what the cash price covers.",
+        body: "Compare single wide and double wide floor plans when you [browse our homes](/browse). If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. A double wide travels as two sections, so the driveway or road needs room for the transport. Send photos of the entrance with the address, and we will confirm the delivery plan. See [how pricing works](/how-pricing-works) for what the cash price covers.",
       },
     ],
     faq: [
@@ -232,7 +232,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "From a floor plan to delivery near Lubbock",
-        body: "Use [browse](/browse) to compare homes. The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) explains what changes besides price. If the land is not settled yet, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm access for the transport.",
+        body: "[Browse our homes](/browse) to compare floor plans. The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) explains what changes besides price. If the land is not settled yet, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm access for the transport.",
       },
     ],
     faq: [
@@ -267,7 +267,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for a Nueces County site",
-        body: "Compare floor plans on [browse](/browse). If you are weighing one section against two, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "[Browse our homes](/browse) to compare floor plans. If you are weighing one section against two, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
@@ -302,7 +302,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for an Amarillo-area site",
-        body: "Compare homes on [browse](/browse). If one section or two is still an open question, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm the delivery plan.",
+        body: "[Browse our homes](/browse) to compare current homes. If one section or two is still an open question, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm the delivery plan.",
       },
     ],
     faq: [
@@ -337,7 +337,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for a McAllen-area site",
-        body: "Compare floor plans on [browse](/browse). See [how pricing works](/how-pricing-works) for what the cash price covers. If you still need land, [land and home packages](/land-home-packages) shows current packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "[Browse our homes](/browse) to compare floor plans. See [how pricing works](/how-pricing-works) for what the cash price covers. If you still need land, [land and home packages](/land-home-packages) shows current packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
@@ -372,7 +372,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for a Webb County site",
-        body: "Compare homes on [browse](/browse). If you still need land, see [land and home packages](/land-home-packages). A double wide needs room on the road and the driveway for two sections. Send the address and photos of the entrance so we can confirm access.",
+        body: "[Browse our homes](/browse) to compare current homes. If you still need land, see [land and home packages](/land-home-packages). A double wide needs room on the road and the driveway for two sections. Send the address and photos of the entrance so we can confirm access.",
       },
     ],
     faq: [
@@ -407,7 +407,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for a McLennan County site",
-        body: "Compare floor plans on [browse](/browse). The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) covers the tradeoffs. If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "[Browse our homes](/browse) to compare floor plans. The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) covers the tradeoffs. If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
@@ -442,7 +442,7 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       },
       {
         heading: "Choosing a home for a Fort Worth-area site",
-        body: "Compare homes on [browse](/browse). If you still need land, see [land and home packages](/land-home-packages). [Dallas](/mobile-homes-dallas-tx) is the nearby live city page if you are also looking east. Send the address and photos of the entrance so we can confirm the delivery plan.",
+        body: "[Browse our homes](/browse) to compare current homes. If you still need land, see [land and home packages](/land-home-packages). If you are also looking east, see homes in [Dallas](/mobile-homes-dallas-tx). Send the address and photos of the entrance so we can confirm the delivery plan.",
       },
     ],
     faq: [

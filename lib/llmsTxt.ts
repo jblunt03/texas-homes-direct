@@ -29,6 +29,7 @@ delivery is added after a Texas ZIP is entered. Setup is quoted separately.
 - Factory-direct pricing with no dealership markup
 - Delivery and setup quoted separately for cash buyers, and are not included in the listed monthly estimate
 - Financing options available through lending partners
+- Down payments for our homes are 0–5% down; 0% down is available with 680+ credit
 - Serving all of Texas
 
 ## Key Offerings

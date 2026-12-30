@@ -153,11 +153,11 @@ export default function CustomizeHome({
                     type="button"
                     aria-pressed={downPaymentPct === opt.pct}
                     onClick={() => setDownPaymentPct(opt.pct)}
-                    className={`inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
+                    className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm font-semibold leading-snug sm:px-4 ${ring} ${
                       downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
                     }`}
                   >
-                    {opt.pct === 0 ? '0% if qualified' : opt.label}
+                    {opt.label}
                     {'badge' in opt && opt.badge ? (
                       <span className={`rounded-full px-2 py-0.5 text-[11px] uppercase tracking-wide ${downPaymentPct === opt.pct ? 'bg-white/20' : 'bg-navy-50 text-navy'}`}>
                         {opt.badge}
@@ -216,7 +216,10 @@ export default function CustomizeHome({
                   <dd className="m-0">{formatCash(estimatedTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-sm text-slate-600">{SETUP_SEPARATE_NOTE}</p>
+              <p className="mb-0 mt-3 text-sm text-slate-600">
+                <strong className="font-semibold text-navy">Site improvements not included.</strong>{' '}
+                {SETUP_SEPARATE_NOTE}
+              </p>
             </div>
 
             {tab === 'financing' && (

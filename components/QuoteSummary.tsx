@@ -57,7 +57,7 @@ export function quoteText(homeName: string, price: number, quote: QuoteState, ho
     `Payment mode: ${quote.payMode === 'cash' ? 'Cash' : 'Financing'}`,
   ]
   if (quote.payMode === 'financing') {
-    lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (if qualified)' : ''}`)
+    lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (680+ credit)' : ''}`)
     lines.push(`Term: ${PAYMENT_TERM_YEARS} years`)
   }
   lines.push(

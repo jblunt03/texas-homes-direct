@@ -140,11 +140,11 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                     type="button"
                     aria-pressed={downPaymentPct === opt.pct}
                     onClick={() => setDownPaymentPct(opt.pct)}
-                    className={`h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
+                    className={`inline-flex min-h-11 max-w-full items-center rounded-full px-3 py-2 text-left text-sm font-semibold leading-snug sm:px-4 ${ring} ${
                       downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
                     }`}
                   >
-                    {opt.pct === 0 ? '0% if qualified' : opt.label}
+                    {opt.label}
                   </button>
                 ))}
               </div>
@@ -200,7 +200,10 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                   <dd className="m-0">{formatCash(estimatedTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-sm text-slate-600">{SETUP_SEPARATE_NOTE}</p>
+              <p className="mb-0 mt-3 text-sm text-slate-600">
+                <strong className="font-semibold text-navy">Site improvements not included.</strong>{' '}
+                {SETUP_SEPARATE_NOTE}
+              </p>
             </div>
 
             <div className="rounded-2xl bg-navy-50 p-5">

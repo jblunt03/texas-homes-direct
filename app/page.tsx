@@ -95,7 +95,7 @@ export default async function HomePage() {
  Mobile homes in Texas
  </h1>
  <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
- Family-owned and faith-based. New mobile homes in Texas, with the cash price shown on every listing.
+ Family-owned and faith-based, with the cash price shown on every listing.
  </p>
  </div>
  </section>

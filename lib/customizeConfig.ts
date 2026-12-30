@@ -6,10 +6,14 @@
  */
 
 import {
+  DOWN_PAYMENT_OPTIONS,
   PAYMENT_DOWN_PAYMENT_PCT,
   PAYMENT_INSURANCE_MONTHLY,
   PAYMENT_TAX_ESCROW_MONTHLY,
+  type DownPaymentPct,
 } from '@/lib/paymentFormula'
+
+export { DOWN_PAYMENT_OPTIONS, type DownPaymentPct }
 
 export type CustomizeOptionId = 'skirting'
 
@@ -42,15 +46,6 @@ export const BASE_PRICE_INCLUDES = [
 export function basePriceIncludeLabels(): string {
   return BASE_PRICE_INCLUDES.map((item) => ('badge' in item && item.badge ? `${item.label} (${item.badge})` : item.label)).join(', ')
 }
-
-export const DOWN_PAYMENT_OPTIONS = [
-  { pct: 0, label: '0% down (if qualified)' },
-  { pct: 5, label: '5% down', badge: 'default' },
-  { pct: 10, label: '10% down' },
-  { pct: 20, label: '20% down' },
-] as const
-
-export type DownPaymentPct = (typeof DOWN_PAYMENT_OPTIONS)[number]['pct']
 
 export const DEFAULT_DOWN_PAYMENT_PCT: DownPaymentPct = PAYMENT_DOWN_PAYMENT_PCT
 export const ESTIMATED_INSURANCE_MONTHLY = PAYMENT_INSURANCE_MONTHLY
@@ -128,7 +123,8 @@ export const DELIVERY_BAND_BY_ZIP_PREFIX: Record<string, DeliveryBand> = {
   '885': 'far',
 }
 
-export const SETUP_SEPARATE_NOTE = 'Setup is quoted separately and is not included in this estimate.'
+export const SETUP_SEPARATE_NOTE =
+  'Setup is quoted separately. Site prep, utilities, septic/well, and permits are quoted separately.'
 
 export const FINANCING_DISCLOSURE =
   'Illustrative estimate only. Subject to lender, home type, and credit approval.'

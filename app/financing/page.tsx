@@ -47,6 +47,10 @@ const FAQ = [
     a: 'Call (830) 381-1309 or send the contact form. Tell us the home you are looking at and whether you already have land. We can talk through the next step with you.',
   },
   {
+    q: 'What down payment do your homes use?',
+    a: 'Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. The listed monthly estimate assumes 5% down.',
+  },
+  {
     q: 'What does the estimated monthly payment assume?',
     a: paymentAssumptionText(),
   },
@@ -119,6 +123,9 @@ export default function FinancingPage() {
         </p>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           The cash price covers the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-slate-600">
+          Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. The listed monthly estimate assumes 5% down, a 25-year term, and a 9% APR.
         </p>
       </PageSection>
 

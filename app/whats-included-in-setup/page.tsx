@@ -165,8 +165,7 @@ export default function WhatsIncludedInSetupPage() {
  <div className="bmh-city-prose">
  <h2 className="bmh-city-h2">Is Setup Included in the Price?</h2>
  <p className="bmh-lead" style={{ marginTop: 12 }}>
- Not in the cash price — setup is quoted separately. If you finance, it&rsquo;s included in
- your estimated monthly payment. The one piece that isn&rsquo;t fixed upfront is the utility hookup cost, because that depends on your
+ Not in the cash price — setup is quoted separately and is not included in the listed monthly estimate. The one piece that isn&rsquo;t fixed upfront is the utility hookup cost, because that depends on your
  specific property (soil, distance to power, depth to water) in a way the rest of setup
  doesn&rsquo;t. We give a phone estimate first, then send a contractor to your property for an
  exact bid you approve before it&rsquo;s final. See the full breakdown of how pricing works for

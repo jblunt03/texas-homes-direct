@@ -17,7 +17,7 @@ The cash price of a home covers the home. Delivery and setup are quoted separate
 
 See [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas).
 
-If you already have land, start with [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas). If you want a home and a lot sold together, see our [land-home packages](/land-home-packages). To see cities we already have pages for, use the [cities directory](/cities), including [](/mobile-homes--tx) and [Austin](/mobile-homes-austin-tx).
+If you already have land, start with [how to put a mobile home on your land in Texas](/blog/how-to-put-a-mobile-home-on-your-land-in-texas). If you want a home and a lot sold together, see our [land-home packages](/land-home-packages). To see cities we already have pages for, use the [cities directory](/cities), including [Austin](/mobile-homes-austin-tx).
 
 To get a delivery quote, [contact us](/contact) or call (830) 381-1309.`,
  faq: [
@@ -61,7 +61,7 @@ County permit and placement rules also affect when you can move in. Those rules 
 
 If you would rather buy a home and a lot together, our [land-home packages](/land-home-packages) are sold turnkey. Current packages are listed there.
 
-To talk through timing for your site, [contact us](/contact) or call (830) 381-1309. You can also browse cities in our [directory](/cities), including [](/mobile-homes--tx) and [Houston](/mobile-homes-houston-tx).`,
+To talk through timing for your site, [contact us](/contact) or call (830) 381-1309. You can also browse cities in our [directory](/cities), including [Houston](/mobile-homes-houston-tx).`,
  faq: [
  {
  q: 'What does setup include?',

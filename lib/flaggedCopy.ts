@@ -6,7 +6,7 @@
 export const WORDING_CHECK_COMMENT = "<!-- NEEDS JUSTIN'S WORDING CHECK -->"
 
 export const CREDIT_DOWN =
- 'Buyers with 680+ credit may qualify for 0 down; in the mid-500s, the down payment is about 5%.'
+ 'Down payments for our homes are 0–5% down. 0% down is available with 680+ credit.'
 
 /** Confirmed fact: land can stand in for a down payment. No trailing period, so it can finish a longer sentence. */
 export const LAND_STANDS_IN = 'Land you already own can stand in for a down payment'

@@ -1936,7 +1936,7 @@ CITY_COPY = {
     "mcallen": {
         "intro": "Manufactured homes give a lot of Rio Grande Valley families a realistic path to ownership that a traditional build often can't match on price. Texas Mobile Home Co works with Hidalgo County buyers directly, with financing explained in plain terms from the start.",
         "buying": [
-            'We quote setup up front, not as a surprise bill after delivery. If you finance, utility connections, the pad, underpinning, and skirting can be rolled into the same loan for McAllen-area buyers.',
+            'We quote setup separately from the home. Utility connections, the pad, underpinning, and skirting are quoted for the McAllen-area property.',
             "Whether you're working with land you already own in Hidalgo County, a lot you're buying separately, or family property, Texas Mobile Home Co can walk you through what your specific site will need.",
         ],
         "pricingExplainer": [
@@ -2221,7 +2221,7 @@ CITY_COPY = {
         "intro": "Every dollar in a Texas Mobile Home Co quote for a Lampasas County buyer is itemized upfront — the home, the setup, the financing terms. Nothing shows up as a surprise once you've already committed.",
         "buying": [
             "Site work is one of the most misunderstood parts of buying a manufactured home. In Lampasas County, that means coordinating utility connections, the foundation pad, and permitting — work Texas Mobile Home Co manages so you don't have to learn it yourself.",
-            "Down payment amounts shift depending on the lender and loan type, so there isn't one number that applies to every Lampasas-area buyer. We'll go over what actually applies to your situation.",
+            "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. We'll go over what applies to your situation.",
         ],
         "gettingStarted": [
             "A Lampasas County buyer's first call covers the real numbers before anything else — the home, the setup, and what financing actually looks like for your situation.",
@@ -2472,7 +2472,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "bandera": {
-        "intro": "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are all handled by our own crews and rolled into the same financing as the home.",
+        "intro": "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are quoted separately from the home.",
         "buying": [
             "A manufactured home meeting current HUD code costs meaningfully less than comparable site-built construction around Bandera, without any compromise on how the home is actually built.",
             "Some Bandera County properties already have utilities run; others are starting from raw land. Texas Mobile Home Co scopes exactly what your site needs instead of assuming a standard package applies.",
@@ -2653,13 +2653,13 @@ CITY_COPY = {
         "lastModified": "2026-09-18",
     },
     "gonzales": {
-        "intro": "A big down payment isn't always the barrier Gonzales County buyers assume it is. Down payment requirements shift depending on the loan program and your financial profile — there isn't one fixed number everyone has to hit.",
+        "intro": "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit.",
         "buying": [
-            "Texas Mobile Home Co works through several loan programs precisely because a single down payment threshold doesn't fit every Gonzales-area buyer's situation.",
+            "Texas Mobile Home Co can walk Gonzales-area buyers through 0–5% down, including 0% down with 680+ credit.",
             "A manufactured home built to current HUD code gets a Gonzales County family into a new home for meaningfully less than an equivalent site-built house.",
         ],
         "gettingStarted": [
-            "A Gonzales County buyer's first real question is usually financing, not land — the actual down payment figure depends on the loan program and your financial profile, which is exactly where we start.",
+            "A Gonzales County buyer's first real question is usually financing, not land. Down payments for our homes are 0–5% down, and 0% down is available with 680+ credit.",
             "From there, the property comes up, and we scope what your specific Gonzales County site actually needs before any numbers get finalized.",
         ],
         "pricingExplainer": [
@@ -2669,7 +2669,7 @@ CITY_COPY = {
         "localProof": "We've worked with Gonzales County buyers on a range of down payment structures, matched to what actually fit their financial situation.",
         "faq": [
 {"q": "Is there a minimum down payment for a Gonzales-area purchase?",
-             "a": "It depends on the loan program — there isn't one number that applies to every buyer. We'll go over what actually applies to your situation."},
+             "a": "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. We'll go over what applies to your situation."},
 {"q": "Do you expect Gonzales County land to already be owned?",
              "a": "It's not required. We've worked with buyers who already owned their land, others who bought a lot specifically for this, and some building on property that's been passed down."},
 {"q": "After choosing a home, what does Texas Mobile Home Co handle?",
@@ -3236,7 +3236,7 @@ CITY_COPY = {
             'The price difference between manufactured and site-built holds in Kaufman County: buyers get more home per dollar going the manufactured route.',
         ],
         "pricingExplainer": [
-            "A Kaufman-area buyer's price is set from the start, with everything itemized above already rolled into that one figure.",
+            "A Kaufman-area buyer's cash price is set from the start and covers the home.",
             "Utility hookups don't get quoted sight-unseen. Expect a phone estimate first, and a contractor-confirmed number after an actual property visit.",
         ],
         "gettingStarted": [

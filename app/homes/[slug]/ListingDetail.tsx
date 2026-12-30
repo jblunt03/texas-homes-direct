@@ -12,7 +12,7 @@ import dynamic from 'next/dynamic'
 import { VIDEOS_ARCHIVED } from '@/lib/archived'
 import ListingPrice from '@/components/ListingPrice'
 import PriceModeToggle from '@/components/PriceModeToggle'
-import { CASH_DELIVERY_NOTE, INCLUDED_HEADING, isDeliveryOrSetup } from '@/lib/includedItems'
+import { CASH_DELIVERY_NOTE, CASH_ONLY_DELIVERY_NOTE, INCLUDED_HEADING, isDeliveryOrSetup } from '@/lib/includedItems'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
 import GhlForm from '@/components/GhlForm'
 import HomeCard from '@/components/ui/HomeCard'
@@ -39,7 +39,7 @@ function Gallery({
 }: {
   listing: Listing
   specLabel: string
-  onCustomize: () => void
+  onCustomize?: () => void
 }) {
   const [idx, setIdx] = useState(0)
   const [lightbox, setLightbox] = useState(false)
@@ -122,6 +122,7 @@ function Gallery({
         >
           Show photos
         </button>
+        {onCustomize && (
         <button
           type="button"
           onClick={onCustomize}
@@ -129,6 +130,7 @@ function Gallery({
         >
           Customize Home
         </button>
+        )}
       </div>
 
       {n > 1 && (
@@ -230,7 +232,7 @@ export default function ListingDetail({
       <div className="mx-auto grid w-full max-w-[1240px] gap-x-10 gap-y-8 px-5 py-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:px-8">
         {/* ── GALLERY ── */}
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <Gallery listing={listing} specLabel={specLabel} onCustomize={() => setCustomizeOpen(true)} />
+          <Gallery listing={listing} specLabel={specLabel} onCustomize={isTinyHome(listing) ? undefined : () => setCustomizeOpen(true)} />
           {floorplanOnly && (
             <div className="mt-4 text-center">
               <Button href={listing.floorplanUrl as string} variant="outline" target="_blank" rel="noopener noreferrer">
@@ -275,9 +277,11 @@ export default function ListingDetail({
                 {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
               </div>
               {!isTinyHome(listing) && listing.price > 0 && <PaymentFootnote style={{ marginTop: 12 }} />}
+              {!isTinyHome(listing) && (
               <p className="mb-0 mt-3 text-sm">
                 <Link href="/financing" className="font-semibold text-navy">Financing →</Link>
               </p>
+              )}
               {/* Wording taken from /how-pricing-works; no new claims. */}
               <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-600">
                 Utility hookups (water, septic and electric) depend on the property they&rsquo;re going on. Our own
@@ -288,6 +292,7 @@ export default function ListingDetail({
             </div>
 
             <div className="flex flex-col gap-3">
+              {!isTinyHome(listing) && (
               <button
                 type="button"
                 onClick={() => setCustomizeOpen(true)}
@@ -295,6 +300,7 @@ export default function ListingDetail({
               >
                 Customize Home
               </button>
+              )}
               <a
                 href="#get-info"
                 className={`inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-red text-[15px] font-semibold text-white no-underline transition-colors hover:bg-red-dark ${ring}`}
@@ -335,12 +341,7 @@ export default function ListingDetail({
 
           {/* Features / included */}
           <section className={card}>
-            <h2 className={h2}>
-              {/* What's included depends on the price mode (CLAUDE.md "What's included by
-                  price mode"): cash leaves out delivery and setup. CSS picks the heading. */}
-              <span className="bmh-pm-cash-inline" data-pm="cash">{INCLUDED_HEADING.cash}</span>
-              <span className="bmh-pm-pay-inline" data-pm="pay">{INCLUDED_HEADING.payment}</span>
-            </h2>
+            <h2 className={h2}>{INCLUDED_HEADING}</h2>
             <ul data-included-list="" className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0 sm:grid-cols-2">
               {listing.features.filter((f) => !isDeliveryOrSetup(f)).map((f, i) => (
                 <li
@@ -358,7 +359,7 @@ export default function ListingDetail({
             </ul>
             {listing.features.some(isDeliveryOrSetup) && (
               <p className="mb-0 mt-4 text-sm text-slate-600" data-included-note="">
-                {CASH_DELIVERY_NOTE}
+                {isTinyHome(listing) ? CASH_ONLY_DELIVERY_NOTE : CASH_DELIVERY_NOTE}
               </p>
             )}
           </section>
@@ -419,7 +420,9 @@ export default function ListingDetail({
           <div className={card}>
             <h2 id="get-info-h" className="m-0 text-2xl font-bold text-navy">Ask about this home</h2>
             <p className="mb-6 mt-1 text-sm text-slate-600">No obligation — we&rsquo;ll answer every question.</p>
-            <QuoteSummary homeName={listing.title} price={listing.price} homeType={deliveryHomeType(listing)} quote={quote} onChange={setQuote} />
+            {!isTinyHome(listing) && (
+              <QuoteSummary homeName={listing.title} price={listing.price} homeType={deliveryHomeType(listing)} quote={quote} onChange={setQuote} />
+            )}
             <GhlForm />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
@@ -435,10 +438,10 @@ export default function ListingDetail({
             <h2 id="related-h" className="m-0 mb-6 text-3xl font-bold tracking-tight text-navy">More homes like this one.</h2>
             <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((l) => (
-                <li key={l.id}><HomeCard listing={l} cashOnly={isTinyHome(l)} /></li>
+                <li key={l.id}><HomeCard listing={l} cashOnly={isTinyHome(listing) || isTinyHome(l)} /></li>
               ))}
             </ul>
-            {related.some(showsMonthlyPayment) && <PaymentFootnote />}
+            {!isTinyHome(listing) && related.some(showsMonthlyPayment) && <PaymentFootnote />}
             <div className="mt-8 text-center">
               <Button href="/browse" variant="outline" size="lg">Browse all inventory →</Button>
             </div>
@@ -470,8 +473,9 @@ export default function ListingDetail({
         <div className="mx-auto max-w-2xl px-5">
           <h2 className="m-0 text-3xl font-bold tracking-tight text-white">Know what you can afford before you fall in love.</h2>
           <p className="mt-3 text-white/85">
-            Call (830) 381-1309 or send us a note, and we&rsquo;ll talk through which homes fit your budget and what your
-            monthly payment looks like. No obligation.
+            {isTinyHome(listing)
+              ? 'Call (830) 381-1309 or send us a note, and we’ll talk through which homes fit your budget. No obligation.'
+              : 'Call (830) 381-1309 or send us a note, and we’ll talk through which homes fit your budget and what your monthly payment looks like. No obligation.'}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="#get-info" size="lg">Get info</Button>
@@ -480,6 +484,7 @@ export default function ListingDetail({
         </div>
       </section>
 
+      {!isTinyHome(listing) && (
       <CustomizeHome
         homeName={listing.title}
         price={listing.price}
@@ -489,6 +494,7 @@ export default function ListingDetail({
         onClose={() => setCustomizeOpen(false)}
         onQuote={(next) => setQuote((prev) => ({ ...prev, ...next }))}
       />
+      )}
     </div>
   )
 }

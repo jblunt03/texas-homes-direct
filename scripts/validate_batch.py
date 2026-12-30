@@ -695,10 +695,8 @@ def step_included_by_mode():
         lost = [t for t in items if CASH_EXCLUDED_RE_PY.search(t) and t not in pay]
         if lost:
             problems.append(f"  /homes/{slug}: payment-mode list is missing {lost}")
-        if not re.search(r'class="bmh-pm-cash-inline" data-pm="cash">Included in the cash price<', html):
-            problems.append(f"  /homes/{slug}: cash heading 'Included in the cash price' missing")
-        if not re.search(r'class="bmh-pm-pay-inline" data-pm="pay">Included in the estimated monthly payment<', html):
-            problems.append(f"  /homes/{slug}: payment heading 'Included in the estimated monthly payment' missing")
+        if 'Included in the price' not in html:
+            problems.append(f"  /homes/{slug}: heading 'Included in the price' missing")
     ok = not problems and bool(feats)
     detail = problems[:40] or [f"{len(feats)} listing pages: cash list (default) has no delivery/setup; payment list keeps every delivery/setup item; both headings present."]
     return report("11h. What's included follows the price mode", ok, detail)

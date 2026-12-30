@@ -387,7 +387,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  "Manufactured homes give a lot of Rio Grande Valley families a realistic path to ownership that a traditional build often can't match on price. Texas Mobile Home Co works with Hidalgo County buyers directly, with financing explained in plain terms from the start.",
  buyingHeading: 'Buying a Mobile Home in Hidalgo County',
  buying: [
- "We quote setup up front, not as a surprise bill after delivery. If you finance, utility connections, the pad, underpinning, and skirting can be rolled into the same loan for McAllen-area buyers.",
+ "We quote setup separately from the home. Utility connections, the pad, underpinning, and skirting are quoted for the McAllen-area property.",
  "Whether you're working with land you already own in Hidalgo County, a lot you're buying separately, or family property, Texas Mobile Home Co can walk you through what your specific site will need.",
  ],
  pricingExplainer: [
@@ -902,7 +902,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  buyingHeading: 'Buying a Mobile Home in Lampasas County',
  buying: [
  "Site work is one of the most misunderstood parts of buying a manufactured home. In Lampasas County, that means coordinating utility connections, the foundation pad, and permitting — work Texas Mobile Home Co manages so you don't have to learn it yourself.",
- "Down payment amounts shift depending on the lender and loan type, so there isn't one number that applies to every Lampasas-area buyer. We'll go over what actually applies to your situation.",
+ "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. We'll go over what applies to your situation.",
  ],
  pricingExplainer: [
  "A lot of buyers assume a home price is just the beginning of the real cost. For Lampasas County buyers, it isn't — the number above already reflects the complete list, and that's the number you'll actually pay.",
@@ -1396,7 +1396,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  metaDescription:
  "Mobile homes for sale in Bandera, TX and Bandera County. Family-owned manufactured home dealer with honest, no-pressure financing. Get a free quote today.",
  intro:
- "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are all handled by our own crews and rolled into the same financing as the home.",
+ "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are quoted separately from the home.",
  buyingHeading: 'Buying a Mobile Home in Bandera County',
  buying: [
  "A manufactured home meeting current HUD code costs meaningfully less than comparable site-built construction around Bandera, without any compromise on how the home is actually built.",
@@ -1751,10 +1751,10 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  metaDescription:
  "Mobile homes for sale in Gonzales, TX and Gonzales County. Family-owned manufactured home dealer with honest, no-pressure financing. Free quote today.",
  intro:
- "A big down payment isn't always the barrier Gonzales County buyers assume it is. Down payment requirements shift depending on the loan program and your financial profile — there isn't one fixed number everyone has to hit.",
+ "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit.",
  buyingHeading: 'Buying a Mobile Home in Gonzales County',
  buying: [
- "Texas Mobile Home Co works through several loan programs precisely because a single down payment threshold doesn't fit every Gonzales-area buyer's situation.",
+ "Texas Mobile Home Co can walk Gonzales-area buyers through 0–5% down, including 0% down with 680+ credit.",
  "A manufactured home built to current HUD code gets a Gonzales County family into a new home for meaningfully less than an equivalent site-built house.",
  ],
  pricingExplainer: [
@@ -1762,7 +1762,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  "We don't quote utilities off a phone call alone — Gonzales County land is too inconsistent for that to be honest. The number you get upfront is a placeholder, until our own contractor for an exact bid.",
  ],
  gettingStarted: [
- "A Gonzales County buyer's first real question is usually financing, not land — the actual down payment figure depends on the loan program and your financial profile, which is exactly where we start.",
+ "A Gonzales County buyer's first real question is usually financing, not land. Down payments for our homes are 0–5% down, and 0% down is available with 680+ credit.",
  "From there, the property comes up, and we scope what your specific Gonzales County site actually needs before any numbers get finalized.",
  ],
  localProof:
@@ -1770,7 +1770,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  faq: [
  {
  q: "Is there a minimum down payment for a Gonzales-area purchase?",
- a: "It depends on the loan program — there isn't one number that applies to every buyer. We'll go over what actually applies to your situation.",
+ a: "Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. We'll go over what applies to your situation.",
  },
  {
  q: "Do you expect Gonzales County land to already be owned?",
@@ -4114,7 +4114,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  "The price difference between manufactured and site-built holds in Kaufman County: buyers get more home per dollar going the manufactured route.",
  ],
  pricingExplainer: [
- "A Kaufman-area buyer's price is set from the start, with everything itemized above already rolled into that one figure.",
+ "A Kaufman-area buyer's cash price is set from the start and covers the home.",
  "Utility hookups don't get quoted sight-unseen. Expect a phone estimate first, and a contractor-confirmed number after an actual property visit.",
  ],
  gettingStarted: [
