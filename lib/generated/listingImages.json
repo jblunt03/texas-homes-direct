@@ -1,6 +1,6 @@
 {
-  "marathon-coleman-3bed-2bath-double-wide": {
-    "slug": "marathon-coleman-3bed-2bath-double-wide",
+  "trinity-texas-3-bed-2-bath-double-wide": {
+    "slug": "trinity-texas-3-bed-2-bath-double-wide",
     "name": "The Trinity",
     "images": [
       "/homes/site/053eeef933.jpeg",
@@ -14,8 +14,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:21.178Z"
   },
-  "marathon-lanny-1bed-1bath-park-model": {
-    "slug": "marathon-lanny-1bed-1bath-park-model",
+  "whitehouse-texas-1-bed-1-bath-tiny-home": {
+    "slug": "whitehouse-texas-1-bed-1-bath-tiny-home",
     "name": "The Whitehouse",
     "images": [
       "/homes/site/988d50ce18.png",
@@ -35,8 +35,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:24.898Z"
   },
-  "marathon-temple-3bed-2bath-single-wide": {
-    "slug": "marathon-temple-3bed-2bath-single-wide",
+  "bullard-texas-3-bed-2-bath-single-wide": {
+    "slug": "bullard-texas-3-bed-2-bath-single-wide",
     "name": "The Bullard",
     "images": [
       "/homes/site/eca7131bf6.png",
@@ -54,8 +54,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:28.706Z"
   },
-  "marathon-grayson-4bed-2bath-double-wide": {
-    "slug": "marathon-grayson-4bed-2bath-double-wide",
+  "chandler-texas-4-bed-2-bath-double-wide": {
+    "slug": "chandler-texas-4-bed-2-bath-double-wide",
     "name": "The Chandler",
     "images": [
       "/homes/site/33c99d7598.jpg",
@@ -77,8 +77,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:32.961Z"
   },
-  "marathon-katy-3bed-2bath-single-wide": {
-    "slug": "marathon-katy-3bed-2bath-single-wide",
+  "forney-texas-3-bed-2-bath-single-wide": {
+    "slug": "forney-texas-3-bed-2-bath-single-wide",
     "name": "The Forney",
     "images": [
       "/homes/site/667c3f3fe8.jpg",
@@ -89,8 +89,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:35.484Z"
   },
-  "marathon-mesquite-3bed-2bath-single-wide": {
-    "slug": "marathon-mesquite-3bed-2bath-single-wide",
+  "greenville-texas-3-bed-2-bath-single-wide": {
+    "slug": "greenville-texas-3-bed-2-bath-single-wide",
     "name": "The Greenville",
     "images": [
       "/homes/site/78cb842bd6.png",
@@ -110,8 +110,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:40.411Z"
   },
-  "marathon-terra-2bed-1bath-park-model": {
-    "slug": "marathon-terra-2bed-1bath-park-model",
+  "mineola-texas-2-bed-1-bath": {
+    "slug": "mineola-texas-2-bed-1-bath",
     "name": "The Mineola",
     "images": [
       "/homes/site/6cd1ba6f9c.png",
@@ -126,8 +126,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:43.194Z"
   },
-  "marathon-brewster-3bed-2bath-double-wide": {
-    "slug": "marathon-brewster-3bed-2bath-double-wide",
+  "quitman-texas-3-bed-2-bath-double-wide": {
+    "slug": "quitman-texas-3-bed-2-bath-double-wide",
     "name": "The Quitman",
     "images": [
       "/homes/site/9143d9c8ba.jpg",
@@ -141,8 +141,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:45.354Z"
   },
-  "marathon-jackson-1bed-1bath-park-model": {
-    "slug": "marathon-jackson-1bed-1bath-park-model",
+  "woodville-texas-1-bed-1-bath-tiny-home": {
+    "slug": "woodville-texas-1-bed-1-bath-tiny-home",
     "name": "The Woodville",
     "images": [
       "/homes/site/b260fe2288.png",
@@ -158,8 +158,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:49.643Z"
   },
-  "marathon-daniel-1bed-1bath-park-model": {
-    "slug": "marathon-daniel-1bed-1bath-park-model",
+  "vidor-texas-1-bed-1-bath-tiny-home": {
+    "slug": "vidor-texas-1-bed-1-bath-tiny-home",
     "name": "The Vidor",
     "images": [
       "/homes/site/a435c015c4.png",
@@ -177,8 +177,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:53.142Z"
   },
-  "marathon-chapman-1bed-1bath-park-model": {
-    "slug": "marathon-chapman-1bed-1bath-park-model",
+  "la-vernia-texas-1-bed-1-bath-tiny-home": {
+    "slug": "la-vernia-texas-1-bed-1-bath-tiny-home",
     "name": "The La Vernia",
     "images": [
       "/homes/site/f7ca31e777.png",
@@ -201,8 +201,8 @@
     ],
     "syncedAt": "2026-09-24T14:18:57.005Z"
   },
-  "marathon-pearland-3bed-2bath-single-wide": {
-    "slug": "marathon-pearland-3bed-2bath-single-wide",
+  "brazoria-texas-3-bed-2-bath-single-wide": {
+    "slug": "brazoria-texas-3-bed-2-bath-single-wide",
     "name": "The Brazoria",
     "images": [
       "/homes/site/f62f125609.png",
@@ -223,8 +223,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:01.310Z"
   },
-  "marathon-mallard-4bed-2bath-double-wide": {
-    "slug": "marathon-mallard-4bed-2bath-double-wide",
+  "san-saba-texas-4-bed-2-bath-double-wide": {
+    "slug": "san-saba-texas-4-bed-2-bath-double-wide",
     "name": "The San Saba",
     "images": [
       "/homes/site/d669e1bb21.jpeg",
@@ -252,8 +252,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:12.552Z"
   },
-  "marathon-widgeon-4bed-2bath-double-wide": {
-    "slug": "marathon-widgeon-4bed-2bath-double-wide",
+  "rosenberg-texas-4-bed-2-bath-double-wide": {
+    "slug": "rosenberg-texas-4-bed-2-bath-double-wide",
     "name": "The Rosenburg",
     "images": [
       "/homes/site/dbe21fffe6.jpeg",
@@ -280,8 +280,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:18.209Z"
   },
-  "marathon-woodduck-3bed-2bath-double-wide": {
-    "slug": "marathon-woodduck-3bed-2bath-double-wide",
+  "sealy-texas-3-bed-2-bath-double-wide": {
+    "slug": "sealy-texas-3-bed-2-bath-double-wide",
     "name": "The Sealy",
     "images": [
       "/homes/site/7ee337831a.png",
@@ -307,8 +307,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:28.276Z"
   },
-  "marathon-redhead-3bed-2bath-double-wide": {
-    "slug": "marathon-redhead-3bed-2bath-double-wide",
+  "bellville-texas-3-bed-2-bath-double-wide": {
+    "slug": "bellville-texas-3-bed-2-bath-double-wide",
     "name": "The Bellville",
     "images": [
       "/homes/site/f9799ed437.jpeg",
@@ -338,8 +338,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:35.515Z"
   },
-  "marathon-spoonbill-3bed-2bath-single-wide": {
-    "slug": "marathon-spoonbill-3bed-2bath-single-wide",
+  "brenham-texas-3-bed-2-bath-single-wide": {
+    "slug": "brenham-texas-3-bed-2-bath-single-wide",
     "name": "The Brenham",
     "images": [
       "/homes/site/ed5cdc9cd7.jpeg",
@@ -367,8 +367,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:42.105Z"
   },
-  "marathon-pintail-4bed-2bath-double-wide": {
-    "slug": "marathon-pintail-4bed-2bath-double-wide",
+  "giddings-texas-4-bed-2-bath-double-wide": {
+    "slug": "giddings-texas-4-bed-2-bath-double-wide",
     "name": "The Giddings",
     "images": [
       "/homes/site/043f6d81de.png",
@@ -385,8 +385,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:46.038Z"
   },
-  "marathon-dove-1bed-1bath-single-wide": {
-    "slug": "marathon-dove-1bed-1bath-single-wide",
+  "smithville-texas-1-bed-1-bath-single-wide": {
+    "slug": "smithville-texas-1-bed-1-bath-single-wide",
     "name": "The Smithville",
     "images": [
       "/homes/site/a5855c9ad2.jpeg",
@@ -407,8 +407,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:51.097Z"
   },
-  "marathon-gadwall-3bed-2bath-double-wide": {
-    "slug": "marathon-gadwall-3bed-2bath-double-wide",
+  "brownwood-texas-3-bed-2-bath-double-wide": {
+    "slug": "brownwood-texas-3-bed-2-bath-double-wide",
     "name": "The Brownwood",
     "images": [
       "/homes/site/80beb6a514.jpeg",
@@ -430,8 +430,8 @@
     ],
     "syncedAt": "2026-09-24T14:19:56.249Z"
   },
-  "marathon-pigeon-3bed-2bath-double-wide": {
-    "slug": "marathon-pigeon-3bed-2bath-double-wide",
+  "lockhart-texas-3-bed-2-bath-double-wide": {
+    "slug": "lockhart-texas-3-bed-2-bath-double-wide",
     "name": "The Lockhart",
     "images": [
       "/homes/site/09c5752b65.jpeg",

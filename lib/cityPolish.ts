@@ -188,34 +188,34 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "El Paso sits in El Paso County, in far West Texas. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Start with the floor plan, then send the property address so we can confirm the delivery route and quote delivery for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Who to ask about permits and floodplain in El Paso County",
-        body: "Inside El Paso city limits, the City of El Paso Planning and Inspections department handles building permits, and its flood-zone page names the city floodplain administrator. Outside city limits, ask El Paso County which office covers that tract. Property appraisal for El Paso County is handled by the El Paso Central Appraisal District. El Paso County is not on the Wind Zone II list in Texas Occupations Code Section 1201.256, so it is Wind Zone I. Deed restrictions can still limit a manufactured home even when zoning allows one. Send us the address and we will confirm the delivery plan for that site.",
+        heading: "Where a manufactured home may be placed in El Paso",
+        body: "Inside El Paso city limits, the zoning code defines a HUD-code manufactured home and requires a placement permit from the building official before a home is placed for occupancy. The residential manufactured home subdivision rules require skirting, anchoring to a permanent foundation, and no more than one manufactured home on a subdivision lot. A separate rule allows a secondary manufactured home in the ranch and farm district on a site of at least one acre, with its own placement permit, skirting, and setbacks. Those city rules do not apply to every tract, and recorded deed restrictions can still limit a home. Outside city limits, El Paso County says it does not issue building permits and does not have zoning authority, so confirm the jurisdiction for the address before you buy.",
       },
       {
-        heading: "Site work and utilities on El Paso County land",
-        body: "Utility hookups depend on the property. Water, septic or sewer, and electric service are estimated by phone, then bid after a contractor visits the land. You see that bid and approve it before it is final. Setup covers the pad, blocking, anchoring, underpinning, skirting, and the other items on the setup checklist. See what's included in setup for each item.",
+        heading: "Septic permits and floodplain offices in El Paso County",
+        body: "If the land is not on public sewer, an on-site sewage facility needs a county permit. El Paso County Public Works runs the On-Site Sewage Facility program and lists a construction permit and a license to operate. Inside a city on public sewer, that county septic step may not apply, so ask which office covers the tract. For floodplain questions inside city limits, the City of El Paso Planning and Inspections department publishes the city flood-zone information. El Paso County is Wind Zone I under Texas Occupations Code Section 1201.256. Utility hookups are estimated by phone, then bid after a contractor visits the land. See [what's included in setup](/whats-included-in-setup) for the setup list.",
       },
       {
         heading: "Choosing a home for an El Paso County site",
-        body: "Compare single wide and double wide floor plans on browse. If you still need land, land and home packages shows how a home and land can be sold together. A double wide travels as two sections, so the driveway or road needs room for the transport. Send photos of the entrance with the address, and we will confirm the delivery plan. See how pricing works for what the cash price covers.",
+        body: "Compare single wide and double wide floor plans on [browse](/browse). If you still need land, [land and home packages](/land-home-packages) shows how a home and land can be sold together. A double wide travels as two sections, so the driveway or road needs room for the transport. Send photos of the entrance with the address, and we will confirm the delivery plan. See [how pricing works](/how-pricing-works) for what the cash price covers.",
       },
     ],
     faq: [
       {
-        q: "Who handles floodplain questions inside El Paso city limits?",
-        a: "The City of El Paso Planning and Inspections department publishes the city flood-zone information and names the floodplain administrator. Outside city limits, ask El Paso County which office covers that tract.",
+        q: "Does El Paso require a permit to place a manufactured home?",
+        a: "Yes, inside city limits. The El Paso zoning code says a manufactured home cannot be placed for occupancy until the owner has a placement permit from the building official.",
       },
       {
-        q: "Which office appraises property in El Paso County?",
-        a: "The El Paso Central Appraisal District appraises property in El Paso County. It does not issue building or floodplain permits.",
+        q: "Who issues a septic permit in unincorporated El Paso County?",
+        a: "El Paso County Public Works runs the On-Site Sewage Facility program. It lists a construction permit and, after the work is approved, a license to operate.",
+      },
+      {
+        q: "Does El Paso County issue building permits outside the city?",
+        a: "No. The county permits page says the county does not issue building permits and does not have zoning authority. Confirm whether the tract is inside a city before you ask that office.",
       },
       {
         q: "Is El Paso County in Wind Zone I or Wind Zone II?",
         a: "Wind Zone I. Texas Occupations Code Section 1201.256 lists the Wind Zone II counties and places every other Texas county in Wind Zone I. El Paso County is not on the Wind Zone II list.",
-      },
-      {
-        q: "Does the cash price include delivery to El Paso?",
-        a: "No. The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.",
       },
     ],
   },
@@ -223,19 +223,23 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Lubbock is in Lubbock County on the South Plains. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Pick a floor plan, then send the property address so delivery can be quoted for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Permits and floodplain offices for Lubbock County",
-        body: "Inside Lubbock city limits, the City of Lubbock floodplain page says development in the city floodplain needs a permit, and it points permit questions to Development Engineering. Outside city limits, Lubbock County Public Works publishes the county floodplain management information. The Lubbock Central Appraisal District appraises property in Lubbock County. It does not issue floodplain permits. Lubbock County is Wind Zone I under Texas Occupations Code Section 1201.256. Ask the city or the county about the address before you buy, and read any recorded deed restrictions.",
+        heading: "Septic permits for Lubbock and Lubbock County",
+        body: "Lubbock County Public Works handles septic and on-site sewage facility permitting. The county publishes both a Lubbock County permit application and a City of Lubbock permit application, plus an electronic septic permitting link. A new system generally needs that permit before it is installed. Ask the county which application matches the address, because a city lot and an unincorporated tract are not the same filing. Recorded deed restrictions can still limit a manufactured home even when the land is outside a city.",
       },
       {
-        heading: "Pad, utilities, and setup around Lubbock",
-        body: "A contractor visit sets the exact utility bid. We can give a phone estimate first, but the number is not final until the property has been seen and you approve the bid. Setup is the on-site work after the home arrives. The checklist is on what's included in setup. Delivery is priced for the route to that property.",
+        heading: "Floodplain permits in the City of Lubbock and the county",
+        body: "Inside Lubbock city limits, the city floodplain page says development in the city floodplain needs a permit, and it points permit questions to Development Engineering. Outside city limits, Lubbock County Public Works publishes the county floodplain management information. The Lubbock Central Appraisal District appraises property in Lubbock County and does not issue floodplain permits. Lubbock County is Wind Zone I under Texas Occupations Code Section 1201.256. Utility work is estimated by phone, then bid after a contractor visits. The setup list is on [what's included in setup](/whats-included-in-setup).",
       },
       {
         heading: "From a floor plan to delivery near Lubbock",
-        body: "Use browse to compare homes. The single-wide and double-wide guide explains what changes besides price. If the land is not settled yet, see land and home packages. Send the address and photos of the entrance so we can confirm access for the transport.",
+        body: "Use [browse](/browse) to compare homes. The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) explains what changes besides price. If the land is not settled yet, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm access for the transport.",
       },
     ],
     faq: [
+      {
+        q: "Who handles septic permits in Lubbock County?",
+        a: "Lubbock County Public Works handles septic and on-site sewage facility permitting. It publishes a county application and a City of Lubbock application.",
+      },
       {
         q: "Where do I ask about a floodplain permit in the City of Lubbock?",
         a: "The City of Lubbock floodplain page says development in the city floodplain requires a permit, and it directs permit questions to Development Engineering.",
@@ -243,10 +247,6 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       {
         q: "Who handles floodplain questions in unincorporated Lubbock County?",
         a: "Lubbock County Public Works publishes the county floodplain management information for unincorporated Lubbock County.",
-      },
-      {
-        q: "Which appraisal district covers Lubbock County?",
-        a: "The Lubbock Central Appraisal District appraises property in Lubbock County.",
       },
       {
         q: "Is Lubbock County in Wind Zone II?",
@@ -258,34 +258,34 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Corpus Christi is in Nueces County on the Gulf Coast. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Choose a floor plan, then send the property address so we can quote delivery for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Floodplain and appraisal offices for Corpus Christi",
-        body: "Inside Corpus Christi city limits, ask the City of Corpus Christi floodplain office about the address. Outside city limits, Nueces County Public Works handles floodplain development permits for unincorporated Nueces County. The Nueces Central Appraisal District appraises property in Nueces County. Nueces County is on the Wind Zone II list in Texas Occupations Code Section 1201.256. A home placed in a Wind Zone II county has to meet that wind standard. Confirm the county for the exact tract, because a Corpus Christi mailing address is not always inside Nueces County.",
+        heading: "Coastal windstorm rules for Corpus Christi",
+        body: "Nueces County is a designated windstorm catastrophe area. The Texas Department of Insurance windstorm map places structures in Corpus Christi under the Inland I requirements, including a 120 mph design wind speed, even where the city is split by the Inland I and Inland II line. Nueces County is also on the Wind Zone II list in Texas Occupations Code Section 1201.256, so a home placed there has to meet that manufactured-home wind standard. Ask the insurer and the local building office what inspection applies to the exact address. A Corpus Christi mailing address is not always inside Nueces County.",
       },
       {
-        heading: "Coastal site work and utilities",
-        body: "Floodplain rules, elevation, and utility hookups depend on the property. Utility costs are estimated by phone, then bid after a contractor visits the land. You approve that bid before it is final. Setup items are listed on what's included in setup. Do not assume a coastal lot and an inland lot need the same site work.",
+        heading: "Septic and floodplain offices around Corpus Christi",
+        body: "The Corpus Christi-Nueces County Public Health District takes applications for on-site sewage facilities. Outside city limits, Nueces County Public Works handles floodplain development permits for unincorporated Nueces County. Inside Corpus Christi city limits, ask the city floodplain office about the address. The Nueces Central Appraisal District appraises property in Nueces County. Utility costs are estimated by phone, then bid after a contractor visits the land. Setup items are listed on [what's included in setup](/whats-included-in-setup).",
       },
       {
         heading: "Choosing a home for a Nueces County site",
-        body: "Compare floor plans on browse. If you are weighing one section against two, read the single-wide and double-wide guide. If you still need land, see land and home packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "Compare floor plans on [browse](/browse). If you are weighing one section against two, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
+      {
+        q: "Is Corpus Christi in a windstorm catastrophe area?",
+        a: "Yes. Nueces County is a designated catastrophe area, and the Texas Department of Insurance map says structures in Corpus Christi are subject to the Inland I windstorm requirements.",
+      },
       {
         q: "Is Nueces County in Wind Zone II?",
         a: "Yes. Texas Occupations Code Section 1201.256 lists Nueces County among the Wind Zone II counties.",
       },
       {
+        q: "Who takes septic applications in Nueces County?",
+        a: "The Corpus Christi-Nueces County Public Health District publishes the septic application page for the area.",
+      },
+      {
         q: "Who handles floodplain permits outside Corpus Christi city limits?",
         a: "Nueces County Public Works handles floodplain development for areas of Nueces County outside city limits.",
-      },
-      {
-        q: "Which appraisal district covers Nueces County?",
-        a: "The Nueces Central Appraisal District appraises property in Nueces County.",
-      },
-      {
-        q: "Does a Corpus Christi address always mean Nueces County rules?",
-        a: "No. Confirm the county for the exact tract. The city or county office for that address is the one to ask about permits and floodplain rules.",
       },
     ],
   },
@@ -293,26 +293,26 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Amarillo sits in both Potter County and Randall County. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Start with the floor plan, then send the property address so delivery can be quoted for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Which office to ask in Potter or Randall County",
-        body: "Confirm whether the tract is in Potter County or Randall County, and whether it is inside Amarillo city limits. Inside the city, Amarillo's flood-damage rules apply to special flood hazard areas in city jurisdiction. Outside the city, ask the county for that tract. Randall County's floodplain FAQ says floodplain questions can be sent to the county floodplain administrator. The Potter-Randall Appraisal District appraises property in both counties. Potter County and Randall County are Wind Zone I under Texas Occupations Code Section 1201.256.",
+        heading: "Septic permits in Amarillo, Potter County, and Randall County",
+        body: "The Amarillo Area Public Health District permits and inspects on-site sewage facilities in the City of Amarillo, the City of Canyon, Potter County, and Randall County. A permit is required to install, repair, replace, or alter a system in those areas. The health district also publishes lot-size notes for properties with a private well and properties on a public water supply. Confirm the county and whether the tract is inside city limits before you file. The Potter-Randall Appraisal District appraises property in both counties.",
       },
       {
-        heading: "Site work on Panhandle land",
-        body: "Utility hookups depend on the property and are bid after a contractor visits. Setup covers the pad, blocking, anchoring, underpinning, and skirting. See what's included in setup. Delivery is quoted for the route to the site, not as part of the cash price.",
+        heading: "Floodplain questions for an Amarillo-area tract",
+        body: "Inside Amarillo, the city's flood-damage rules apply to special flood hazard areas in city jurisdiction. Outside the city, ask the county for that tract. Randall County's floodplain FAQ says floodplain questions can be sent to the county floodplain administrator. Potter County and Randall County are Wind Zone I under Texas Occupations Code Section 1201.256. Utility hookups are bid after a contractor visits. See [what's included in setup](/whats-included-in-setup) for the setup list.",
       },
       {
         heading: "Choosing a home for an Amarillo-area site",
-        body: "Compare homes on browse. If one section or two is still an open question, read the single-wide and double-wide guide. If you still need land, see land and home packages. Send the address and photos of the entrance so we can confirm the delivery plan.",
+        body: "Compare homes on [browse](/browse). If one section or two is still an open question, read the [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas). If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance so we can confirm the delivery plan.",
       },
     ],
     faq: [
       {
-        q: "Is Amarillo only in Potter County?",
-        a: "No. Amarillo sits in both Potter County and Randall County. Confirm the county for the exact tract before you ask about permits.",
+        q: "Who permits septic systems in Potter and Randall counties?",
+        a: "The Amarillo Area Public Health District permits on-site sewage facilities in Amarillo, Canyon, Potter County, and Randall County.",
       },
       {
-        q: "Which appraisal district covers Amarillo?",
-        a: "The Potter-Randall Appraisal District appraises property in Potter County and Randall County.",
+        q: "Is Amarillo only in Potter County?",
+        a: "No. Amarillo sits in both Potter County and Randall County. Confirm the county for the exact tract before you ask about permits.",
       },
       {
         q: "Are Potter and Randall counties in Wind Zone II?",
@@ -328,26 +328,26 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "McAllen is in Hidalgo County in the Rio Grande Valley. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Choose a floor plan, then send the property address so we can quote delivery for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "McAllen floodplain and Hidalgo County appraisal",
-        body: "Inside McAllen city limits, the city code names the city engineer as the floodplain administrator, and a development permit is required for work covered by that floodplain article. The City of McAllen GIS site includes a FEMA flood-zone map. The Hidalgo County Appraisal District appraises property in Hidalgo County. Hidalgo County is Wind Zone I under Texas Occupations Code Section 1201.256. Outside city limits, ask Hidalgo County which office covers that tract. Read recorded deed restrictions before you buy.",
+        heading: "Septic permits around McAllen and Hidalgo County",
+        body: "Hidalgo County Planning lists the county as the septic permitting office for unincorporated Hidalgo County and for several cities, including McAllen, where the county administers the program. The county permitting procedure says an on-site sewage facility application needs Environmental Health approval, and a lot under half an acre without sanitary sewer needs a design plan from a licensed engineer. Properties in a designated flood zone also need floodplain administrator approval before a county permit is issued. Ask the county whether the exact address is in its program or in a city that runs its own office.",
       },
       {
-        heading: "Utilities and setup in Hidalgo County",
-        body: "Water, septic or sewer, and electric costs depend on the property. We estimate them by phone, then a contractor visits and bids the work. You approve the bid before it is final. Setup items are listed on what's included in setup.",
+        heading: "McAllen floodplain review and Hidalgo County appraisal",
+        body: "Inside McAllen city limits, the city code names the city engineer as the floodplain administrator, and a development permit is required for work covered by that floodplain article. The City of McAllen GIS site includes a FEMA flood-zone map. The Hidalgo County Appraisal District appraises property in Hidalgo County. Hidalgo County is Wind Zone I under Texas Occupations Code Section 1201.256. Utility costs are estimated by phone, then bid after a contractor visits. Setup items are on [what's included in setup](/whats-included-in-setup).",
       },
       {
         heading: "Choosing a home for a McAllen-area site",
-        body: "Compare floor plans on browse. See how pricing works for what the cash price covers. If you still need land, land and home packages shows current packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "Compare floor plans on [browse](/browse). See [how pricing works](/how-pricing-works) for what the cash price covers. If you still need land, [land and home packages](/land-home-packages) shows current packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
       {
-        q: "Who is the floodplain administrator for the City of McAllen?",
-        a: "McAllen's city code names the city engineer as the floodplain administrator and requires a development permit for covered work in a special flood hazard area.",
+        q: "Who handles septic permits for McAllen addresses?",
+        a: "Texas Commission on Environmental Quality records list Hidalgo County as the authorized agent for the City of McAllen septic program. Confirm the office for the exact address before you file.",
       },
       {
-        q: "Which appraisal district covers McAllen?",
-        a: "The Hidalgo County Appraisal District appraises property in Hidalgo County, including McAllen.",
+        q: "Who is the floodplain administrator for the City of McAllen?",
+        a: "McAllen's city code names the city engineer as the floodplain administrator and requires a development permit for covered work in a special flood hazard area.",
       },
       {
         q: "Is Hidalgo County in Wind Zone II?",
@@ -363,34 +363,34 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Laredo is in Webb County on the Rio Grande. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Pick a floor plan, then send the property address so delivery can be quoted for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Laredo floodplain permits and Webb County appraisal",
-        body: "Inside Laredo city limits, the City of Laredo Building Development Services page lists the floodplain development permit. The city's land development code requires that permit before development in a special flood hazard area, and it names the floodplain administrator for that ordinance. City planning maps include a floodplain layer. The Webb County Appraisal District appraises property in Webb County. Webb County is Wind Zone I under Texas Occupations Code Section 1201.256. Outside city limits, ask Webb County which office covers that tract.",
+        heading: "Septic permits inside Laredo and in Webb County",
+        body: "Inside Laredo city limits, the City of Laredo Health Department lists on-site sewage facility septic permits. Outside city limits, Webb County Planning publishes the county on-site sewage facility application and requires a development determination before other county applications. The county application packet asks for installer information, a site evaluation, and proof of ownership. Ask which office covers the tract, because a Laredo city lot and an unincorporated Webb County tract are filed with different offices.",
       },
       {
-        heading: "Site work and utilities near Laredo",
-        body: "Utility hookups depend on the property. We estimate them by phone, then a contractor visits and produces the exact bid. Setup is separate from the cash price. See what's included in setup for the checklist, and how pricing works for the cash-price rule.",
+        heading: "Laredo floodplain permits and Webb County appraisal",
+        body: "Inside Laredo city limits, the City of Laredo Building Development Services page lists the floodplain development permit. The city's land development code requires that permit before development in a special flood hazard area. City planning maps include a floodplain layer. The Webb County Appraisal District appraises property in Webb County. Webb County is Wind Zone I under Texas Occupations Code Section 1201.256. Utility hookups are estimated by phone, then bid after a contractor visits. See [what's included in setup](/whats-included-in-setup) and [how pricing works](/how-pricing-works).",
       },
       {
         heading: "Choosing a home for a Webb County site",
-        body: "Compare homes on browse. If you still need land, see land and home packages. A double wide needs room on the road and the driveway for two sections. Send the address and photos of the entrance so we can confirm access.",
+        body: "Compare homes on [browse](/browse). If you still need land, see [land and home packages](/land-home-packages). A double wide needs room on the road and the driveway for two sections. Send the address and photos of the entrance so we can confirm access.",
       },
     ],
     faq: [
+      {
+        q: "Who issues a septic permit inside Laredo city limits?",
+        a: "The City of Laredo Health Department lists on-site sewage facility septic permits for addresses inside the city.",
+      },
+      {
+        q: "Who issues a septic permit in unincorporated Webb County?",
+        a: "Webb County Planning publishes the county on-site sewage facility application for unincorporated Webb County.",
+      },
       {
         q: "Where do I get a floodplain development permit in Laredo?",
         a: "The City of Laredo Building Development Services page lists the floodplain development permit application for work in the city.",
       },
       {
-        q: "Which appraisal district covers Laredo?",
-        a: "The Webb County Appraisal District appraises property in Webb County.",
-      },
-      {
         q: "Is Webb County in Wind Zone II?",
         a: "No. Webb County is Wind Zone I. It is not on the Wind Zone II list in Texas Occupations Code Section 1201.256.",
-      },
-      {
-        q: "Does the cash price include setup in Laredo?",
-        a: "No. The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.",
       },
     ],
   },
@@ -398,19 +398,23 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Waco is in McLennan County in Central Texas. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Start with the floor plan, then send the property address so we can quote delivery for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Waco and McLennan County floodplain offices",
-        body: "Inside Waco city limits, the City of Waco Watershed Engineering office administers the city floodplain program and publishes a floodplain viewer. Outside city limits, the McLennan County Engineer's Office handles floodplain determinations and permits for unincorporated McLennan County. The McLennan Central Appraisal District appraises property in McLennan County. McLennan County is Wind Zone I under Texas Occupations Code Section 1201.256. Ask the city or the county about the exact address, and read recorded deed restrictions.",
+        heading: "Septic permits in Waco and McLennan County",
+        body: "The Waco-McLennan County Public Health District runs the on-site sewage facility program for McLennan County, the cities in the county, and the City of Waco. A permit is required, and the county order says permits apply regardless of lot size. The application asks for a site and soil evaluation and a system design. If the property is inside Waco or its extraterritorial jurisdiction, the health district's instructions also point applicants to City of Waco Planning. Outside that area, they point to the McLennan County Engineer's office.",
       },
       {
-        heading: "Pad, utilities, and setup around Waco",
-        body: "Utility costs depend on the property. We estimate them by phone, then a contractor visits and bids the work. You approve the bid before it is final. Setup covers the on-site work listed on what's included in setup. Delivery is quoted for the route to that site.",
+        heading: "Waco and McLennan County floodplain offices",
+        body: "Inside Waco city limits, City of Waco Watershed Engineering administers the city floodplain program and publishes a floodplain viewer. Outside city limits, the McLennan County Engineer's Office handles floodplain determinations and permits for unincorporated McLennan County. The McLennan Central Appraisal District appraises property in McLennan County. McLennan County is Wind Zone I under Texas Occupations Code Section 1201.256. Utility costs are estimated by phone, then bid after a contractor visits. See [what's included in setup](/whats-included-in-setup).",
       },
       {
         heading: "Choosing a home for a McLennan County site",
-        body: "Compare floor plans on browse. The single-wide and double-wide guide covers the tradeoffs. If you still need land, see land and home packages. Send the address and photos of the entrance, and we will confirm the delivery plan.",
+        body: "Compare floor plans on [browse](/browse). The [single-wide and double-wide guide](/blog/single-wide-vs-double-wide-texas) covers the tradeoffs. If you still need land, see [land and home packages](/land-home-packages). Send the address and photos of the entrance, and we will confirm the delivery plan.",
       },
     ],
     faq: [
+      {
+        q: "Who issues septic permits in McLennan County?",
+        a: "The Waco-McLennan County Public Health District administers the on-site sewage facility program for McLennan County, cities in the county, and the City of Waco.",
+      },
       {
         q: "Who handles floodplain questions inside Waco city limits?",
         a: "City of Waco Watershed Engineering administers the city floodplain program and publishes a floodplain viewer.",
@@ -418,10 +422,6 @@ export const CITY_POLISH: Record<string, CityPolish> = {
       {
         q: "Who handles floodplain questions in unincorporated McLennan County?",
         a: "The McLennan County Engineer's Office handles floodplain determinations and permits for unincorporated areas of the county.",
-      },
-      {
-        q: "Which appraisal district covers Waco?",
-        a: "The McLennan Central Appraisal District appraises property in McLennan County.",
       },
       {
         q: "Is McLennan County in Wind Zone II?",
@@ -433,37 +433,38 @@ export const CITY_POLISH: Record<string, CityPolish> = {
     intro: "Fort Worth is in Tarrant County. Texas Mobile Home Co sells new single wide and double wide manufactured homes and delivers them across Texas. Choose a floor plan, then send the property address so delivery can be quoted for that site. Call (830) 381-1309 or use the contact form.",
     sections: [
       {
-        heading: "Fort Worth floodplain review and Tarrant County appraisal",
-        body: "Inside Fort Worth city limits, the City of Fort Worth Floodplain Management group reviews applications to build in the floodplain and can say whether an address is in a regulatory floodplain. The Tarrant Appraisal District appraises property in Tarrant County. Tarrant County is Wind Zone I under Texas Occupations Code Section 1201.256. Fort Worth extends toward nearby counties, so confirm the county for the exact tract. Outside city limits, ask the county for that address. Read recorded deed restrictions before you buy.",
+        heading: "Septic permits in Fort Worth and Tarrant County",
+        body: "Inside Fort Worth city limits, the City of Fort Worth Environmental Services Department permits and inspects on-site sewage facilities. Outside the city, Tarrant County Engineering Services issues the county septic permit, and the county order requires lots of at least one acre, net of drainage and floodplain easements, for subdivisions of single-family dwellings. The county FAQ says Fort Worth, Arlington, Burleson, and a few other local offices also handle septic in their own areas. Confirm the city and the county for the exact tract. The Tarrant Appraisal District appraises property in Tarrant County.",
       },
       {
-        heading: "Site work and utilities in Tarrant County",
-        body: "Utility hookups depend on the property. We estimate them by phone, then a contractor visits and bids the work. Setup is quoted separately from the cash price. See what's included in setup and how pricing works.",
+        heading: "Fort Worth floodplain review",
+        body: "Inside Fort Worth city limits, the City of Fort Worth Floodplain Management group reviews applications to build in the floodplain and can say whether an address is in a regulatory floodplain. Tarrant County is Wind Zone I under Texas Occupations Code Section 1201.256. Fort Worth extends toward nearby counties, so confirm the county for the exact tract. Utility hookups are estimated by phone, then bid after a contractor visits. See [what's included in setup](/whats-included-in-setup) and [how pricing works](/how-pricing-works).",
       },
       {
         heading: "Choosing a home for a Fort Worth-area site",
-        body: "Compare homes on browse. If you still need land, see land and home packages. Dallas is the nearby live city page if you are also looking east. Send the address and photos of the entrance so we can confirm the delivery plan.",
+        body: "Compare homes on [browse](/browse). If you still need land, see [land and home packages](/land-home-packages). [Dallas](/mobile-homes-dallas-tx) is the nearby live city page if you are also looking east. Send the address and photos of the entrance so we can confirm the delivery plan.",
       },
     ],
     faq: [
+      {
+        q: "Who permits a septic system inside Fort Worth city limits?",
+        a: "The City of Fort Worth Environmental Services Department permits and inspects on-site sewage facilities inside the city.",
+      },
+      {
+        q: "What lot size does Tarrant County require for a new septic system?",
+        a: "Tarrant County's November 11, 2025 order says subdivisions of single-family dwellings need lots of at least one acre, net of drainage and floodplain easements.",
+      },
       {
         q: "Who reviews floodplain building questions in Fort Worth?",
         a: "The City of Fort Worth Floodplain Management group reviews applications to build in the floodplain and provides floodplain information for an address.",
       },
       {
-        q: "Which appraisal district covers Fort Worth?",
-        a: "The Tarrant Appraisal District appraises property in Tarrant County.",
-      },
-      {
         q: "Is Tarrant County in Wind Zone II?",
         a: "No. Tarrant County is Wind Zone I. It is not on the Wind Zone II list in Texas Occupations Code Section 1201.256.",
       },
-      {
-        q: "Is every Fort Worth address in Tarrant County?",
-        a: "No. Confirm the county for the exact tract. The city or county office for that address is the one to ask about permits and floodplain rules.",
-      },
     ],
   },
+
 }
 
 export function cityPolish(slug: string): CityPolish | undefined {

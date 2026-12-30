@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
+import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import PaymentFootnote from '@/components/PaymentFootnote'
@@ -157,138 +158,125 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  <>
  <JsonLd data={graph([orgRef(), { ...webPageJsonLd, '@context': undefined }, { ...breadcrumbJsonLd, '@context': undefined }, { ...faqJsonLd, '@context': undefined }, productJsonLd])} />
 
- <section className="bg-navy px-5 py-14 text-white sm:py-16">
- <div className="mx-auto w-full max-w-[1240px]">
- <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{p.locationLabel} · Land-Home Package</p>
- <h1 className="m-0 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{packageName(p)}</h1>
- <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90">{INTRO[p.acres]}</p>
- </div>
- </section>
+ <PageHero
+ eyebrow={`${p.locationLabel} · Land-Home Package`}
+ title={packageName(p)}
+ crumbs={[
+ { label: 'Home', href: '/' },
+ { label: 'Land-Home Packages', href: LAND_HOME_HUB_PATH },
+ { label: packageName(p) },
+ ]}
+ >
+ <p>{INTRO[p.acres]}</p>
+ </PageHero>
 
- <section style={{ background: 'var(--color-canvas)', padding: '32px 0 40px' }}>
- <div className="bmh-container">
- {/* Gallery: head image, the two parcel aerials, then the shared example photos. */}
+ <PageSection>
  <PackageGallery items={packageGallery(p)} />
- <div className="bmh-spacer-md" />
- <div className="bmh-lh-detail">
- <div className="bmh-lh-panel">
- <h2 className="bmh-city-h3">Package details</h2>
- <dl className="bmh-lh-specs">
- <div><dt>Lot</dt><dd>{p.acres} acres</dd></div>
- <div><dt>Bedrooms</dt><dd>{S.beds}</dd></div>
- <div><dt>Bathrooms</dt><dd>{S.baths}</dd></div>
- <div><dt>Square feet</dt><dd>{S.sqft.toLocaleString('en-US')}</dd></div>
- <div><dt>Home</dt><dd>{S.wideType}</dd></div>
- <div><dt>Utilities</dt><dd>All utilities connected to the house</dd></div>
+ <div className="mt-8 grid gap-6 lg:grid-cols-2">
+ <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+ <h2 className="m-0 text-xl font-bold text-navy">Package details</h2>
+ <dl className="mt-4 grid grid-cols-2 gap-3 text-sm text-slate-700">
+ <div><dt className="font-semibold text-navy">Lot</dt><dd className="m-0">{p.acres} acres</dd></div>
+ <div><dt className="font-semibold text-navy">Bedrooms</dt><dd className="m-0">{S.beds}</dd></div>
+ <div><dt className="font-semibold text-navy">Bathrooms</dt><dd className="m-0">{S.baths}</dd></div>
+ <div><dt className="font-semibold text-navy">Square feet</dt><dd className="m-0">{S.sqft.toLocaleString('en-US')}</dd></div>
+ <div><dt className="font-semibold text-navy">Home</dt><dd className="m-0">{S.wideType}</dd></div>
+ <div><dt className="font-semibold text-navy">Utilities</dt><dd className="m-0">All utilities connected to the house</dd></div>
  </dl>
  </div>
- <div className="bmh-lh-panel bmh-lh-price">
+ <div className="rounded-2xl border border-slate-200 bg-navy-50 p-5">
  <PriceModeToggle placement="land-home" />
- <div className="bmh-spacer-sm" />
+ <div className="mt-4">
  <PackagePrice price={p.price} monthlyPayment={p.monthlyPayment} variant="detail" />
+ </div>
  <PaymentFootnote disclosure={PACKAGE_PAYMENT_DISCLOSURE} style={{ marginTop: 12 }} />
  </div>
  </div>
- </div>
- </section>
+ </PageSection>
 
- {/* The owner's description, below the price and above "Choose your own home". */}
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">About this lot</h2>
+ <PageSection tone="soft" width="prose">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">About this lot</h2>
+ <div className="mt-4">
  <PackageDescription facts={p.facts} lots={[{ acres: p.acres, home: p.home }]} />
  </div>
- </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">This package</h2>
- <p className="bmh-lead" style={{ marginTop: 12 }}>
+ <PageSection width="prose">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">This package</h2>
+ <p className="mt-4 text-base leading-relaxed text-slate-600">
  Sold by Texas Mobile Home Co. This {p.acres}-acre lot and a home are sold together, with all utilities.
  The home shown is a {S.beds}-bed, {S.baths}-bath double wide with {S.sqft.toLocaleString('en-US')} square feet.
  You can choose a different home. The cash price is ${p.price.toLocaleString('en-US')}. The estimated monthly
  payment is ${p.monthlyPayment.toLocaleString('en-US')} per month. The payment note under the price explains the estimate.
  </p>
- </div>
- <div className="bmh-spacer-lg" />
+ <div className="mt-10">
  <LandHomeFinancing />
- <div className="bmh-spacer-lg" />
+ </div>
+ <div className="mt-10">
  <LandHomeDelivery floresville />
  </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose bmh-faq-speakable">
- <h2 className="bmh-city-h2">Package questions</h2>
- <div className="bmh-spacer-sm" />
+ <PageSection tone="soft" width="prose">
+ <div className="bmh-faq-speakable">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Package questions</h2>
+ <div className="mt-5">
  <FaqAccordion items={faq} defaultOpen={0} />
  </div>
- <div className="bmh-spacer-md" />
+ </div>
+ <div className="mt-6">
  <LandHomeLinkRow
  links={[
- { href: '/browse', label: 'Browse homes →' },
- { href: '/blog/how-to-put-a-mobile-home-on-your-land-in-texas', label: 'Putting a home on land you already own →' },
- { href: '/contact', label: 'Contact →' },
- { href: '/whats-included-in-setup', label: 'What’s included in setup →' },
+ { href: '/browse', label: 'Browse homes' },
+ { href: '/blog/how-to-put-a-mobile-home-on-your-land-in-texas', label: 'Putting a home on land you already own' },
+ { href: '/contact', label: 'Contact' },
+ { href: '/whats-included-in-setup', label: 'What’s included in setup' },
  ]}
  />
  </div>
- </section>
+ </PageSection>
 
  <GoogleReviewLinks />
 
- <section className="bmh-surface-card" style={{ padding: '32px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">Choose your own home</h2>
- <p className="bmh-lead" style={{ marginTop: 12 }}>
+ <PageSection>
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Choose your own home</h2>
+ <p className="mt-4 text-base leading-relaxed text-slate-600">
  The package shown has a {S.beds}-bed, {S.baths}-bath home. You can choose your own home instead.
  </p>
- <div className="bmh-spacer-sm" />
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
- <TrackedLink href="/browse" event="land_home_cta" params={{ cta: 'browse_homes', page }} className="bmh-pill bmh-pill-static">
- Browse homes →
+ <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
+ <TrackedLink href="/browse" event="land_home_cta" params={{ cta: 'browse_homes', page }} className="text-navy underline-offset-2 hover:underline">
+ Browse homes
  </TrackedLink>
- <TrackedLink href="tel:+18303811309" event="land_home_cta" params={{ cta: 'phone_choose_home', page }} className="bmh-pill bmh-pill-static">
+ <TrackedLink href="tel:+18303811309" event="land_home_cta" params={{ cta: 'phone_choose_home', page }} className="text-navy underline-offset-2 hover:underline">
  Call (830) 381-1309
  </TrackedLink>
  </div>
- </div>
- </div>
- </section>
+ </PageSection>
 
  <section aria-labelledby="lh-cta-heading" className="bg-navy">
  <div className="mx-auto w-full max-w-[1240px] px-5 py-12 text-center sm:py-14 lg:px-8">
  <h2 id="lh-cta-heading" className="m-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
  Talk to us about the {p.acres}-acre package
  </h2>
- <div className="bmh-spacer-md" />
+ <div className="mt-6">
  <PackageCtas page={page} center onDark />
+ </div>
  </div>
  </section>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '32px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <Link href={LAND_HOME_HUB_PATH} className="bmh-btn bmh-btn-secondary">
- ← All three Floresville packages
+ <PageSection>
+ <Link href={FLORESVILLE_PACKAGES_PATH} className="font-semibold text-navy underline-offset-2 hover:underline">
+ All three Floresville packages
  </Link>
- <div className="bmh-spacer-md" />
- <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+ <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
  {others.map((o) => (
- <Link key={o.slug} href={packagePath(o)} className="bmh-pill bmh-pill-static">
- {packageName(o)} →
+ <Link key={o.slug} href={packagePath(o)} className="text-navy underline-offset-2 hover:underline">
+ {packageName(o)}
  </Link>
  ))}
- <Link href={LAND_HOME_HUB_PATH} className="bmh-pill bmh-pill-static">Land-Home Packages in Texas →</Link>
+ <Link href={LAND_HOME_HUB_PATH} className="text-navy underline-offset-2 hover:underline">Land-Home Packages in Texas</Link>
  </div>
- </div>
- </div>
- </section>
+ </PageSection>
  </>
  )
 }

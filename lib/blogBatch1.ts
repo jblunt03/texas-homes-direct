@@ -13,7 +13,7 @@ Texas Mobile Home Co delivers new manufactured homes all over Texas with its own
 
 We deliver throughout Texas.
 
-The cash price of a home covers the home. Delivery and setup are quoted separately if you pay cash. If you finance, delivery and setup are included in your estimated monthly payment. That split is explained in more detail on our [how pricing works](/how-pricing-works) and [what’s included in setup](/whats-included-in-setup) pages.
+The cash price of a home covers the home. Delivery and setup are quoted separately if you pay cash. Delivery and setup are quoted separately and are not included in the listed monthly estimate. That split is explained in more detail on our [how pricing works](/how-pricing-works) and [what’s included in setup](/whats-included-in-setup) pages.
 
 See [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas).
 
@@ -27,7 +27,7 @@ To get a delivery quote, [contact us](/contact) or call (830) 381-1309.`,
  },
  {
  q: 'Is delivery included in the cash price?',
- a: 'No. The cash price covers the home. Delivery and setup are quoted separately if you pay cash. If you finance, delivery and setup are included in your estimated monthly payment.',
+ a: 'No. The cash price covers the home. Delivery and setup are quoted separately if you pay cash. Delivery and setup are quoted separately and are not included in the listed monthly estimate.',
  },
  {
  q: 'Where does Texas Mobile Home Co deliver?',
@@ -53,7 +53,7 @@ const DELIVERY_TIMING = {
 
 “Setup” is everything that happens on your property between delivery and move-in. Our [setup checklist](/whats-included-in-setup) walks through that work: water and electric hookup, septic when it is needed, the base pad, blocking, tie-down, underpinning, skirting, trim out, and AC. This post does not add costs or a different checklist.
 
-Texas Mobile Home Co delivers all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate here. If you pay cash, delivery and setup are quoted separately from the cash price of the home. If you finance, delivery and setup are included in your estimated monthly payment. See [how pricing works](/how-pricing-works) and our companion post, [how delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas).
+Texas Mobile Home Co delivers all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate here. If you pay cash, delivery and setup are quoted separately from the cash price of the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate. See [how pricing works](/how-pricing-works) and our companion post, [how delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas).
 
 We deliver throughout Texas.
 

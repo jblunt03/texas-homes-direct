@@ -5,7 +5,11 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How Texas Mobile Home Co handles information you send when you call or use the contact form.',
   alternates: { canonical: `${SITE_ORIGIN}/privacy` },
-  robots: { index: false, follow: false },
+  openGraph: {
+    title: 'Privacy Policy',
+    description: 'How Texas Mobile Home Co handles information you send when you call or use the contact form.',
+    url: `${SITE_ORIGIN}/privacy`,
+  },
 }
 
 export default function PrivacyPage() {

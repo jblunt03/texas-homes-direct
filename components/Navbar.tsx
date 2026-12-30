@@ -22,6 +22,7 @@ const HOMES_LINKS: NavItem[] = [
 const LEARN_LINKS: NavItem[] = [
   { href: '/how-pricing-works', label: 'How Pricing Works' },
   { href: '/calculator', label: 'Calculator' },
+  { href: '/financing', label: 'Financing' },
   { href: '/whats-included-in-setup', label: "What's Included in Setup" },
   { href: '/manufactured-vs-mobile-home', label: 'Manufactured vs. Mobile' },
   { href: '/blog', label: 'Blog' },

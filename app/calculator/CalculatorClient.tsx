@@ -9,23 +9,18 @@ import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
 import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
 import { isTinyHome } from '@/lib/tinyHomes'
-import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import { PAYMENT_APR, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
 import {
-  CREDIT_TIERS,
   CUSTOMIZE_OPTIONS,
-  DEFAULT_CREDIT_TIER,
   DEFAULT_DOWN_PAYMENT_PCT,
   DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
   FINANCING_DISCLOSURE,
-  SITE_IMPROVEMENTS_NOTE,
-  creditTier,
+  SETUP_SEPARATE_NOTE,
   deliveryEstimate,
   isTexasZip,
-  monthlyPayment,
   optionTotal,
-  type CreditTierId,
   type CustomizeOptionId,
   type DeliveryHomeType,
   type DownPaymentPct,
@@ -34,7 +29,6 @@ import {
 const PRICE_MIN = 45000
 const PRICE_MAX = 170000
 const PRICE_DEFAULT = 95000
-const TERM_YEARS = 25
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
 function moneyMo(n: number) {
@@ -50,7 +44,6 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const [price, setPrice] = useState(PRICE_DEFAULT)
   const [homeType, setHomeType] = useState<DeliveryHomeType>('single')
   const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(DEFAULT_DOWN_PAYMENT_PCT)
-  const [tierId, setTierId] = useState<CreditTierId>(DEFAULT_CREDIT_TIER)
   const [zip, setZip] = useState('')
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...EMPTY_OPTIONS })
 
@@ -59,8 +52,6 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const estimatedTotal = price + (delivery?.amount ?? 0) + extras
   const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
-  const financed = Math.max(0, estimatedTotal - downPayment)
-  const tier = creditTier(tierId)
   const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
@@ -159,7 +150,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </div>
             </fieldset>
 
-            <p className="mt-5 text-sm text-slate-600">Estimate uses 9% APR and a 25-year term.</p>
+            <p className="mt-5 text-sm text-slate-600">Estimate uses {PAYMENT_APR}% APR and a {PAYMENT_TERM_YEARS}-year term.</p>
 
             <div className="mt-5">
               <label htmlFor="calc-zip" className="mb-1 block text-sm font-semibold text-navy">What&rsquo;s your ZIP code?</label>
@@ -173,11 +164,13 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                 placeholder="Enter Texas ZIP"
                 className="h-12 w-full rounded-xl border border-slate-200 px-3 text-[15px] text-navy"
               />
-              <p className="mb-0 mt-2 text-sm text-slate-600">
-                {delivery
-                  ? `ZIP ${delivery.zip} is in Texas (${delivery.zone}).`
-                  : 'Enter Texas ZIP'}
-              </p>
+              {delivery ? (
+                <p className="mb-0 mt-2 text-sm text-slate-600">
+                  ZIP {delivery.zip} is in Texas ({delivery.zone}).
+                </p>
+              ) : zip.length === 5 ? (
+                <p className="mb-0 mt-2 text-sm text-slate-600">That ZIP is not in Texas.</p>
+              ) : null}
             </div>
 
             <OptionalAddOns
@@ -194,7 +187,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                 <IncludedWithBasePrice />
                 <div className="flex justify-between gap-3">
                   <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
-                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
+                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Added after a Texas ZIP'}</dd>
                 </div>
                 {selectedAddons.map((opt) => (
                   <div key={opt.id} className="flex justify-between gap-3">
@@ -207,8 +200,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                   <dd className="m-0">{formatCash(estimatedTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-sm font-semibold text-navy">Site improvements not included</p>
-              <p className="mb-0 mt-1 text-xs leading-relaxed text-slate-600">{SITE_IMPROVEMENTS_NOTE}</p>
+              <p className="mb-0 mt-3 text-sm text-slate-600">{SETUP_SEPARATE_NOTE}</p>
             </div>
 
             <div className="rounded-2xl bg-navy-50 p-5">
@@ -224,7 +216,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </dl>
               <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
               <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative {TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), 9% APR.
+                Illustrative {PAYMENT_TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), {PAYMENT_APR}% APR.
               </p>
             </div>
 

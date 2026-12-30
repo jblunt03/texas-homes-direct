@@ -1,29 +1,22 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
 import {
-  CREDIT_TIERS,
   CUSTOMIZE_OPTIONS,
-  DEFAULT_CREDIT_TIER,
-  DEFAULT_DOWN_PAYMENT_PCT,
   DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
   FINANCING_DISCLOSURE,
-  SITE_IMPROVEMENTS_NOTE,
-  TERM_YEARS,
-  creditTier,
+  SETUP_SEPARATE_NOTE,
   deliveryEstimate,
   isTexasZip,
-  monthlyPayment,
   optionTotal,
 } from '@/lib/customizeConfig'
-import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import { PAYMENT_APR, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
 import {
-  type CreditTierId,
   type CustomizeOptionId,
   type DeliveryHomeType,
   type DownPaymentPct,
@@ -51,12 +44,10 @@ export default function CustomizeHome({
   open: boolean
   quote: QuoteState
   onClose: () => void
-  onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'creditTier' | 'options' | 'countyZip'>) => void
+  onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'options' | 'countyZip'>) => void
 }) {
   const [tab, setTab] = useState<PayMode>(quote.payMode)
   const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(quote.downPaymentPct)
-  const [termYears, setTermYears] = useState<15 | 20 | 25>(quote.termYears)
-  const [tierId, setTierId] = useState<CreditTierId>(quote.creditTier)
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...quote.options })
   const [zip, setZip] = useState(quote.countyZip)
 
@@ -64,8 +55,6 @@ export default function CustomizeHome({
     if (!open) return
     setTab(quote.payMode)
     setDownPaymentPct(quote.downPaymentPct)
-    setTermYears(quote.termYears)
-    setTierId(quote.creditTier)
     setOptions({ ...quote.options })
     setZip(quote.countyZip)
     const prev = document.body.style.overflow
@@ -84,16 +73,16 @@ export default function CustomizeHome({
   const extras = optionTotal(options)
   const estimatedTotal = price + (delivery?.amount ?? 0) + extras
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
-  const financed = Math.max(0, estimatedTotal - downPayment)
-  const tier = creditTier(tierId)
   const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   const zipReady = zip.length === 5
   const texasZip = isTexasZip(zip)
-  const zipMessage = !zip || !zipReady || !texasZip
-    ? 'Enter Texas ZIP'
-    : `ZIP ${zip} is in Texas (${delivery?.zone}). The delivery estimate is in the price breakdown.`
+  const zipMessage = zipReady && !texasZip
+    ? 'That ZIP is not in Texas.'
+    : zipReady && texasZip
+      ? `ZIP ${zip} is in Texas (${delivery?.zone}). The delivery estimate is in the price breakdown.`
+      : ''
 
   if (!open) return null
 
@@ -102,7 +91,7 @@ export default function CustomizeHome({
   }
 
   function requestQuote() {
-    onQuote({ payMode: tab, downPaymentPct, termYears, creditTier: tierId, options, countyZip: zip })
+    onQuote({ payMode: tab, downPaymentPct, termYears: PAYMENT_TERM_YEARS, options, countyZip: zip })
     onClose()
     window.setTimeout(() => {
       document.getElementById('quote-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -179,7 +168,7 @@ export default function CustomizeHome({
               </div>
             </fieldset>
 
-            <p className="mt-5 text-sm text-slate-600">Estimate uses 9% APR and a 25-year term.</p>
+            <p className="mt-5 text-sm text-slate-600">Estimate uses {PAYMENT_APR}% APR and a {PAYMENT_TERM_YEARS}-year term.</p>
             </>
             )}
 
@@ -197,7 +186,7 @@ export default function CustomizeHome({
                 className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy"
                 placeholder="Enter Texas ZIP"
               />
-              <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p>
+              {zipMessage ? <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p> : null}
             </div>
 
             <OptionalAddOns options={options} onToggle={toggle} />
@@ -214,7 +203,7 @@ export default function CustomizeHome({
                 <IncludedWithBasePrice />
                 <div className="flex justify-between gap-3">
                   <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
-                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Enter Texas ZIP'}</dd>
+                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Added after a Texas ZIP'}</dd>
                 </div>
                 {selectedAddons.map((opt) => (
                   <div key={opt.id} className="flex justify-between gap-3">
@@ -227,8 +216,7 @@ export default function CustomizeHome({
                   <dd className="m-0">{formatCash(estimatedTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-sm font-semibold text-navy">Site improvements not included</p>
-              <p className="mb-0 mt-1 text-xs leading-relaxed text-slate-600">{SITE_IMPROVEMENTS_NOTE}</p>
+              <p className="mb-0 mt-3 text-sm text-slate-600">{SETUP_SEPARATE_NOTE}</p>
             </div>
 
             {tab === 'financing' && (
@@ -254,7 +242,7 @@ export default function CustomizeHome({
               </dl>
               <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
               <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative 25-year term, {downPaymentPct}% down ({formatCash(downPayment)}), 9% APR.
+                Illustrative {PAYMENT_TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), {PAYMENT_APR}% APR.
               </p>
             </div>
             )}

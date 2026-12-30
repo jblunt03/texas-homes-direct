@@ -40,7 +40,7 @@ export default async function BrowsePage({
  const allListings = await fetchAllListings()
  const listings = allListings
  .filter((l) => l.status === 'Active' || l.status === 'Repo Deal')
- .map(({ region: _region, legacySlugs: _legacy, notionId: _notion, ...listing }) => listing)
+ .map(({ region: _region, notionId: _notion, ...listing }) => listing)
 
  return (
  <>

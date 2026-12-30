@@ -1,7 +1,8 @@
-import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
+import PageHero from '@/components/ui/PageHero'
+import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
@@ -128,107 +129,89 @@ export default function FloresvillePackagesPage() {
  }
 
  return (
- <div className="bmh-wide-inventory">
+ <div className="bg-white">
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
 
- <nav aria-label="Breadcrumb" style={{ background: 'var(--color-canvas)', padding: '16px 0 0' }}>
- <div className="bmh-container bmh-crumbs">
- <Link href="/">Home</Link>
- <span aria-hidden="true">/</span>
- <Link href={LAND_HOME_HUB_PATH}>Land-Home Packages</Link>
- <span aria-hidden="true">/</span>
- <span>Floresville, TX</span>
- </div>
- </nav>
-
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 32px' }}>
- <div className="bmh-container">
- <span className="bmh-eyebrow">Floresville, Texas</span>
- <h1 className="bmh-city-h1">
- Land and Home Packages in <em>Floresville, TX</em>
- </h1>
- <p className="bmh-lead bmh-explainer-lead">
+ <PageHero
+ eyebrow="Floresville, Texas"
+ title="Land and Home Packages in Floresville, TX"
+ crumbs={[
+ { label: 'Home', href: '/' },
+ { label: 'Land-Home Packages', href: LAND_HOME_HUB_PATH },
+ { label: 'Floresville, TX' },
+ ]}
+ >
+ <p className="bmh-explainer-lead">
  Texas Mobile Home Co has three land-home packages in Floresville, Texas, each a home and its lot
  sold together, with all utilities. The lots are 1.20, 1.05 and 0.75 acres. Each package
  shows a 2-bathroom double wide with 3 or 4 bedrooms and 1,493 to 2,280 square feet, and you can choose your own home
  instead.
  </p>
- </div>
- </section>
+ </PageHero>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '32px 0 40px' }} data-section="parcels">
- <div className="bmh-container">
- <h2 className="bmh-city-h2" style={{ margin: 0 }}>The Parcels</h2>
- <div className="bmh-spacer-md" />
+ <PageSection data-section="parcels">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">The Parcels</h2>
+ <div className="mt-6">
  <ParcelAerials />
  </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '32px 0 40px' }}>
- <div className="bmh-container">
- <div className="bmh-lh-toolbar">
- <h2 className="bmh-city-h2" style={{ margin: 0 }}>The Three Packages</h2>
+ <PageSection tone="soft">
+ <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">The Three Packages</h2>
  <PriceModeToggle placement="land-home" />
  </div>
- <div className="bmh-spacer-md" />
  <PackageGrid packages={FLORESVILLE} />
- </div>
- </section>
+ </PageSection>
 
- <section className="bmh-surface-card" style={{ padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">What Every Floresville Package Has in Common</h2>
+ <PageSection width="prose">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">What Every Floresville Package Has in Common</h2>
+ <div className="mt-4">
  <PackageDescription facts={FLORESVILLE[0].facts} lots={FLORESVILLE.map((p) => ({ acres: p.acres, home: p.home }))} />
  </div>
- </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
+ <PageSection tone="soft">
  <LandHomeFinancing />
- <div className="bmh-spacer-lg" />
+ <div className="mt-10">
  <LandHomeDelivery floresville />
  </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose bmh-faq-speakable">
- <h2 className="bmh-city-h2">Floresville Package Questions</h2>
- <div className="bmh-spacer-sm" />
+ <PageSection width="prose">
+ <div className="bmh-faq-speakable">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Floresville Package Questions</h2>
+ <div className="mt-5">
  <FaqAccordion items={FAQ_ITEMS} defaultOpen={0} />
  </div>
  </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '32px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h3 className="bmh-city-h3">Keep Exploring</h3>
- <div className="bmh-spacer-sm" />
+ <PageSection>
+ <h3 className="m-0 text-xl font-bold text-navy">Keep Exploring</h3>
+ <div className="mt-4">
  <LandHomeLinkRow
  links={[
- { href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages in Texas →' },
- ...FLORESVILLE.map((p) => ({ href: packagePath(p), label: `${packageName(p)} →` })),
+ { href: LAND_HOME_HUB_PATH, label: 'Land-Home Packages in Texas' },
+ ...FLORESVILLE.map((p) => ({ href: packagePath(p), label: packageName(p) })),
  ]}
  />
  </div>
- </div>
- </section>
+ </PageSection>
 
  <GoogleReviewLinks />
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '48px 0' }}>
- <div className="bmh-container" style={{ textAlign: 'center' }}>
- <h2 className="bmh-city-h2" style={{ maxWidth: 700, margin: '0 auto' }}>
+ <section className="bg-navy">
+ <div className="mx-auto w-full max-w-[1240px] px-5 py-12 text-center sm:py-14 lg:px-8">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
  Interested in a Floresville package?
  </h2>
- <div className="bmh-spacer-lg" />
- <PackageCtas page="floresville" center />
+ <div className="mt-6">
+ <PackageCtas page="floresville" center onDark />
+ </div>
  </div>
  </section>
  </div>

@@ -4,18 +4,16 @@ import { useMemo, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import {
   CUSTOMIZE_OPTIONS,
-  DEFAULT_CREDIT_TIER,
   DEFAULT_DOWN_PAYMENT_PCT,
   basePriceIncludeLabels,
-  creditTier,
   deliveryEstimate,
   isTexasZip,
   optionTotal,
-  type CreditTierId,
   type CustomizeOptionId,
   type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
+import { PAYMENT_TERM_YEARS } from '@/lib/paymentFormula'
 
 export type LandStatus = 'own' | 'looking' | 'package'
 export type PayMode = 'cash' | 'financing'
@@ -23,8 +21,7 @@ export type PayMode = 'cash' | 'financing'
 export type QuoteState = {
   payMode: PayMode
   downPaymentPct: DownPaymentPct
-  termYears: 15 | 20 | 25
-  creditTier: CreditTierId
+  termYears: typeof PAYMENT_TERM_YEARS
   options: Record<CustomizeOptionId, boolean>
   countyZip: string
   landStatus: LandStatus
@@ -37,8 +34,7 @@ export const EMPTY_OPTIONS: Record<CustomizeOptionId, boolean> = {
 export const DEFAULT_QUOTE: QuoteState = {
   payMode: 'cash',
   downPaymentPct: DEFAULT_DOWN_PAYMENT_PCT,
-  termYears: 25,
-  creditTier: DEFAULT_CREDIT_TIER,
+  termYears: PAYMENT_TERM_YEARS,
   options: { ...EMPTY_OPTIONS },
   countyZip: '',
   landStatus: 'own',
@@ -61,15 +57,13 @@ export function quoteText(homeName: string, price: number, quote: QuoteState, ho
     `Payment mode: ${quote.payMode === 'cash' ? 'Cash' : 'Financing'}`,
   ]
   if (quote.payMode === 'financing') {
-    const tier = creditTier(quote.creditTier)
     lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (if qualified)' : ''}`)
-    lines.push(`Credit class: ${tier.label}`)
-    lines.push('Term: 25 years')
+    lines.push(`Term: ${PAYMENT_TERM_YEARS} years`)
   }
   lines.push(
     delivery
       ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)}`
-      : 'Estimated delivery: Enter Texas ZIP',
+      : 'Estimated delivery: added after a Texas ZIP',
   )
   lines.push(`Selected add-ons: ${selected.length ? selected.map((o) => `${o.label} ${formatCash(o.defaultAmount)}`).join(', ') : 'None selected'}`)
   lines.push(`Estimated total: ${formatCash(total)}`)
@@ -104,8 +98,6 @@ export default function QuoteSummary({
   const delivery = deliveryEstimate(quote.countyZip, homeType)
   const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
   const total = price + (delivery?.amount ?? 0) + optionTotal(quote.options)
-  const tier = creditTier(quote.creditTier)
-
   async function copySummary() {
     try {
       await navigator.clipboard.writeText(summary)
@@ -140,12 +132,12 @@ export default function QuoteSummary({
           value={
             quote.payMode === 'cash'
               ? 'Cash'
-              : `Financing · ${quote.downPaymentPct}% down · ${tier.label}`
+              : `Financing · ${quote.downPaymentPct}% down · ${PAYMENT_TERM_YEARS}-year term`
           }
         />
         <Row
           label="Estimated delivery"
-          value={delivery ? `ZIP ${delivery.zip} · ${formatCash(delivery.amount)}` : 'Enter Texas ZIP'}
+          value={delivery ? `ZIP ${delivery.zip} · ${formatCash(delivery.amount)}` : 'Added after a Texas ZIP'}
         />
         <Row
           label="Selected add-ons"

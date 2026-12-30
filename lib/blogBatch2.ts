@@ -28,7 +28,7 @@ Wind zone is also separate from single-wide versus double-wide. Occupations Code
 ## Delivery either way
 Texas Mobile Home Co delivers new manufactured homes all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate in this article. [How delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas) and [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas) cover the quote and what happens once the home is on its way.
 
-The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.
+The cash price covers the home. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
 
 To talk through financing for your own situation, [contact us](/contact) or call (830) 381-1309.`,
  faq: [
@@ -146,7 +146,7 @@ If you have not confirmed that the tract can take a HUD-code home, do that first
 ## Know where water, wastewater, and power stand
 Setup is the work on the property after the home arrives. The list, including water, septic when the property needs it, electric, the base pad, block, tie-down, underpinning, skirting, trim-out, and air conditioning, is on [what's included in setup](/whats-included-in-setup). Tell us whether those services already reach the property or still have to be built. A new on-site sewage facility still needs its own authorization before construction, under Health and Safety Code Section 366.051.
 
-The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.
+The cash price covers the home. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
 
 ## Permits belong to the city or the county
 Ask the city, if the land is inside one, or the county if it is not, what has to be approved before the home is set. We do not publish their schedule. The schedule is not ours. Zoning, floodplain, and recorded restrictions are covered in the land checklist linked above.

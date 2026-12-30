@@ -35,7 +35,7 @@ const CheckIcon = () => (
 const FAQ = [
  {
  q: 'Does the cash price ever change after I’ve committed to a home?',
- a: 'No. The cash price is locked — AC, appliances, trim out, wood steps, tax, title, and license are included. Delivery and setup are quoted separately, or included in your estimated monthly payment if you finance.',
+ a: 'No. The cash price is locked — AC, appliances, trim out, wood steps, tax, title, and license are included. Delivery and setup are quoted separately, and are not included in the listed monthly estimate.',
  },
  {
  q: 'Why can’t you just give me one number that includes utilities?',
@@ -55,7 +55,7 @@ const FAQ = [
  },
  {
  q: 'Is setup part of the home price, or a separate cost?',
- a: 'It depends on how you buy: with the cash price it’s quoted separately; if you finance, it’s included in your estimated monthly payment. See our full breakdown of everything setup covers.',
+ a: 'Setup is quoted separately. It is not in the cash price and it is not included in the listed monthly estimate. See our full breakdown of everything setup covers.',
  },
 ]
 
@@ -104,8 +104,7 @@ export default function HowPricingWorksPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'How Pricing Works' }]}
       >
         <p className="bmh-explainer-lead">
- The cash price covers the home. Delivery and setup are quoted separately. If you finance,
- they&rsquo;re included in your estimated monthly payment. Utility hookup costs depend on your
+ The cash price covers the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate. Utility hookup costs depend on your
  property and can&rsquo;t be known until someone&rsquo;s seen it. Here&rsquo;s exactly how each
  one works, and why we won&rsquo;t pretend to know your utility number over the phone.
  </p>
@@ -118,8 +117,7 @@ export default function HowPricingWorksPage() {
  <h2 className="bmh-city-h2">What the Cash Price Covers</h2>
  <p className="bmh-lead" style={{ marginTop: 12 }}>
  The cash price is firm and includes every item below — not a starting point that grows once
- you&rsquo;re a few steps into the process. Delivery and setup are quoted separately, or included
- in your estimated monthly payment if you finance.
+ you&rsquo;re a few steps into the process. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
  </p>
  </div>
 
@@ -192,8 +190,7 @@ export default function HowPricingWorksPage() {
  <div className="bmh-city-prose">
  <h3 className="bmh-city-h3">Putting It Together</h3>
  <p className="bmh-lead" style={{ marginTop: 12 }}>
- Your full total is the cash price, plus delivery and setup (quoted separately, or in your
- estimated monthly payment if you finance), plus the exact utility bid once it&rsquo;s been
+ Your full total is the cash price, plus delivery and setup (quoted separately and not included in the listed monthly estimate), plus the exact utility bid once it&rsquo;s been
  approved — numbers you&rsquo;ve seen before you sign anything. Nothing shows up afterward that
  isn&rsquo;t already accounted for in one of them.
  </p>

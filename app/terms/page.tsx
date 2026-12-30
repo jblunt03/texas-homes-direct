@@ -5,7 +5,11 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms for using the Texas Mobile Home Co website.',
   alternates: { canonical: `${SITE_ORIGIN}/terms` },
-  robots: { index: false, follow: false },
+  openGraph: {
+    title: 'Terms of Service',
+    description: 'Terms for using the Texas Mobile Home Co website.',
+    url: `${SITE_ORIGIN}/terms`,
+  },
 }
 
 export default function TermsPage() {
@@ -16,7 +20,7 @@ export default function TermsPage() {
         This website is operated by Texas Mobile Home Co. Listings, cash prices, and estimated monthly payments can change. An estimate is not a loan offer.
       </p>
       <p className="mt-4 text-base leading-relaxed text-slate-700">
-        The cash price covers the home. Delivery and setup are quoted separately. If you finance, delivery and setup are included in your estimated monthly payment.
+        The cash price covers the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
       </p>
       <p className="mt-4 text-base leading-relaxed text-slate-700">
         Sending a contact form or calling us does not reserve a home or create a sale. A sale happens only when both sides agree to written terms.

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
+import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
@@ -88,12 +89,6 @@ const FAQ = [
 
 const FAQ_ITEMS = withFaqHtml(FAQ)
 
-const Icon = ({ children }: { children: React.ReactNode }) => (
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
- {children}
- </svg>
-)
-
 export default function LandHomePackagesPage() {
  if (!LAND_HOME_PACKAGES) notFound()
 
@@ -144,174 +139,144 @@ export default function LandHomePackagesPage() {
  }
 
  return (
- <div className="bmh-wide-inventory bg-white">
+ <div className="bg-white">
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
 
- {/* 1. H1 + subline */}
- <section className="bg-navy px-5 py-16 text-center text-white sm:py-20">
- <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Land-Home Packages</p>
- <h1 className="mx-auto m-0 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">Land and Home Packages in Texas</h1>
- <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+ <PageHero
+ eyebrow="Land-Home Packages"
+ title="Land and Home Packages in Texas"
+ crumbs={[
+ { label: 'Home', href: '/' },
+ { label: 'Land-Home Packages' },
+ ]}
+ >
+ <p>
  Texas Mobile Home Co sells land-home packages across Texas. Our current inventory is in Floresville, Texas.
  </p>
- </section>
- <section style={{ background: 'var(--color-canvas)', padding: '24px 0 8px' }} data-section="intro">
- <div className="bmh-container">
- {/* 2. Strip */}
- <ul className="bmh-lh-strip" data-section="strip">
- <li>
- <Icon>
- <path d="M3 11 12 4l9 7" />
- <path d="M5 10v10h14V10" />
- </Icon>
- Lot and home together
- </li>
- <li>
- <Icon>
- <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" />
- </Icon>
- All utilities
- </li>
- <li>
- <Icon>
- <path d="M3 10.5 12 3l9 7.5" />
- <path d="M5 9.5V21h14V9.5" />
- <path d="M10 21v-6h4v6" />
- </Icon>
- Choose your own home
- </li>
- </ul>
- </div>
- </section>
+ </PageHero>
 
- {/* 3. Current Inventory */}
- <section style={{ background: 'var(--color-canvas)', padding: '32px 0 40px' }} data-section="inventory">
- <div className="bmh-container">
- <div className="bmh-lh-toolbar">
- <h2 className="bmh-city-h2" style={{ margin: 0 }}>Current Inventory</h2>
+ <PageSection tone="soft" data-section="intro">
+ <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3" data-section="strip">
+ {[
+ ['Lot and home together', 'M3 11 12 4l9 7'],
+ ['All utilities', 'M13 2 4 14h7l-1 8 9-12h-7l1-8z'],
+ ['Choose your own home', 'M3 10.5 12 3l9 7.5'],
+ ].map(([label]) => (
+ <li key={label} className="rounded-2xl border border-slate-200 bg-white p-5 text-center text-base font-semibold text-navy shadow-card">
+ {label}
+ </li>
+ ))}
+ </ul>
+ </PageSection>
+
+ <PageSection data-section="inventory">
+ <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Current Inventory</h2>
  <PriceModeToggle placement="land-home" />
  </div>
- <div className="bmh-spacer-md" />
  <PackageGrid packages={PACKAGES} />
- <div className="bmh-spacer-md" />
- <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
- <span className="bmh-caption">Browse by location:</span>
- {locations.map(([path, label]) => (
- <span key={path} className="bmh-pill bmh-pill-static">
- {label}
+ <p className="mt-6 text-sm text-slate-600">
+ Browse by location:{' '}
+ {locations.map(([path, label], i) => (
+ <span key={path}>
+ {i > 0 ? ', ' : ''}
+ <Link href={path} className="font-semibold text-navy">{label}</Link>
  </span>
  ))}
- </div>
- </div>
- </section>
+ </p>
+ </PageSection>
 
- {/* 4. Definition, how it works, FAQ, CTAs */}
- <section className="bmh-surface-card" style={{ padding: '40px 0' }} data-section="definition">
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">What Is a Land-Home Package?</h2>
- <p className="bmh-lead bmh-explainer-lead" style={{ marginTop: 12 }}>
+ <PageSection tone="soft" width="prose" data-section="definition">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">What Is a Land-Home Package?</h2>
+ <p className="bmh-explainer-lead mt-4 text-base leading-relaxed text-slate-600">
  A land-home package is a home and its lot sold together as one purchase. Texas Mobile Home Co
  sells land-home packages across Texas. Every package in our current inventory includes all utilities
  and shows an example home, and you can choose your own home instead.
  </p>
- <div className="bmh-spacer-md" />
- <h3 className="bmh-city-h3">How It Works</h3>
- <ol className="bmh-lh-steps bmh-lead">
+ <h3 className="mb-0 mt-8 text-xl font-bold text-navy">How It Works</h3>
+ <ol className="mt-4 list-decimal space-y-2 pl-5 text-base leading-relaxed text-slate-600">
  <li>Look through the current inventory above, or tell us where in Texas you&rsquo;d like a land-home package.</li>
  <li>Keep the home shown, or choose your own home instead.</li>
  <li>Request a free quote or call (830) 381-1309.</li>
  </ol>
- </div>
- </div>
- </section>
+ </PageSection>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
- <div className="bmh-city-prose bmh-faq-speakable">
- <h2 className="bmh-city-h2">Land-Home Package Questions</h2>
- <div className="bmh-spacer-sm" />
+ <PageSection width="prose">
+ <div className="bmh-faq-speakable">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Land-Home Package Questions</h2>
+ <div className="mt-5">
  <FaqAccordion items={FAQ_ITEMS} defaultOpen={0} />
  </div>
  </div>
- </section>
+ </PageSection>
 
  <section aria-labelledby="lh-cta-heading" className="bg-navy">
  <div className="mx-auto w-full max-w-[1240px] px-5 py-12 text-center sm:py-14 lg:px-8">
  <h2 id="lh-cta-heading" className="m-0 text-2xl font-bold tracking-tight text-white sm:text-3xl">
  Ready to talk about a land-home package?
  </h2>
- <div className="bmh-spacer-md" />
+ <div className="mt-6">
  <PackageCtas page="hub" center onDark />
- <div className="bmh-spacer-md" />
- <div className="flex flex-wrap justify-center gap-2.5">
- <Link href="/browse" className="bmh-pill bmh-pill-static">Browse Homes →</Link>
- <Link href="/cities" className="bmh-pill bmh-pill-static">Cities We Serve →</Link>
+ </div>
+ <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+ <Link href="/browse" className="text-white underline-offset-2 hover:underline">Browse Homes</Link>
+ <Link href="/cities" className="text-white underline-offset-2 hover:underline">Cities We Serve</Link>
  </div>
  </div>
  </section>
 
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0' }}>
- <div className="bmh-container">
+ <PageSection>
  <LandHomeFinancing />
- <div className="bmh-spacer-lg" />
+ <div className="mt-10">
  <LandHomeDelivery />
- <div className="bmh-spacer-lg" />
- <div className="bmh-city-prose">
- <h3 className="bmh-city-h3">More to read</h3>
- <div className="bmh-spacer-sm" />
+ </div>
+ <h3 className="mb-0 mt-10 text-xl font-bold text-navy">More to read</h3>
+ <div className="mt-4">
  <LandHomeLinkRow
  links={[
- { href: '/land-home-packages-floresville-tx', label: 'Floresville land-home packages →' },
- { href: '/cities', label: 'Cities we serve →' },
- { href: '/contact', label: 'Contact →' },
- { href: '/whats-included-in-setup', label: 'What’s included in setup →' },
- { href: '/how-pricing-works', label: 'How pricing works →' },
- { href: '/blog/how-manufactured-home-delivery-is-priced-in-texas', label: 'How delivery is priced →' },
- { href: '/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas', label: 'How long delivery and setup take →' },
+ { href: '/land-home-packages-floresville-tx', label: 'Floresville land-home packages' },
+ { href: '/cities', label: 'Cities we serve' },
+ { href: '/contact', label: 'Contact' },
+ { href: '/whats-included-in-setup', label: 'What’s included in setup' },
+ { href: '/how-pricing-works', label: 'How pricing works' },
+ { href: '/blog/how-manufactured-home-delivery-is-priced-in-texas', label: 'How delivery is priced' },
+ { href: '/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas', label: 'How long delivery and setup take' },
  ]}
  />
  </div>
- </div>
- </section>
+ </PageSection>
 
  <GoogleReviewLinks />
 
- {/* 5. Comparison — always last */}
- <section style={{ background: 'var(--color-canvas)', borderTop: '1px solid var(--color-hairline)', padding: '40px 0 56px' }} data-section="comparison">
- <div className="bmh-container">
- <div className="bmh-city-prose">
- <h2 className="bmh-city-h2">A Home Alone vs. a Land-Home Package</h2>
- </div>
- <div className="bmh-spacer-md" />
- <div className="bmh-lh-compare-wrap">
- <table className="bmh-lh-compare">
+ <PageSection tone="soft" data-section="comparison">
+ <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">A Home Alone vs. a Land-Home Package</h2>
+ <div className="mt-6 overflow-x-auto">
+ <table className="w-full border-collapse text-left text-sm text-slate-700">
  <thead>
- <tr>
- <th scope="col"><span className="bmh-visually-hidden">Topic</span></th>
- <th scope="col">Buying a home alone</th>
- <th scope="col">Floresville land-home packages</th>
+ <tr className="border-b border-slate-200">
+ <th scope="col" className="py-3 pr-4 font-semibold text-navy"><span className="sr-only">Topic</span></th>
+ <th scope="col" className="py-3 pr-4 font-semibold text-navy">Buying a home alone</th>
+ <th scope="col" className="py-3 font-semibold text-navy">Floresville land-home packages</th>
  </tr>
  </thead>
  <tbody>
- <tr>
- <th scope="row">Land</th>
- <td>You provide it</td>
- <td>Included, from 0.75 to 1.20 acres</td>
+ <tr className="border-b border-slate-200">
+ <th scope="row" className="py-3 pr-4 font-semibold text-navy">Land</th>
+ <td className="py-3 pr-4">You provide it</td>
+ <td className="py-3">Included, from 0.75 to 1.20 acres</td>
  </tr>
  <tr>
- <th scope="row">Utilities</th>
- <td>Estimated by phone, then bid exactly after our contractor visits</td>
- <td>All utilities</td>
+ <th scope="row" className="py-3 pr-4 font-semibold text-navy">Utilities</th>
+ <td className="py-3 pr-4">Estimated by phone, then bid exactly after our contractor visits</td>
+ <td className="py-3">All utilities</td>
  </tr>
  </tbody>
  </table>
  </div>
- </div>
- </section>
+ </PageSection>
  </div>
  )
 }

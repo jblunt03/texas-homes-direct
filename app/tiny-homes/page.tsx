@@ -22,7 +22,7 @@ export const revalidate = 3000
 const PAGE_URL = `${SITE_ORIGIN}/tiny-homes`
 const TITLE = 'Tiny Homes for Sale in Texas | Texas Mobile Home Co'
 const DESCRIPTION =
-  'Browse one-bedroom tiny homes from Texas Mobile Home Co. Every listing shows its exact square footage, floor plan, and photos or a 3D tour where available.'
+  'Browse the park-model tiny homes from Texas Mobile Home Co. Five homes, 396 to 399 square feet, with cash prices shown on each listing.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: 'What does Texas Mobile Home Co mean by a tiny home?',
-    a: 'A tiny home is any home we offer with exactly one bedroom, including the ones listed as park models. Definitions of “tiny home” vary, so each listing shows its exact square footage instead of relying on the label.',
+    a: 'A tiny home is one of the park-model homes on this page. The listing address ends in -tiny-home. A one-bedroom single wide is listed with the other single wides, not here. Each listing shows its exact square footage.',
   },
   {
     q: 'How can I see a tiny home’s size and layout?',
@@ -72,14 +72,14 @@ export default async function TinyHomesPage() {
     .filter((l) => (l.status === 'Active' || l.status === 'Repo Deal') && isTinyHome(l))
     .sort((a, b) => a.sqft - b.sqft)
 
-  const minSqft = homes.length ? homes[0].sqft : 0
-  const maxSqft = homes.length ? homes[homes.length - 1].sqft : 0
+  const minSqft = homes.length ? Math.min(...homes.map((h) => h.sqft)) : 0
+  const maxSqft = homes.length ? Math.max(...homes.map((h) => h.sqft)) : 0
+  const minPrice = homes.length ? Math.min(...homes.map((h) => h.price)) : 0
+  const maxPrice = homes.length ? Math.max(...homes.map((h) => h.price)) : 0
   const rangeLine =
     homes.length === 0
       ? null
-      : minSqft === maxSqft
-        ? `Our tiny homes are ${minSqft.toLocaleString()} square feet.`
-        : `Our tiny homes range from ${minSqft.toLocaleString()} to ${maxSqft.toLocaleString()} square feet.`
+      : `${homes.length} tiny homes, ${minSqft.toLocaleString()} to ${maxSqft.toLocaleString()} square feet, with cash prices from $${minPrice.toLocaleString()} to $${maxPrice.toLocaleString()}.`
 
   const itemList = {
     '@type': 'ItemList',
@@ -138,8 +138,8 @@ export default async function TinyHomesPage() {
         }
       >
         <p>
-          At Texas Mobile Home Co, a tiny home is any home with one bedroom. Definitions of
-          &ldquo;tiny home&rdquo; vary, so we don&rsquo;t lean on the label: every listing below
+          At Texas Mobile Home Co, the tiny homes are the park-model homes on this page. A
+          one-bedroom single wide is listed with the other single wides. Every listing below
           shows its exact square footage and floor plan, so you can compare the real size of each
           home before you reach out.
         </p>
@@ -157,7 +157,7 @@ export default async function TinyHomesPage() {
           </ul>
         ) : (
           <div className="rounded-2xl border border-slate-200 bg-navy-50 p-8 text-center">
-            <p className="m-0 text-lg text-slate-600">We don&rsquo;t have any one-bedroom homes listed right now.</p>
+            <p className="m-0 text-lg text-slate-600">We don&rsquo;t have any tiny homes listed right now.</p>
             <div className="mt-5">
               <Button href="/browse" size="lg">Browse all homes</Button>
             </div>
@@ -175,15 +175,14 @@ export default async function TinyHomesPage() {
           What does Texas Mobile Home Co call a tiny home?
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          A tiny home is any home we offer with exactly one bedroom, including the ones listed as park models.
-          Definitions of &ldquo;tiny home&rdquo; vary, so each listing shows its exact square footage instead of
-          relying on the label.
+          A tiny home is one of the park-model homes on this page. The listing address ends in -tiny-home.
+          A one-bedroom single wide is listed with the other single wides. Each listing shows its exact square footage.
         </p>
         <h2 className="mb-0 mt-10 text-2xl font-bold tracking-tight text-navy sm:text-3xl">
           Are park models included?
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          Yes. Every one-bedroom home we list appears here, including the homes described as park models.
+          Yes. The homes on this page are the park-model homes we list as tiny homes. A one-bedroom single wide is listed with the other single wides, not here.
         </p>
       </PageSection>
 

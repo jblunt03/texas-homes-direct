@@ -15,7 +15,6 @@ import { getCityBySlug } from '@/lib/cities'
 import Button from '@/components/ui/Button'
 import SectionHeading from '@/components/ui/SectionHeading'
 import HomeCard from '@/components/ui/HomeCard'
-import FeaturedStrip from '@/components/home/FeaturedStrip'
 import HomeSearchForm from '@/components/home/HomeSearchForm'
 import DealNotice from '@/components/DealNotice'
 
@@ -50,11 +49,6 @@ export default async function HomePage() {
  allListings.find((l) => l.beds === 5 && l.price === 119000),
  ].filter((l): l is Listing => Boolean(l))
  const typeOf = (l: Listing): 'single' | 'double' => (l.wideType === 'Double Wide' ? 'double' : 'single')
- const stripItems = bestSellers.map((l, i) => ({
- id: l.id,
- type: typeOf(l),
- node: <HomeCard listing={l} priority={i < 3} />,
- }))
  const tileImage = (t: 'single' | 'double') => active.find((l) => typeOf(l) === t && !isTinyHome(l))?.images[0] ?? '/pearl.jpg'
  const tinyImage = allListings.find((l) => isTinyHome(l) && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const launchCities = LAUNCH_CITY_SLUGS.map((slug) => getCityBySlug(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
@@ -96,12 +90,12 @@ export default async function HomePage() {
  />
  <div className="absolute inset-0 -z-10 bg-navy/70" aria-hidden="true" />
  <div className={`${wrap} pb-28 pt-16 text-center sm:pb-32 sm:pt-24 lg:pb-40 lg:pt-28`}>
- <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Real People, Real Prices · Family Owned</p>
+ <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white sm:text-base">Real People, Real Prices</p>
  <h1 className="mx-auto m-0 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
  Mobile homes in Texas
  </h1>
  <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
- Real People, Real Prices. Family Owned. New mobile homes in Texas, with the cash price shown on every listing.
+ Family-owned and faith-based. New mobile homes in Texas, with the cash price shown on every listing.
  </p>
  </div>
  </section>
@@ -118,7 +112,13 @@ export default async function HomePage() {
  <SectionHeading eyebrow="Inventory" title="Best Sellers" />
  <Button href="/browse" variant="outline">Browse all homes</Button>
  </div>
- <FeaturedStrip items={stripItems} />
+ <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-3">
+ {bestSellers.map((listing, i) => (
+ <li key={listing.id}>
+ <HomeCard listing={listing} priority={i < 3} />
+ </li>
+ ))}
+ </ul>
  {bestSellers.some(showsMonthlyPayment) && <PaymentFootnote />}
  </div>
  </section>

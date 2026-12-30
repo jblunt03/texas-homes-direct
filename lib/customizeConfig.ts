@@ -5,6 +5,12 @@
  * Other dollar amounts are illustrative defaults he can swap. None of these figures is a lender offer.
  */
 
+import {
+  PAYMENT_DOWN_PAYMENT_PCT,
+  PAYMENT_INSURANCE_MONTHLY,
+  PAYMENT_TAX_ESCROW_MONTHLY,
+} from '@/lib/paymentFormula'
+
 export type CustomizeOptionId = 'skirting'
 
 export type CustomizeOption = {
@@ -46,27 +52,9 @@ export const DOWN_PAYMENT_OPTIONS = [
 
 export type DownPaymentPct = (typeof DOWN_PAYMENT_OPTIONS)[number]['pct']
 
-export const DEFAULT_DOWN_PAYMENT_PCT: DownPaymentPct = 5
-
-export const TERM_YEARS = [15, 20, 25] as const
-
-export type CreditTierId = 'excellent' | 'good' | 'fair' | 'review'
-
-export type CreditTier = {
-  id: CreditTierId
-  label: string
-  /** Illustrative APR percent. Justin can swap these bands and rates. */
-  illustrativeApr: number
-}
-
-export const CREDIT_TIERS: CreditTier[] = [
-  { id: 'excellent', label: '720+', illustrativeApr: 7.49 },
-  { id: 'good', label: '669–719', illustrativeApr: 8.99 },
-  { id: 'fair', label: '620–668', illustrativeApr: 10.99 },
-  { id: 'review', label: 'Under 620', illustrativeApr: 12.99 },
-]
-
-export const DEFAULT_CREDIT_TIER: CreditTierId = 'good'
+export const DEFAULT_DOWN_PAYMENT_PCT: DownPaymentPct = PAYMENT_DOWN_PAYMENT_PCT
+export const ESTIMATED_INSURANCE_MONTHLY = PAYMENT_INSURANCE_MONTHLY
+export const ESTIMATED_TAX_ESCROW_MONTHLY = PAYMENT_TAX_ESCROW_MONTHLY
 
 export type DeliveryHomeType = 'single' | 'double'
 
@@ -140,33 +128,13 @@ export const DELIVERY_BAND_BY_ZIP_PREFIX: Record<string, DeliveryBand> = {
   '885': 'far',
 }
 
-/** Illustrative monthly insurance estimate. Justin can swap this. */
-export const ESTIMATED_INSURANCE_MONTHLY = 95
-
-/** Illustrative monthly property-tax / escrow estimate. Justin can swap this. */
-export const ESTIMATED_TAX_ESCROW_MONTHLY = 140
-
-export const SITE_IMPROVEMENTS_NOTE =
-  'Site improvements not included. Site prep, utilities, septic/well, and permits are quoted separately.'
+export const SETUP_SEPARATE_NOTE = 'Setup is quoted separately and is not included in this estimate.'
 
 export const FINANCING_DISCLOSURE =
   'Illustrative estimate only. Subject to lender, home type, and credit approval.'
 
-export function creditTier(id: CreditTierId): CreditTier {
-  return CREDIT_TIERS.find((t) => t.id === id) ?? CREDIT_TIERS[1]
-}
-
 export function optionTotal(selected: Record<CustomizeOptionId, boolean>): number {
   return CUSTOMIZE_OPTIONS.reduce((sum, opt) => sum + (selected[opt.id] ? opt.defaultAmount : 0), 0)
-}
-
-export function monthlyPayment(principal: number, apr: number, years: number): number {
-  if (principal <= 0) return 0
-  const r = apr / 100 / 12
-  const n = years * 12
-  if (r === 0) return principal / n
-  const factor = Math.pow(1 + r, n)
-  return (principal * r * factor) / (factor - 1)
 }
 
 /** Texas ZIP codes: 73301, 73344, 75001–79999, and 88510–88595. */

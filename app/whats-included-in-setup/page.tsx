@@ -56,7 +56,7 @@ const FAQ = [
  },
  {
  q: 'Is setup included in the home price, or is it extra?',
- a: 'Not in the cash price — setup is quoted separately. If you finance, it’s included in your estimated monthly payment. The one variable piece is the utility hookup cost, which depends on your property and is estimated by phone, then bid exactly once a contractor has seen the site. See our full pricing breakdown for how that works.',
+ a: 'Not in the cash price — setup is quoted separately. Setup is quoted separately and is not included in the listed monthly estimate. The one variable piece is the utility hookup cost, which depends on your property and is estimated by phone, then bid exactly once a contractor has seen the site. See our full pricing breakdown for how that works.',
  },
  {
  q: 'What’s the difference between underpinning and skirting?',
@@ -114,8 +114,7 @@ export default function WhatsIncludedInSetupPage() {
       >
         <p className="bmh-explainer-lead">
  &ldquo;Setup&rdquo; covers everything that happens on your property between delivery and move-in
- day. It&rsquo;s quoted separately from the cash price, or included in your estimated monthly
- payment if you finance, and it&rsquo;s more involved than just placing the home on the lot. Here&rsquo;s exactly what it includes.
+ day. It is quoted separately from the cash price and is not included in the listed monthly estimate. It is more involved than just placing the home on the lot. Here&rsquo;s exactly what it includes.
  </p>
       </PageHero>
 

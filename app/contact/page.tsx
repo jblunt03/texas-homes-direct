@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
  {
  q: 'Do you really deliver to all of Texas?',
- a: 'Yes — every corner of the state. Our crews coordinate transport, blocking, leveling, tie-down, and skirting. The cash price covers the home and delivery and setup are quoted separately — or included in your estimated monthly payment if you finance.',
+ a: 'Yes — every corner of the state. Our crews coordinate transport, blocking, leveling, tie-down, and skirting. The cash price covers the home and delivery and setup are quoted separately — and are not included in the listed monthly estimate.',
  },
  {
  q: 'Do I need to own land before I can buy?',

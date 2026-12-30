@@ -6,8 +6,6 @@ export interface Listing {
  * home is renamed or re-specced.
  */
  slug: string
- /** Earlier slugs for this home. Each 308-redirects to `slug` (next.config.mjs). */
- legacySlugs?: string[]
  /** YouTube video ID only (11 chars, no URL or tracking params). See CLAUDE.md "Listing videos". */
  youtubeId?: string
  title: string
@@ -43,7 +41,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-1',
  slug: 'lockhart-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-pigeon-3bed-2bath-double-wide'],
  youtubeId: 'DmrE8Mzmazw',
  notionId: '366875ae-20d8-8198-91df-ed233dae812f',
  title: 'The Lockhart',
@@ -85,7 +82,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-14',
  slug: 'smithville-texas-1-bed-1-bath-single-wide',
- legacySlugs: ['marathon-dove-1bed-1bath-single-wide'],
  notionId: '366875ae-20d8-81f5-8b3b-e2ad7d90ae63',
  title: 'The Smithville',
  dimensions: '16x40',
@@ -132,7 +128,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-15',
  slug: 'brownwood-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-gadwall-3bed-2bath-double-wide'],
  notionId: '366875ae-20d8-81fe-bb3c-dac472d2d3d0',
  title: 'The Brownwood',
  dimensions: '32x56',
@@ -181,7 +176,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-16',
  slug: 'giddings-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-pintail-4bed-2bath-double-wide'],
  notionId: '366875ae-20d8-8165-b36f-d700625f9c66',
  title: 'The Giddings',
  dimensions: '32x64',
@@ -224,7 +218,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-17',
  slug: 'brenham-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-spoonbill-3bed-2bath-single-wide'],
  notionId: '366875ae-20d8-8143-8a89-d106341f8408',
  title: 'The Brenham',
  dimensions: '16x76',
@@ -279,7 +272,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-18',
  slug: 'bellville-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-redhead-3bed-2bath-double-wide'],
  notionId: '366875ae-20d8-8125-ba8d-ea47f7a3b6c7',
  title: 'The Bellville',
  dimensions: '32x56',
@@ -335,7 +327,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-19',
  slug: 'sealy-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-woodduck-3bed-2bath-double-wide'],
  youtubeId: 'G_yBtL7BCME',
  notionId: '366875ae-20d8-8183-a4b7-fa3d47ff3a02',
  title: 'The Sealy',
@@ -388,7 +379,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-20',
  slug: 'rosenberg-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-widgeon-4bed-2bath-double-wide'],
  youtubeId: '5P2ZzqKecr4',
  notionId: '366875ae-20d8-8145-8753-c1a1a45ba4c1',
  title: 'The Rosenberg',
@@ -442,7 +432,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-21',
  slug: 'san-saba-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-mallard-4bed-2bath-double-wide'],
  youtubeId: 'TGmZiohzt_8',
  notionId: '366875ae-20d8-8131-ad8b-ca65fd45bf44',
  title: 'The San Saba',
@@ -498,7 +487,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-22',
  slug: 'trinity-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-coleman-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8107-9245-e9ca06de24c7',
  title: 'The Trinity',
  dimensions: '28x60',
@@ -536,7 +524,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-23',
  slug: 'gonzales-texas-2-bed-2-bath-single-wide',
- legacySlugs: ['marathon-amarillo-2bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-8133-a99b-f6737d54dc3f',
  title: 'The Gonzales',
  dimensions: '14x60',
@@ -567,7 +554,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-24',
  slug: 'canton-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-loving-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8137-82f8-c8c40d58c5a6',
  title: 'The Canton',
  dimensions: '32x56',
@@ -598,7 +584,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-25',
  slug: 'kaufman-texas-2-bed-2-bath-single-wide',
- legacySlugs: ['marathon-conroe-2bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-813b-8db6-d39597c70bc5',
  title: 'The Kaufman',
  dimensions: '16x56',
@@ -629,7 +614,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-26',
  slug: 'forney-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-katy-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-813c-ae76-c6c8bfe92b17',
  title: 'The Forney',
  dimensions: '16x68',
@@ -670,7 +654,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-27',
  slug: 'terrell-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-jasper-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8152-9fb1-c4be16f3d92b',
  title: 'The Terrell',
  dimensions: '32x48',
@@ -701,7 +684,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-28',
  slug: 'quinlan-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-hays-4bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8159-9dc1-ebb01d12084b',
  title: 'The Quinlan',
  dimensions: '28x76',
@@ -732,7 +714,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-29',
  slug: 'greenville-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-mesquite-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-815e-991c-fb3c7b03e456',
  title: 'The Greenville',
  dimensions: '16x76',
@@ -777,7 +758,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-30',
  slug: 'sulphur-springs-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-bell-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8164-b836-ce1b9ad49e3a',
  title: 'The Sulphur Springs',
  dimensions: '28x52',
@@ -808,7 +788,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-31',
  slug: 'mineola-texas-2-bed-1-bath',
- legacySlugs: ['marathon-terra-2bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-8168-a68d-c421b20209be',
  title: 'The Mineola',
  dimensions: '12x33',
@@ -848,7 +827,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-32',
  slug: 'quitman-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-brewster-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-816a-a56a-c58c2c255a2c',
  title: 'The Quitman',
  dimensions: '28x56',
@@ -886,7 +864,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-33',
  slug: 'gilmer-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-caldwell-4bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8179-8347-d972c1388df7',
  title: 'The Gilmer',
  dimensions: '28x56',
@@ -917,7 +894,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-34',
  slug: 'henderson-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-trinity-4bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-817e-9398-cc6c494c55ea',
  title: 'The Henderson',
  dimensions: '32x76',
@@ -948,7 +924,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-35',
  slug: 'carthage-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-bailey-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-818a-8ca2-edcd069e7e71',
  title: 'The Carthage',
  dimensions: '28x48',
@@ -979,7 +954,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-36',
  slug: 'montgomery-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-kendall-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-818b-96ff-cb4e597654eb',
  title: 'The Montgomery',
  dimensions: '32x52',
@@ -1010,7 +984,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-37',
  slug: 'jasper-texas-2-bed-2-bath-single-wide',
- legacySlugs: ['marathon-grapevine-2bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-8197-916a-f7426a32bf06',
  title: 'The Jasper',
  dimensions: '16x60',
@@ -1041,7 +1014,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-38',
  slug: 'woodville-texas-1-bed-1-bath-tiny-home',
- legacySlugs: ['marathon-jackson-1bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-81ab-9b2f-e827837ed0b2',
  title: 'The Woodville',
  dimensions: '12x33',
@@ -1082,7 +1054,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-39',
  slug: 'kountze-texas-2-bed-1-bath-single-wide',
- legacySlugs: ['marathon-abilene-2bed-1bath-single-wide'],
  notionId: '3ad875ae-20d8-81bd-bd12-fdea53170861',
  title: 'The Kountze',
  dimensions: '14x56',
@@ -1113,7 +1084,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-40',
  slug: 'silsbee-texas-2-bed-1-bath-single-wide',
- legacySlugs: ['marathon-ranger-2bed-1bath-single-wide'],
  notionId: '3ad875ae-20d8-81de-a2d5-c96e41a6bc9b',
  title: 'The Silsbee',
  dimensions: '18x50',
@@ -1144,7 +1114,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-41',
  slug: 'vidor-texas-1-bed-1-bath-tiny-home',
- legacySlugs: ['marathon-daniel-1bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-81e2-a3dc-c578881afef6',
  title: 'The Vidor',
  dimensions: "11'8\" x 34'",
@@ -1191,7 +1160,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-42',
  slug: 'la-vernia-texas-1-bed-1-bath-tiny-home',
- legacySlugs: ['marathon-chapman-1bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-81f8-8b4c-eb65dda94944',
  title: 'The La Vernia',
  dimensions: "15x32'8\"",
@@ -1234,7 +1202,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-43',
  slug: 'brazoria-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-pearland-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-81f9-bd86-d0ba23a5fb4a',
  title: 'The Brazoria',
  dimensions: '16x76',
@@ -1280,7 +1247,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-44',
  slug: 'sweeny-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-breckenridge-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-81fb-b616-f44f3e3843d8',
  title: 'The Sweeny',
  dimensions: '14x72',
@@ -1311,7 +1277,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-45',
  slug: 'onalaska-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-longview-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-8100-ad74-f019e585be60',
  title: 'The Onalaska',
  dimensions: '16x72',
@@ -1342,7 +1307,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-46',
  slug: 'crockett-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-dawson-4bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-810a-be18-ea8db13f808f',
  title: 'The Crockett',
  dimensions: '28x64',
@@ -1373,7 +1337,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-47',
  slug: 'whitehouse-texas-1-bed-1-bath-tiny-home',
- legacySlugs: ['marathon-lanny-1bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-810e-8142-f5bbc405f00e',
  title: 'The Whitehouse',
  dimensions: '12x33',
@@ -1418,7 +1381,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-48',
  slug: 'rusk-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['marathon-fisher-3bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-8115-a6df-fed5e0398f6c',
  title: 'The Rusk',
  dimensions: '28x68',
@@ -1449,7 +1411,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-49',
  slug: 'jacksonville-texas-2-bed-2-bath-single-wide',
- legacySlugs: ['marathon-cisco-2bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-8115-bf49-f57eedc329c1',
  title: 'The Jacksonville',
  dimensions: '16x56',
@@ -1480,7 +1441,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-50',
  slug: 'bullard-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-temple-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-812c-8a00-c5f3bf46038c',
  title: 'The Bullard',
  dimensions: '18x76',
@@ -1523,7 +1483,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-51',
  slug: 'chandler-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['marathon-grayson-4bed-2bath-double-wide'],
  notionId: '3ad875ae-20d8-812f-9a4b-ec626deaf660',
  title: 'The Chandler',
  dimensions: '28x76',
@@ -1570,7 +1529,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-52',
  slug: 'van-texas-1-bed-1-bath-tiny-home',
- legacySlugs: ['marathon-darrell-1bed-1bath-park-model'],
  notionId: '3ad875ae-20d8-8133-a302-d05d377a9bed',
  title: 'The Van',
  dimensions: '12x33',
@@ -1601,7 +1559,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-53',
  slug: 'wills-point-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['marathon-beaumont-3bed-2bath-single-wide'],
  notionId: '3ad875ae-20d8-8137-b253-d2ab5007712f',
  title: 'The Wills Point',
  dimensions: '14x68',
@@ -1632,7 +1589,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-54',
  slug: 'navasota-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-pronghorn-4bed-2bath-double-wide'],
  notionId: '3bd875ae-20d8-8050-bad5-f97e7dec670c',
  title: 'The Navasota',
  price: 129000,
@@ -1677,7 +1633,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-55',
  slug: 'livingston-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['fleetwood-armadillo-3bed-2bath'],
  notionId: '3bd875ae-20d8-8091-aea3-c0f6e578744b',
  title: 'The Livingston',
  price: 92000,
@@ -1718,7 +1673,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-56',
  slug: 'shepard-texas-3-bed-2-bath',
- legacySlugs: ['fleetwood-roadrunner-3bed-2bath'],
  notionId: '3bd875ae-20d8-80a6-8a9d-e6fbfee069d3',
  title: 'The Shepard',
  price: 104000,
@@ -1758,7 +1712,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-57',
  slug: 'conroe-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['fleetwood-bobcat-3bed-2bath-single-wide'],
  notionId: '3bd875ae-20d8-80c7-a7b5-f08b65f83ecb',
  title: 'The Conroe',
  price: 66000,
@@ -1795,7 +1748,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-58',
  slug: 'coldspring-texas-1-bed-1-bath-single-wide',
- legacySlugs: ['fleetwood-javelina-1bed-1bath-single-wide'],
  notionId: '3bd875ae-20d8-80cb-8ff1-d124a4e937d5',
  title: 'The Coldspring',
  price: 49000,
@@ -1825,7 +1777,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-59',
  slug: 'dayton-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-axis-3bed-2bath-double-wide'],
  notionId: '3be875ae-20d8-803f-be71-fde63ee602f5',
  title: 'The Dayton',
  price: 99000,
@@ -1872,7 +1823,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-60',
  slug: 'cleveland-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-moose-4bed-2bath-double-wide'],
  notionId: '3be875ae-20d8-8056-8533-f17479882e96',
  title: 'The Cleveland',
  price: 99000,
@@ -1911,7 +1861,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-61',
  slug: 'porter-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-jackrabbit-3bed-2bath-double-wide'],
  notionId: '3be875ae-20d8-8059-af79-e1a18b67487d',
  title: 'The Porter',
  price: 99000,
@@ -1956,7 +1905,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-62',
  slug: 'willis-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-peredavid-3bed-2bath-double-wide'],
  notionId: '3be875ae-20d8-8073-bdd1-c3ca6c229f74',
  title: 'The Willis',
  price: 129000,
@@ -2001,7 +1949,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-63',
  slug: 'splendora-texas-3-bed-2-bath-double-wide',
- legacySlugs: ['fleetwood-badger-3bed-2bath-double-wide'],
  notionId: '3be875ae-20d8-80c1-afc1-e635731fe6cb',
  title: 'The Splendora',
  price: 129000,
@@ -2047,7 +1994,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-64',
  slug: 'new-caney-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['fleetwood-raven-3bed-2bath-single-wide'],
  notionId: '3be875ae-20d8-807f-8cc4-ecc3a00ae3fc',
  title: 'The New Caney',
  price: 78000,
@@ -2085,7 +2031,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-65',
  slug: 'schulenburg-texas-2-bed-2-bath-single-wide',
- legacySlugs: ['fleetwood-coyote-2bed-2bath-single-wide'],
  notionId: '3bd875ae-20d8-80aa-b213-e72b2f5aeadd',
  title: 'The Schulenburg',
  price: 63000,
@@ -2115,7 +2060,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-66',
  slug: 'magnolia-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['fleetwood-rattlesnake-3bed-2bath-single-wide'],
  notionId: '3be875ae-20d8-80df-ab5f-fe15fd33264b',
  title: 'The Magnolia',
  price: 87000,
@@ -2153,7 +2097,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-92',
  slug: 'seguin-texas-3-bed-2-bath-single-wide',
- legacySlugs: ['jade-3bed-2bath-single-wide'],
  notionId: '3f9875ae-20d8-805c-98ce-cb9717b4e27b',
  title: 'The Seguin',
  price: 59000,
@@ -2191,7 +2134,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-93',
  slug: 'austin-texas-4-bed-2-bath-double-wide',
- legacySlugs: ['jasper-4bed-2bath-double-wide'],
  notionId: '3f9875ae-20d8-807c-881a-c7a2dab7084c',
  title: 'The Austin',
  price: 89000,
@@ -2237,7 +2179,6 @@ export const sampleListings: Listing[] = [
  {
  id: 'BMH-94',
  slug: 'lampasas-texas-5-bed-3-bath-double-wide',
- legacySlugs: ['2876-5bed-3bath-double-wide'],
  notionId: '3fa875ae-20d8-8070-ab7f-f578fd97a8dc',
  title: 'The Lampasas',
  price: 119000,

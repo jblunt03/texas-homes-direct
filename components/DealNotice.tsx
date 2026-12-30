@@ -7,7 +7,9 @@ export default function DealNotice() {
         <span className="hidden text-white/70 sm:inline" aria-hidden="true">
           ·
         </span>
-        <span className="whitespace-nowrap">Call (830) 381-1309</span>
+        <a href="tel:+18303811309" className="whitespace-nowrap text-white no-underline hover:underline">
+          Call (830) 381-1309
+        </a>
       </p>
     </div>
   )

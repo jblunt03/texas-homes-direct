@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 export default async function CalculatorPage() {
   const listings = (await fetchAllListings())
     .filter((l) => l.status === 'Active' || l.status === 'Repo Deal')
-    .map(({ region: _region, legacySlugs: _legacy, notionId: _notion, ...listing }) => listing)
+    .map(({ region: _region, notionId: _notion, ...listing }) => listing)
 
   return (
     <>

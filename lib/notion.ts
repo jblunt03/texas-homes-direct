@@ -104,7 +104,7 @@ function urlProp(page: PageObjectResponse, name: string): string | undefined {
 /** Image URLs — prefer the `Image URLs` text field (permanent), then Notion S3 attachments */
 function images(page: PageObjectResponse, slug: string): string[] {
  // The manifest is keyed by the slug at sync time, which may be a legacy one.
- const keys = [slug, ...(listingForNotionPage(page.id)?.legacySlugs ?? [])]
+ const keys = [slug]
  const synced = keys.map((k) => IMAGE_MANIFEST[k]?.images).find((imgs) => imgs && imgs.length > 0)
  if (synced && synced.length > 0) return synced
 

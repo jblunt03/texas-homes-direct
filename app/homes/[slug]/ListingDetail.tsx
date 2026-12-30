@@ -342,12 +342,11 @@ export default function ListingDetail({
               <span className="bmh-pm-pay-inline" data-pm="pay">{INCLUDED_HEADING.payment}</span>
             </h2>
             <ul data-included-list="" className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0 sm:grid-cols-2">
-              {listing.features.map((f, i) => (
+              {listing.features.filter((f) => !isDeliveryOrSetup(f)).map((f, i) => (
                 <li
                   key={i}
                   data-included-item=""
-                  {...(isDeliveryOrSetup(f) ? { 'data-pm': 'pay' } : {})}
-                  className={isDeliveryOrSetup(f) ? 'bmh-included-item bmh-pm-pay-li' : 'bmh-included-item'}
+                  className="bmh-included-item"
                   style={{ alignItems: 'flex-start', gap: 8, fontSize: 15 }}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ width: 16, height: 16, flexShrink: 0, marginTop: 3, color: 'var(--color-red, #C20834)' }}>
@@ -358,7 +357,7 @@ export default function ListingDetail({
               ))}
             </ul>
             {listing.features.some(isDeliveryOrSetup) && (
-              <p className="bmh-pm-cash-block mb-0 mt-4 text-sm text-slate-600" data-pm="cash" data-included-note="">
+              <p className="mb-0 mt-4 text-sm text-slate-600" data-included-note="">
                 {CASH_DELIVERY_NOTE}
               </p>
             )}
