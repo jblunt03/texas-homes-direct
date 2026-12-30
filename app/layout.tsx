@@ -34,7 +34,6 @@ export const metadata: Metadata = {
  keywords: [
  'manufactured homes Texas',
  'mobile homes for sale Texas',
- 'Clayton homes Texas',
  'manufactured home financing Texas',
  'tiny homes Texas',
  'San Antonio mobile homes',

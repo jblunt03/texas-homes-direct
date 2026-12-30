@@ -9,7 +9,7 @@ import JsonLd from '@/components/JsonLd'
 import { graph, WEBSITE_ID, ORG_ID } from '@/lib/schema'
 import { SITE_ORIGIN } from '@/lib/launch'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
-import { isFeatured, featuredRank } from '@/lib/featured'
+import { isTinyHome } from '@/lib/tinyHomes'
 import { LAUNCH_CITY_SLUGS, cityPath } from '@/lib/launch'
 import { getCityBySlug } from '@/lib/cities'
 import Button from '@/components/ui/Button'
@@ -43,18 +43,20 @@ export default async function HomePage() {
  // Featured strip: FEATURED (lib/featured.ts) first, in list order, then other Active homes
  // that have real photos. BMH-92 is held out of featured slots on purpose.
  const hasPhoto = (l: Listing) => Boolean(l.images[0]) && !(l.floorplanUrl && l.images[0] === l.floorplanUrl)
- const featured = allListings
- .filter((l) => l.status === 'Active' && l.id !== 'BMH-92' && (isFeatured(l.slug) || hasPhoto(l)))
- .sort((a, b) => featuredRank(a.slug) - featuredRank(b.slug))
- .slice(0, 8)
+ const active = allListings.filter((l) => l.status === 'Active' && hasPhoto(l))
+ const bestSellers = [
+ allListings.find((l) => l.beds === 4 && l.price === 89000),
+ allListings.find((l) => l.beds === 3 && l.price === 59000),
+ allListings.find((l) => l.beds === 5 && l.price === 119000),
+ ].filter((l): l is Listing => Boolean(l))
  const typeOf = (l: Listing): 'single' | 'double' => (l.wideType === 'Double Wide' ? 'double' : 'single')
- const stripItems = featured.map((l, i) => ({
+ const stripItems = bestSellers.map((l, i) => ({
  id: l.id,
  type: typeOf(l),
- node: <HomeCard listing={l} priority={i < 4} />,
+ node: <HomeCard listing={l} priority={i < 3} />,
  }))
- const tileImage = (t: 'single' | 'double') => featured.find((l) => typeOf(l) === t && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
- const tinyImage = allListings.find((l) => l.beds === 1 && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
+ const tileImage = (t: 'single' | 'double') => active.find((l) => typeOf(l) === t && !isTinyHome(l))?.images[0] ?? '/pearl.jpg'
+ const tinyImage = allListings.find((l) => isTinyHome(l) && hasPhoto(l))?.images[0] ?? '/pearl.jpg'
  const launchCities = LAUNCH_CITY_SLUGS.map((slug) => getCityBySlug(slug)).filter((c): c is NonNullable<typeof c> => Boolean(c))
 
  const homeGraph = graph([
@@ -92,15 +94,14 @@ export default async function HomePage() {
  sizes="100vw"
  className="-z-20 object-cover object-[center_65%]"
  />
- <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark/90 via-navy/70 to-navy/30" aria-hidden="true" />
- <div className={`${wrap} pb-28 pt-16 sm:pb-32 sm:pt-24 lg:pb-40 lg:pt-32`}>
- <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Family-owned · Faith-based</p>
- <h1 className="m-0 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
- The Dealership We Refused to Become.
+ <div className="absolute inset-0 -z-10 bg-navy/70" aria-hidden="true" />
+ <div className={`${wrap} pb-28 pt-16 text-center sm:pb-32 sm:pt-24 lg:pb-40 lg:pt-28`}>
+ <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Real People, Real Prices · Family Owned</p>
+ <h1 className="mx-auto m-0 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+ Mobile homes in Texas
  </h1>
- <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
- We&rsquo;re faith-based, family-owned, and built this company to bring honest, factory-direct pricing to Texas
- families — without the games other dealerships play.
+ <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+ Real People, Real Prices. Family Owned. New mobile homes in Texas, with the cash price shown on every listing.
  </p>
  </div>
  </section>
@@ -114,11 +115,11 @@ export default async function HomePage() {
  <section className="py-16 sm:py-20">
  <div className={wrap}>
  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
- <SectionHeading eyebrow="Inventory" title="Featured homes this week." />
+ <SectionHeading eyebrow="Inventory" title="Best Sellers" />
  <Button href="/browse" variant="outline">Browse all homes</Button>
  </div>
  <FeaturedStrip items={stripItems} />
- {featured.some(showsMonthlyPayment) && <PaymentFootnote />}
+ {bestSellers.some(showsMonthlyPayment) && <PaymentFootnote />}
  </div>
  </section>
 
@@ -130,18 +131,17 @@ export default async function HomePage() {
  <p className="mt-5 text-lg leading-relaxed text-slate-600">
  We&rsquo;re real people, not salesmen trying to max out your budget. So why are we so inexpensive? We sell
  homes directly from our factory to your lot — no middleman, no markup stacked on markup, no games. Just real
- pricing, financing built into the process from day one, and delivery and setup handled for you. Same quality
+ pricing, and financing explained in plain terms. Delivery and setup are quoted separately. Same quality
  home you&rsquo;d find at a dealership. Just the price it should actually be.
  </p>
  <p className="mt-4 text-lg leading-relaxed text-slate-600">
- We can handle the utilities too — septic, water, electric, whatever your lot needs — so the home is truly
- turnkey.
+ We can handle the utilities too — septic, water, electric, whatever your lot needs. Utility costs are estimated by phone, then bid on site.
  </p>
  </div>
  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card">
  <Image
- src="/homes/the-mallard/213CCA81-EDC0-4C8C-8804-8B2ACE3E4731.jpg.jpeg"
- alt="Texas Mobile Home Co The Mallard — black board-and-batten doublewide with cedar shutters on a Texas lot"
+ src="/homes/san-saba-texas-4-bed-2-bath-double-wide/photo-01.jpeg"
+ alt="Texas Mobile Home Co The San Saba — black board-and-batten doublewide with cedar shutters on a Texas lot"
  fill
  sizes="(max-width: 1024px) 100vw, 50vw"
  className="object-cover"
@@ -206,8 +206,8 @@ export default async function HomePage() {
  <SectionHeading eyebrow="Browse your way" title="Find the right fit." />
  <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
  {[
- { href: '/browse', label: 'Single-Wide', img: tileImage('single'), alt: 'Single-wide manufactured home' },
- { href: '/browse', label: 'Double-Wide', img: tileImage('double'), alt: 'Double-wide manufactured home' },
+ { href: '/browse?type=single', label: 'Single-Wide', img: tileImage('single'), alt: 'Single-wide manufactured home' },
+ { href: '/browse?type=double', label: 'Double-Wide', img: tileImage('double'), alt: 'Double-wide manufactured home' },
  { href: '/tiny-homes', label: 'Tiny Homes', img: tinyImage, alt: 'One-bedroom tiny home' },
  { href: '/land-home-packages', label: 'Land-Home Packages', img: '/lifestyle-hillcountry.jpg', alt: 'Texas land and home package setting' },
  { href: '/cities', label: 'Cities', img: '/pearl.jpg', alt: 'Manufactured home in Texas' },

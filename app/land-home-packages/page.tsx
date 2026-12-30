@@ -144,23 +144,20 @@ export default function LandHomePackagesPage() {
  }
 
  return (
- <div className="bmh-wide-inventory">
+ <div className="bmh-wide-inventory bg-white">
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
 
  {/* 1. H1 + subline */}
- <PageHero
- eyebrow="Land-Home Packages"
- title="Land and Home Packages in Texas"
- crumbs={[{ label: 'Home', href: '/' }, { label: 'Land-Home Packages' }]}
- >
- <p>
- Texas Mobile Home Co sells land-home packages across Texas. Our current inventory is in Floresville,
- Texas.
+ <section className="bg-navy px-5 py-16 text-center text-white sm:py-20">
+ <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Land-Home Packages</p>
+ <h1 className="mx-auto m-0 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">Land and Home Packages in Texas</h1>
+ <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+ Texas Mobile Home Co sells land-home packages across Texas. Our current inventory is in Floresville, Texas.
  </p>
- </PageHero>
+ </section>
  <section style={{ background: 'var(--color-canvas)', padding: '24px 0 8px' }} data-section="intro">
  <div className="bmh-container">
  {/* 2. Strip */}

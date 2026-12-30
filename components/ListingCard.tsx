@@ -39,7 +39,7 @@ export default function ListingCard({
   const subText = [
     listing.wideType ?? 'Singlewide',
     listing.year.toString(),
-    listing.manufacturer ?? '',
+    '',
   ]
     .filter(Boolean)
     .join(' · ')

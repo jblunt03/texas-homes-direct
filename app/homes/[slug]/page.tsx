@@ -90,9 +90,6 @@ export default async function HomeListingPage({
  ].slice(0, 3)
 
  const url = `${SITE_URL}/homes/${listing.slug}`
- const brandName = listing.manufacturer && listing.manufacturer !== 'Texas Mobile Home Co'
- ? listing.manufacturer
- : undefined
  const showOffer = listing.price > 0 && (listing.status === 'Active' || listing.status === 'Repo Deal')
  const product: Record<string, unknown> = {
  '@type': 'Product',
@@ -103,7 +100,6 @@ export default async function HomeListingPage({
  sku: listing.id,
  category: 'Manufactured home',
  }
- if (brandName) product.brand = { '@type': 'Brand', name: brandName }
  if (showOffer) product.offers = offerNode(url, listing.price)
 
  const pageGraph = graph([
@@ -130,8 +126,8 @@ export default async function HomeListingPage({
  <>
  <JsonLd data={pageGraph} />
  <ListingDetail
- listing={(({ region: _region, ...rest }) => rest)(listing)}
- related={related.map(({ region: _region, ...rest }) => rest)}
+ listing={(({ region: _region, legacySlugs: _legacy, notionId: _notion, ...rest }) => rest)(listing)}
+ related={related.map(({ region: _region, legacySlugs: _legacy, notionId: _notion, ...rest }) => rest)}
  featuredInCities={featuredInCities}
  promoActiveAtRender={isPromoActive()}
  />

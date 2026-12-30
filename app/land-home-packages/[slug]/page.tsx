@@ -157,18 +157,13 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  <>
  <JsonLd data={graph([orgRef(), { ...webPageJsonLd, '@context': undefined }, { ...breadcrumbJsonLd, '@context': undefined }, { ...faqJsonLd, '@context': undefined }, productJsonLd])} />
 
- <PageHero
- eyebrow={`${p.locationLabel} · Land-Home Package`}
- title={packageName(p)}
- crumbs={[
- { label: 'Home', href: '/' },
- { label: 'Land-Home Packages', href: LAND_HOME_HUB_PATH },
- { label: 'Floresville, TX' },
- { label: `${p.acres} Acres` },
- ]}
- >
- <p className="bmh-explainer-lead">{INTRO[p.acres]}</p>
- </PageHero>
+ <section className="bg-navy px-5 py-14 text-white sm:py-16">
+ <div className="mx-auto w-full max-w-[1240px]">
+ <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">{p.locationLabel} · Land-Home Package</p>
+ <h1 className="m-0 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">{packageName(p)}</h1>
+ <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90">{INTRO[p.acres]}</p>
+ </div>
+ </section>
 
  <section style={{ background: 'var(--color-canvas)', padding: '32px 0 40px' }}>
  <div className="bmh-container">

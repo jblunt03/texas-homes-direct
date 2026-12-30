@@ -91,7 +91,7 @@ export const TEXAS_CITIES: CityEntry[] = [
  city('Comanche', 'Hill Country'),
 
  // ─── Central Texas ───────────────────────────────────────────────
- city('Waco', 'Central Texas'),
+ city('Waco', 'Central Texas', true),
  city('Temple', 'Central Texas'),
  city('Killeen', 'Central Texas'),
  city('Belton', 'Central Texas'),
@@ -160,7 +160,7 @@ export const TEXAS_CITIES: CityEntry[] = [
  city('Gladewater', 'East Texas'),
 
  // ─── West Texas ──────────────────────────────────────────────────
- city('El Paso', 'West Texas'),
+ city('El Paso', 'West Texas', true),
  city('Midland', 'West Texas'),
  city('Odessa', 'West Texas'),
  city('San Angelo', 'West Texas'),
@@ -182,8 +182,8 @@ export const TEXAS_CITIES: CityEntry[] = [
 
  // ─── South Texas ─────────────────────────────────────────────────
  city('San Antonio', 'South Texas', true),
- city('Laredo', 'South Texas'),
- city('McAllen', 'South Texas'),
+ city('Laredo', 'South Texas', true),
+ city('McAllen', 'South Texas', true),
  city('Victoria', 'South Texas'),
  city('Alice', 'South Texas'),
  city('Pleasanton', 'South Texas'),
@@ -219,8 +219,8 @@ export const TEXAS_CITIES: CityEntry[] = [
  city('Carrizo Springs', 'South Texas'),
 
  // ─── Panhandle ───────────────────────────────────────────────────
- city('Amarillo', 'Panhandle'),
- city('Lubbock', 'Panhandle'),
+ city('Amarillo', 'Panhandle', true),
+ city('Lubbock', 'Panhandle', true),
  city('Plainview', 'Panhandle'),
  city('Pampa', 'Panhandle'),
  city('Borger', 'Panhandle'),
@@ -245,7 +245,7 @@ export const TEXAS_CITIES: CityEntry[] = [
  city('Post', 'Panhandle'),
 
  // ─── Gulf Coast ──────────────────────────────────────────────────
- city('Corpus Christi', 'Gulf Coast'),
+ city('Corpus Christi', 'Gulf Coast', true),
  city('Galveston', 'Gulf Coast'),
  city('Texas City', 'Gulf Coast'),
  city('Port Arthur', 'Gulf Coast'),
@@ -266,7 +266,7 @@ export const TEXAS_CITIES: CityEntry[] = [
 
  // ─── DFW ─────────────────────────────────────────────────────────
  city('Dallas', 'DFW', true),
- city('Fort Worth', 'DFW'),
+ city('Fort Worth', 'DFW', true),
  city('Arlington', 'DFW'),
  city('Plano', 'DFW'),
  city('Irving', 'DFW'),

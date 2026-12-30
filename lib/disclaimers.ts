@@ -1,3 +1,5 @@
+import { paymentAssumptionText } from '@/lib/paymentFormula'
+
 /**
  * The ONLY source of the estimated-payment disclosure text. Every component
  * that shows a monthly payment imports it from here (via
@@ -15,7 +17,7 @@ export const PAYMENT_DISCLOSURE = {
   label: 'est.',
   title: 'Estimated Monthly Payment',
   body:
-    'Estimated monthly payments are for informational purposes only and are not an offer of credit or a commitment to lend. The estimate includes insurance. Your actual payment and interest rate may vary depending on factors such as your down payment, credit history, loan term, and lender. Site work your land requires, such as utility connections, is priced from an exact bid by our contractors after they visit your property, and may change your payment.',
+    `Estimated monthly payments are for informational purposes only and are not an offer of credit or a commitment to lend. ${paymentAssumptionText()} Your actual payment and interest rate may vary. Site work your land requires, such as utility connections, is priced from an exact bid by our contractors after they visit your property, and may change your payment.`,
 } as const
 
 /**

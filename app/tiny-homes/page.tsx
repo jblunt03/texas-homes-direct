@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: 'Are park models included on this page?',
-    a: 'Yes. Every one-bedroom home we list appears here, including the homes described as park models.',
+    a: 'Yes. The homes on this page are the park-model homes we list as tiny homes. A one-bedroom single wide is listed with the other single wides, not here.',
   },
   {
     q: 'How do I request a quote for a tiny home?',

@@ -1,11 +1,10 @@
 import type { Listing } from '@/lib/sampleListings'
 
 /**
- * A tiny home is any listing with exactly one bedroom — computed from the
- * data, never a hand-kept list, so a new 1-bedroom home shows up on
- * /tiny-homes (and gets the "Tiny Home" label) as soon as a sync adds it.
- * Park models with one bedroom count. See CLAUDE.md "Tiny homes".
+ * Tiny homes are the listings whose URL ends in `-tiny-home`.
+ * Bedroom count is not the rule: The Smithville and The Coldspring have one
+ * bedroom and are single wides. URLs stay unchanged.
  */
-export function isTinyHome(listing: Pick<Listing, 'beds'>): boolean {
-  return listing.beds === 1
+export function isTinyHome(listing: Pick<Listing, 'slug'>): boolean {
+  return listing.slug.endsWith('-tiny-home')
 }

@@ -28,14 +28,16 @@ payment.
 
 ## Core Advantages
 - Factory-direct pricing with no dealership markup
-- Full turnkey site setup, rollable into your loan
+- Delivery and setup quoted separately for cash buyers, or included in the estimated monthly payment if you finance
 - Financing options available through lending partners
 - Serving all of Texas
 
 ## Key Offerings
 - Single wide manufactured and mobile homes
 - Double wide manufactured and mobile homes
-- Tiny homes (one-bedroom homes, including park models): https://texasmobilehomeco.com/tiny-homes
+- Tiny homes (park-model homes listed as tiny homes): https://texasmobilehomeco.com/tiny-homes
+- Financing: https://texasmobilehomeco.com/financing
+- About: https://texasmobilehomeco.com/about
 - Payment and affordability calculator: https://texasmobilehomeco.com/calculator
 ` +
  LAND_HOME_LINE +

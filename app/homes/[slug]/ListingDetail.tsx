@@ -7,6 +7,7 @@ import PromoBadge from '@/components/PromoBadge'
 import { isPromoListing } from '@/lib/promo'
 import { CLEARANCE_LABEL, isClearance, listingBadge } from '@/lib/badges'
 import { isTinyHome } from '@/lib/tinyHomes'
+import { bedBathLine, bedWord, bathWord } from '@/lib/specs'
 import dynamic from 'next/dynamic'
 import { VIDEOS_ARCHIVED } from '@/lib/archived'
 import ListingPrice from '@/components/ListingPrice'
@@ -252,7 +253,7 @@ export default function ListingDetail({
             </div>
             <h1 className="m-0 text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">{listing.title}</h1>
             <p className="mb-0 mt-2 text-sm text-slate-600">
-              {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
+              {bedBathLine(listing.beds, listing.baths)} • {listing.sqft.toLocaleString()} sq ft • {type}
             </p>
             {!isTinyHome(listing) && (
               <p className="mb-0 mt-1 text-sm text-slate-600">
@@ -267,13 +268,16 @@ export default function ListingDetail({
 
             <div className="my-5 border-t border-slate-200 pt-5">
               {/* Cash price / est. monthly payment (CLAUDE.md "Cash price"). */}
-              <PriceModeToggle placement="listing" />
+              {!isTinyHome(listing) && <PriceModeToggle placement="listing" />}
               <div className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-2">
-                <ListingPrice variant="detail" price={listing.price} monthlyPayment={listing.monthlyPayment} />
+                <ListingPrice variant="detail" price={listing.price} monthlyPayment={listing.monthlyPayment} cashOnly={isTinyHome(listing)} />
                 {/* The promo applies to the price shown; never compute a sale or "was" price. */}
                 {isPromoListing(listing.slug) && <PromoBadge activeAtRender={promoActiveAtRender} />}
               </div>
-              {listing.monthlyPayment > 0 && <PaymentFootnote style={{ marginTop: 12 }} />}
+              {!isTinyHome(listing) && listing.price > 0 && <PaymentFootnote style={{ marginTop: 12 }} />}
+              <p className="mb-0 mt-3 text-sm">
+                <Link href="/financing" className="font-semibold text-navy">Financing →</Link>
+              </p>
               {/* Wording taken from /how-pricing-works; no new claims. */}
               <p className="mb-0 mt-3 text-sm leading-relaxed text-slate-600">
                 Utility hookups (water, septic and electric) depend on the property they&rsquo;re going on. Our own
@@ -314,8 +318,8 @@ export default function ListingDetail({
             <h2 id="specs-h" className={h2}>Home details</h2>
             <dl className="m-0 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {[
-                ['Beds', listing.beds],
-                ['Baths', listing.baths],
+                [bedWord(listing.beds), listing.beds],
+                [bathWord(listing.baths), listing.baths],
                 ['Sq ft', listing.sqft.toLocaleString()],
                 ['Type', type],
                 ['Year', listing.year],
@@ -432,7 +436,7 @@ export default function ListingDetail({
             <h2 id="related-h" className="m-0 mb-6 text-3xl font-bold tracking-tight text-navy">More homes like this one.</h2>
             <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((l) => (
-                <li key={l.id}><HomeCard listing={l} /></li>
+                <li key={l.id}><HomeCard listing={l} cashOnly={isTinyHome(l)} /></li>
               ))}
             </ul>
             {related.some(showsMonthlyPayment) && <PaymentFootnote />}

@@ -6,6 +6,7 @@ import Badge from '@/components/ui/Badge'
 import { CLEARANCE_LABEL, isClearance } from '@/lib/badges'
 import { isFeatured } from '@/lib/featured'
 import { isTinyHome } from '@/lib/tinyHomes'
+import { bedBathLine } from '@/lib/specs'
 
 /**
  * Inventory card shared by the homepage (and, in later passes, /browse).
@@ -50,7 +51,7 @@ export default function HomeCard({
           </Link>
         </h3>
         <p className="mb-4 mt-1 text-sm text-slate-600">
-          {listing.beds} Beds • {listing.baths} Baths • {listing.sqft.toLocaleString()} sq ft • {type}
+          {bedBathLine(listing.beds, listing.baths)} • {listing.sqft.toLocaleString()} sq ft • {type}
         </p>
         <div className="mt-auto flex flex-col gap-3 border-t border-slate-200 pt-4">
           <span className="min-w-0 text-lg font-bold leading-snug text-navy sm:text-xl">

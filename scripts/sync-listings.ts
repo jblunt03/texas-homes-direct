@@ -148,9 +148,9 @@ const NEW_LISTING_DEFAULTS = {
  * aren't in Notion (hero exteriors added directly to the site).
  */
 const PINNED_IMAGES: Record<string, string[]> = {
- 'brownwood-texas-3-bed-2-bath-double-wide': ['/homes/the-gadwall/Gadwall-Hero.jpg'], // The Brownwood
- 'brenham-texas-3-bed-2-bath-single-wide': ['/homes/the-spoonbill/Spoonbill-Hero.jpg'], // The Brenham
- 'mineola-texas-2-bed-1-bath': ['/homes/the-terra/Terra-Hero.jpg'], // The Mineola
+ 'brownwood-texas-3-bed-2-bath-double-wide': ['/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-01.jpg'], // The Brownwood
+ 'brenham-texas-3-bed-2-bath-single-wide': ['/homes/brenham-texas-3-bed-2-bath-single-wide/photo-01.jpg'], // The Brenham
+ 'mineola-texas-2-bed-1-bath': ['/homes/mineola-texas-2-bed-1-bath/photo-01.jpg'], // The Mineola
 }
 
 /**
@@ -163,9 +163,9 @@ const KEEP_IMAGES: Record<string, string[]> = {
  // Brewster-Body-1.jpg, was dropped on 2026-10-22 as a blurrier near-copy of
  // the new main photo; see SKIPPED_IMAGE_BLOCKS.)
  'quitman-texas-3-bed-2-bath-double-wide': [ // The Quitman
- '/homes/the-brewster/Brewster-Body-2.png',
- '/homes/the-brewster/Brewster-Body-3.webp',
- '/homes/the-brewster/Brewster-Body-6.webp',
+ '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-02.png',
+ '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-03.webp',
+ '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-06.webp',
  ],
 }
 

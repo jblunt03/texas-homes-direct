@@ -1,4 +1,5 @@
 import PaymentEstimate from '@/components/PaymentEstimate'
+import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
 
 /**
  * A home's price, in both display modes — see CLAUDE.md "Cash price".
@@ -35,6 +36,7 @@ export default function ListingPrice({
   variant?: 'card' | 'detail'
   cashOnly?: boolean
 }) {
+  const payment = price > 0 ? estimatedMonthlyPayment(price) : monthlyPayment
   const cash = (
     <span className={cashOnly ? 'bmh-price-mode bmh-pm-cash-fixed' : 'bmh-price-mode bmh-pm-cash'} data-pm="cash">
       {variant === 'detail' && <span className="bmh-price-label bmh-price-label-top">Cash price</span>}
@@ -53,10 +55,10 @@ export default function ListingPrice({
       {cash}
       <span className="bmh-price-mode bmh-pm-pay" data-pm="pay">
         {variant === 'detail' && <span className="bmh-price-label bmh-price-label-top">Est. monthly payment</span>}
-        {monthlyPayment > 0 ? (
+        {payment > 0 ? (
           <>
             <span className="bmh-price-figure">
-              <PaymentEstimate amount={monthlyPayment} />
+              <PaymentEstimate amount={payment} />
             </span>
             <span className="bmh-price-label">{PAYMENT_AVERAGE_LINE}</span>
           </>

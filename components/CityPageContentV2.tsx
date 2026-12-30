@@ -28,6 +28,7 @@ import {
 } from '@/lib/setupItems'
 import FaqAccordion from '@/components/FaqAccordion'
 import ListingPrice from '@/components/ListingPrice'
+import { isTinyHome } from '@/lib/tinyHomes'
 import PaymentFootnote from '@/components/PaymentFootnote'
 import Button from '@/components/ui/Button'
 import HomeCard from '@/components/ui/HomeCard'
@@ -415,7 +416,7 @@ export default function CityPageContentV2({
             <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {popular.map((listing) => (
                 <li key={listing.slug}>
-                  <HomeCard listing={listing} alt={inScopeImageAlt(listing.images[0], `${listing.title} exterior`)} />
+                  <HomeCard listing={listing} cashOnly={isTinyHome(listing)} alt={inScopeImageAlt(listing.images[0], `${listing.title} exterior`)} />
                 </li>
               ))}
             </ul>
@@ -427,7 +428,7 @@ export default function CityPageContentV2({
       {/* ── LOCAL PROOF ──────────────────────────────────────────── */}
  <section className="bmh-surface-card" style={{ padding: '32px 0' }}>
  <div className="bmh-container">
- <p className="bmh-lead bmh-city-prose" style={{ margin: 0 }}>{content.localProof}</p>
+ {!polish && <p className="bmh-lead bmh-city-prose" style={{ margin: 0 }}>{content.localProof}</p>}
  </div>
  </section>
 

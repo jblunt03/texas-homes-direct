@@ -5,7 +5,7 @@
  * Other dollar amounts are illustrative defaults he can swap. None of these figures is a lender offer.
  */
 
-export type CustomizeOptionId = 'skirting' | 'steps'
+export type CustomizeOptionId = 'skirting'
 
 export type CustomizeOption = {
   id: CustomizeOptionId
@@ -23,19 +23,14 @@ export const CUSTOMIZE_OPTIONS: CustomizeOption[] = [
     defaultAmount: 2000,
     rangeLabel: '$2,000 est.',
   },
-  {
-    id: 'steps',
-    label: 'Temporary wood steps',
-    defaultAmount: 500,
-    rangeLabel: '$500 est.',
-  },
 ]
 
 /** Shown under Home base price. These items are in the base price, not paid add-ons. */
 export const BASE_PRICE_INCLUDES = [
   { label: 'A/C included & installed', badge: '$7,000 value' },
-  { label: 'Standard home setup' },
+  { label: 'Appliances' },
   { label: 'Trim out' },
+  { label: 'Temporary wood steps' },
 ] as const
 
 export function basePriceIncludeLabels(): string {

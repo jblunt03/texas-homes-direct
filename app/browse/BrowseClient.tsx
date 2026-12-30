@@ -96,9 +96,6 @@ type Filters = {
   setMax: (m: string) => void
   sqft: SqftBucket
   setSqft: (s: SqftBucket) => void
-  mfr: string
-  setMfr: (m: string) => void
-  manufacturers: string[]
   sqftMin: number
   sqftMax: number
 }
@@ -151,16 +148,7 @@ function FilterPanel({ f }: { f: Filters }) {
           </Chip>
         ))}
       </Section>
-      {f.manufacturers.length > 0 && (
-        <Section title="Manufacturer">
-          <Chip active={f.mfr === ''} onClick={() => f.setMfr('')}>Any</Chip>
-          {f.manufacturers.map((name) => (
-            <Chip key={name} active={f.mfr === name} onClick={() => f.setMfr(name)}>
-              {name}
-            </Chip>
-          ))}
-        </Section>
-      )}
+
     </div>
   )
 }
@@ -210,18 +198,21 @@ export default function BrowseClient({
   const sqftValues = listings.map((l) => l.sqft).filter((n) => n > 0)
   const sqftMin = Math.min(...sqftValues)
   const sqftMax = Math.max(...sqftValues)
-  const manufacturers = useMemo(
-    () => Array.from(new Set(listings.map((l) => l.manufacturer).filter((n): n is string => Boolean(n)))).sort(),
-    [listings],
-  )
-
   const [type, setType] = useState<Type>(TYPES.some((t) => t.value === initialType) ? (initialType as Type) : 'all')
   const [beds, setBeds] = useState(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
   const [baths, setBaths] = useState(BATHS.some((b) => b.value === initialBaths) ? initialBaths : '')
   const [max, setMax] = useState(/^\d+$/.test(initialMax) && Number(initialMax) > 0 ? initialMax : '')
   const [sqft, setSqft] = useState<SqftBucket>(SQFT_BUCKETS.some((b) => b.value === initialSqft) ? (initialSqft as SqftBucket) : '')
-  const [mfr, setMfr] = useState(manufacturers.includes(initialMfr) ? initialMfr : '')
   const [sort, setSort] = useState<Sort>(SORTS.some((s) => s.value === initialSort) ? (initialSort as Sort) : 'featured')
+  useEffect(() => {
+    setType(TYPES.some((item) => item.value === initialType) ? (initialType as Type) : 'all')
+    setBeds(BEDS.some((b) => b.value === initialBeds) ? initialBeds : '')
+    setBaths(BATHS.some((b) => b.value === initialBaths) ? initialBaths : '')
+    setMax(/^\d+$/.test(initialMax) && Number(initialMax) > 0 ? initialMax : '')
+    setSqft(SQFT_BUCKETS.some((b) => b.value === initialSqft) ? (initialSqft as SqftBucket) : '')
+    setSort(SORTS.some((s) => s.value === initialSort) ? (initialSort as Sort) : 'featured')
+  }, [initialType, initialBeds, initialBaths, initialMax, initialSqft, initialSort])
+
   const [sheetOpen, setSheetOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLButtonElement>(null)
@@ -233,11 +224,10 @@ export default function BrowseClient({
     if (baths) q.set('baths', baths)
     if (max) q.set('max', max)
     if (sqft) q.set('sqft', sqft)
-    if (mfr) q.set('mfr', mfr)
     if (sort !== 'featured') q.set('sort', sort)
     const qs = q.toString()
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
-  }, [type, beds, baths, max, sqft, mfr, sort])
+  }, [type, beds, baths, max, sqft, sort])
 
   const filtered = useMemo(() => {
     const val = (l: Listing) => (mode === 'payment' ? l.monthlyPayment : l.price)
@@ -247,7 +237,6 @@ export default function BrowseClient({
       .filter((l) => !baths || l.baths === Number(baths))
       .filter((l) => !max || (l.price > 0 && l.price <= Number(max)))
       .filter((l) => inSqftBucket(l.sqft, sqft))
-      .filter((l) => !mfr || l.manufacturer === mfr)
       .slice()
       .sort((a, b) => {
         if (sort === 'featured') return featuredRank(a.slug) - featuredRank(b.slug) || Number(floorplanOnly(a)) - Number(floorplanOnly(b))
@@ -256,7 +245,7 @@ export default function BrowseClient({
         if (!va || !vb) return Number(!va) - Number(!vb)
         return sort === 'price-asc' ? va - vb : vb - va
       })
-  }, [listings, type, beds, baths, max, sqft, mfr, sort, mode])
+  }, [listings, type, beds, baths, max, sqft, sort, mode])
 
   const clear = useCallback(() => {
     setType('all')
@@ -264,7 +253,6 @@ export default function BrowseClient({
     setBaths('')
     setMax('')
     setSqft('')
-    setMfr('')
     setSort('featured')
   }, [])
 
@@ -274,13 +262,12 @@ export default function BrowseClient({
     sqft ? { key: 'sqft', label: SQFT_BUCKETS.find((b) => b.value === sqft)?.label ?? sqft, clear: () => setSqft('') } : null,
     beds ? { key: 'beds', label: beds === '4' ? '4+ beds' : `${beds} bed${beds === '1' ? '' : 's'}`, clear: () => setBeds('') } : null,
     baths ? { key: 'baths', label: `${baths} bath${baths === '1' ? '' : 's'}`, clear: () => setBaths('') } : null,
-    mfr ? { key: 'mfr', label: mfr, clear: () => setMfr('') } : null,
   ].filter((p): p is { key: string; label: string; clear: () => void } => Boolean(p))
 
   const activeCount = pills.length
   const filters: Filters = {
-    type, setType, beds, setBeds, baths, setBaths, max, setMax, sqft, setSqft, mfr, setMfr,
-    manufacturers, sqftMin, sqftMax,
+    type, setType, beds, setBeds, baths, setBaths, max, setMax, sqft, setSqft,
+    sqftMin, sqftMax,
   }
 
   const closeSheet = useCallback(() => {
@@ -413,7 +400,7 @@ export default function BrowseClient({
               <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 xl:grid-cols-3">
                 {filtered.map((l, i) => (
                   <li key={l.id}>
-                    <HomeCard listing={l} priority={i < EAGER_CARDS} />
+                    <HomeCard listing={l} priority={i < EAGER_CARDS} cashOnly={isTinyHome(l)} />
                   </li>
                 ))}
               </ul>

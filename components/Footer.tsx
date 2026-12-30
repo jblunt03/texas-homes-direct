@@ -75,6 +75,12 @@ export default function Footer() {
             <Link href="/contact" className={linkCls}>
               Contact us
             </Link>
+            <Link href="/about" className={linkCls}>
+              About us
+            </Link>
+            <Link href="/financing" className={linkCls}>
+              Financing
+            </Link>
             <Link href="/contact#get-info" className={linkCls}>
               Get info
             </Link>
@@ -86,7 +92,10 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/15 pt-6 text-sm text-white/70 sm:flex-row">
           <span>© {year} Texas Mobile Home Co. All rights reserved.</span>
-          <span>Serving all of Texas</span>
+          <span className="flex gap-4">
+            <Link href="/privacy" className="text-white/70 no-underline hover:text-white">Privacy</Link>
+            <Link href="/terms" className="text-white/70 no-underline hover:text-white">Terms</Link>
+          </span>
         </div>
       </div>
     </footer>

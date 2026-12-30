@@ -9,6 +9,7 @@ import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
 import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
 import { isTinyHome } from '@/lib/tinyHomes'
+import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
 import {
   CREDIT_TIERS,
   CUSTOMIZE_OPTIONS,
@@ -60,8 +61,8 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const financed = Math.max(0, estimatedTotal - downPayment)
   const tier = creditTier(tierId)
-  const principalInterest = monthlyPayment(financed, tier.illustrativeApr, TERM_YEARS)
-  const monthlyTotal = principalInterest + ESTIMATED_INSURANCE_MONTHLY + ESTIMATED_TAX_ESCROW_MONTHLY
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
+  const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   const matches = useMemo(
     () =>
@@ -72,7 +73,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
     [listings, price, homeType],
   )
   const browseHref =
-    homeType === 'double' ? `/browse?type=double&max=${price}` : `/browse?max=${price}`
+    homeType === 'double' ? `/browse?type=double&max=${price}` : `/browse?type=single&max=${price}`
 
   function setPriceSafe(next: number) {
     if (!Number.isFinite(next)) return
@@ -158,24 +159,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </div>
             </fieldset>
 
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Credit class</legend>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {CREDIT_TIERS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={tierId === opt.id}
-                    onClick={() => setTierId(opt.id)}
-                    className={`h-11 rounded-xl px-4 text-left text-sm font-semibold ${ring} ${
-                      tierId === opt.id ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
+            <p className="mt-5 text-sm text-slate-600">Estimate uses 9% APR and a 25-year term.</p>
 
             <div className="mt-5">
               <label htmlFor="calc-zip" className="mb-1 block text-sm font-semibold text-navy">What&rsquo;s your ZIP code?</label>
@@ -266,7 +250,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
             <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
               {matches.slice(0, 4).map((listing) => (
                 <li key={listing.id}>
-                  <HomeCard listing={listing} />
+                  <HomeCard listing={listing} cashOnly={isTinyHome(listing)} />
                 </li>
               ))}
             </ul>

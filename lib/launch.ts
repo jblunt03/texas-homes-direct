@@ -20,6 +20,10 @@ export const LAUNCH_PAGES = [
  '/blog',
  '/manufactured-vs-mobile-home',
  '/contact',
+ '/privacy',
+ '/terms',
+ '/financing',
+ '/about',
 ] as const
 
 export const LAUNCH_CITY_SLUGS = [
@@ -28,6 +32,14 @@ export const LAUNCH_CITY_SLUGS = [
  'austin',
  'dallas',
  'san-antonio',
+ 'el-paso',
+ 'lubbock',
+ 'corpus-christi',
+ 'amarillo',
+ 'mcallen',
+ 'laredo',
+ 'waco',
+ 'fort-worth',
 ] as const
 
 export const LAUNCH_BLOG_SLUGS = [

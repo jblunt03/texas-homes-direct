@@ -20,6 +20,9 @@ import {
   isTexasZip,
   monthlyPayment,
   optionTotal,
+} from '@/lib/customizeConfig'
+import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import {
   type CreditTierId,
   type CustomizeOptionId,
   type DeliveryHomeType,
@@ -83,11 +86,8 @@ export default function CustomizeHome({
   const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const financed = Math.max(0, estimatedTotal - downPayment)
   const tier = creditTier(tierId)
-  const principalInterest = useMemo(
-    () => monthlyPayment(financed, tier.illustrativeApr, termYears),
-    [financed, tier.illustrativeApr, termYears],
-  )
-  const monthlyTotal = principalInterest + ESTIMATED_INSURANCE_MONTHLY + ESTIMATED_TAX_ESCROW_MONTHLY
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
+  const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   const zipReady = zip.length === 5
   const texasZip = isTexasZip(zip)
@@ -179,44 +179,7 @@ export default function CustomizeHome({
               </div>
             </fieldset>
 
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Credit class</legend>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {CREDIT_TIERS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={tierId === opt.id}
-                    onClick={() => setTierId(opt.id)}
-                    className={`flex h-11 items-center justify-between rounded-xl px-4 text-left text-sm font-semibold ${ring} ${
-                      tierId === opt.id ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                    }`}
-                  >
-                    <span>{opt.label}</span>
-                    <span className="text-xs font-medium opacity-80">{opt.illustrativeApr}%</span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="mt-5 border-0 p-0">
-                <legend className="mb-2 text-sm font-semibold text-navy">Term</legend>
-                <div className="flex flex-wrap gap-2">
-                  {TERM_YEARS.map((years) => (
-                    <button
-                      key={years}
-                      type="button"
-                      aria-pressed={termYears === years}
-                      onClick={() => setTermYears(years)}
-                      className={`h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
-                        termYears === years ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                      }`}
-                    >
-                      {years} yr
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
+            <p className="mt-5 text-sm text-slate-600">Estimate uses 9% APR and a 25-year term.</p>
             </>
             )}
 
