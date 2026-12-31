@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
 import CtaBand from '@/components/ui/CtaBand'
-import { TURNKEY_ITEMS, SETUP_FINANCE_CAPTION } from '@/lib/setupItems'
+import { TURNKEY_ITEMS, SETUP_FINANCE_CAPTION, INCLUDED_IN_HOME_NOTE, SITE_WORK_SEPARATE_NOTE } from '@/lib/setupItems'
 
 const SITE_URL = 'https://texasmobilehomeco.com'
 const PAGE_URL = `${SITE_URL}/whats-included-in-setup`
@@ -11,14 +11,14 @@ const PAGE_URL = `${SITE_URL}/whats-included-in-setup`
 export const metadata: Metadata = {
  title: 'What’s Included in Setup?',
  description:
- 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, skirting, trim out and AC, item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, and skirting, item by item.',
  alternates: {
  canonical: PAGE_URL,
  },
  openGraph: {
  title: 'What’s Included in Setup?',
  description:
- 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, skirting, trim out and AC, item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, and skirting, item by item.',
  url: PAGE_URL,
  siteName: 'Texas Mobile Home Co',
  locale: 'en_US',
@@ -33,22 +33,17 @@ const CheckIcon = () => (
 )
 
 const ITEM_DETAILS: Record<string, string> = {
- Water: 'Your home is connected to your existing water line if you have one, or to a well if that’s how your property is set up.',
- Septic: 'If your property needs one, a full septic system is installed as part of setup — not treated as a separate project you have to manage.',
- Electric: 'Electrical service is run from your existing connection point to the home and fully connected before move-in.',
  'Base pad': 'A level foundation pad is prepped and set first — everything else in setup builds on top of this.',
  Block: 'The home is leveled and blocked in place on the pad, which is what keeps the floor level and stable long-term.',
  'Tie Down': 'An anchoring system is installed per code, securing the home to the ground beneath it.',
  Underpinning: 'Structural support is installed beneath the home, closing the gap between the floor and the ground.',
  Skirting: 'A finished exterior enclosure goes around the base of the home, covering the underpinning and giving it a finished look.',
- 'Trim Out': 'For multi-section homes, this is the interior and exterior finish work that joins the sections into one seamless home — trim, seams, and transitions.',
- AC: 'Central air conditioning is installed on-site as part of setup, not left for you to arrange separately.',
 }
 
 const FAQ = [
  {
  q: 'What exactly happens during setup, step by step?',
- a: 'Generally: the base pad is prepped and set first, then the home is leveled and blocked in place, then tied down per code. From there, underpinning and skirting close in the base, trim out finishes any seams on a multi-section home, AC is installed, and utility connections are completed once the exact bid has been approved.',
+ a: 'Generally: the base pad is prepped and set first, then the home is leveled and blocked in place, then tied down per code. From there, underpinning and skirting close in the base.',
  },
  {
  q: 'Do I need to be present for setup?',
@@ -56,7 +51,7 @@ const FAQ = [
  },
  {
  q: 'Is setup included in the home price, or is it extra?',
- a: 'Not in the cash price — setup is quoted separately. Setup is quoted separately and is not included in the listed monthly estimate. The one variable piece is the utility hookup cost, which depends on your property and is estimated by phone, then bid exactly once a contractor has seen the site. See our full pricing breakdown for how that works.',
+ a: 'Not in the cash price — setup is quoted separately and is not included in the listed monthly estimate. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately.',
  },
  {
  q: 'What’s the difference between underpinning and skirting?',
@@ -64,7 +59,7 @@ const FAQ = [
  },
  {
  q: 'Does every home get the same setup?',
- a: 'Every property is different, so the specific work involved varies by site — a lot with an existing well and electrical service needs less done than raw land. But the checklist above is what setup covers no matter what your land looks like going in.',
+ a: 'Every property is different, so the pad and the ground under the home can vary. The checklist above is what setup covers. Site prep, utilities, septic/well, and permits are quoted separately.',
  },
 ]
 
@@ -94,7 +89,7 @@ export default function WhatsIncludedInSetupPage() {
  '@id': PAGE_URL,
  url: PAGE_URL,
  name: 'What’s Included in Setup? Full Site-Work Checklist',
- dateModified: '2026-09-18',
+ dateModified: '2026-12-31',
  speakable: {
  '@type': 'SpeakableSpecification',
  cssSelector: ['.bmh-faq-speakable', '.bmh-explainer-lead'],
@@ -113,8 +108,8 @@ export default function WhatsIncludedInSetupPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'What’s Included in Setup' }]}
       >
         <p className="bmh-explainer-lead">
- &ldquo;Setup&rdquo; covers everything that happens on your property between delivery and move-in
- day. It is quoted separately from the cash price and is not included in the listed monthly estimate. It is more involved than just placing the home on the lot. Here&rsquo;s exactly what it includes.
+ &ldquo;Setup&rdquo; covers the pad, blocking, tie-down, underpinning, and skirting that happen on your property between delivery and move-in
+ day. It is quoted separately from the cash price and is not included in the listed monthly estimate. {INCLUDED_IN_HOME_NOTE} {SITE_WORK_SEPARATE_NOTE}
  </p>
       </PageHero>
 
@@ -139,6 +134,8 @@ export default function WhatsIncludedInSetupPage() {
  </div>
  ))}
  </div>
+ <p className="bmh-lead" style={{ marginTop: 16 }}>{INCLUDED_IN_HOME_NOTE}</p>
+ <p className="bmh-lead" style={{ marginTop: 8 }}>{SITE_WORK_SEPARATE_NOTE}</p>
  </div>
  </div>
  </section>
@@ -165,9 +162,7 @@ export default function WhatsIncludedInSetupPage() {
  <div className="bmh-city-prose">
  <h2 className="bmh-city-h2">Is Setup Included in the Price?</h2>
  <p className="bmh-lead" style={{ marginTop: 12 }}>
- Not in the cash price — setup is quoted separately and is not included in the listed monthly estimate. The one piece that isn&rsquo;t fixed upfront is the utility hookup cost, because that depends on your
- specific property (soil, distance to power, depth to water) in a way the rest of setup
- doesn&rsquo;t. We give a phone estimate first, then send a contractor to your property for an
+ Not in the cash price — setup is quoted separately and is not included in the listed monthly estimate. {INCLUDED_IN_HOME_NOTE} {SITE_WORK_SEPARATE_NOTE} We give a phone estimate for utilities first, then send a contractor to your property for an
  exact bid you approve before it&rsquo;s final. See the full breakdown of how pricing works for
  the details.
  </p>

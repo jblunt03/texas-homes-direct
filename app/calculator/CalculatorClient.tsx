@@ -9,14 +9,14 @@ import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
 import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
 import { isTinyHome } from '@/lib/tinyHomes'
-import { PAYMENT_APR, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import PaymentTermsLine from '@/components/PaymentTermsLine'
 import {
   CUSTOMIZE_OPTIONS,
   DEFAULT_DOWN_PAYMENT_PCT,
   DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
-  FINANCING_DISCLOSURE,
   SETUP_SEPARATE_NOTE,
   deliveryEstimate,
   isTexasZip,
@@ -51,7 +51,6 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const extras = optionTotal(options)
   const estimatedTotal = price + (delivery?.amount ?? 0) + extras
   const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
-  const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
@@ -78,7 +77,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Payment and affordability</p>
           <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">Payment calculator</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Estimate a home price, Texas delivery, and a monthly payment. Every figure here is an illustrative estimate.
+            Estimate a home price, Texas delivery, and a monthly payment.
           </p>
         </div>
       </section>
@@ -150,8 +149,6 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </div>
             </fieldset>
 
-            <p className="mt-5 text-sm text-slate-600">Estimate uses {PAYMENT_APR}% APR and a {PAYMENT_TERM_YEARS}-year term.</p>
-
             <div className="mt-5">
               <label htmlFor="calc-zip" className="mb-1 block text-sm font-semibold text-navy">What&rsquo;s your ZIP code?</label>
               <input
@@ -217,10 +214,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
                   <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
-              <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative {PAYMENT_TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), {PAYMENT_APR}% APR.
-              </p>
+              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
             </div>
 
             <div className="rounded-2xl border border-slate-200 p-5">

@@ -124,7 +124,7 @@ const LOT_1_20_INTERIORS: PackageImage[] = [
 const LOT_1_20_FLOOR_PLAN: PackageImage = { src: '/land-home/lot-1-20-floor-plan-display.jpg', thumb: '/land-home/lot-1-20-floor-plan-thumb.jpg', width: 1600, height: 691, alt: 'Example floor plan, 4 bed, 2 bath', kind: 'floorplan' }
 
 /** Caption under each render on the package page. */
-export const RENDER_CAPTION = 'Illustration. Home shown is an example. Not the actual property.'
+export const RENDER_CAPTION = 'Home shown is an example.'
 
 /** Caption under every interior and the floor plan, wherever they render. */
 export const EXAMPLE_PHOTO_CAPTION = 'Example homes shown. You can choose your own home.'
@@ -155,9 +155,9 @@ export const AERIAL_EMPTY: AerialImage = { src: '/land-home/parcels-aerial-empty
 export const AERIAL_HOMES: AerialImage = { src: '/land-home/parcels-aerial-homes.jpg', thumb: '/land-home/parcels-aerial-homes-thumb.jpg', width: 1672, height: 941, alt: AERIAL_ALT, kind: 'homes' }
 
 export const AERIAL_EMPTY_CAPTION =
- 'Illustration only. Not a survey. All boundaries, dimensions and acreages are approximate and for illustrative purposes only. Not to be used as a legal survey. Buyers must independently verify all information.'
+ 'Aerial view of the three parcels.'
 export const AERIAL_HOMES_CAPTION =
- 'Illustration. Homes shown are examples. Boundaries and acreages are approximate. Not a survey.'
+ 'Illustration of the parcels.'
 
 /**
  * Owner's facts for a lot's description (owner, 2026-11-24). Shared by the

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { PAYMENT_DISCLOSURE, type PaymentDisclosure } from '@/lib/disclaimers'
+import PaymentTermsLine from '@/components/PaymentTermsLine'
 
 /**
  * A monthly payment figure with its required "est." label and info button:
@@ -104,7 +105,7 @@ export default function PaymentEstimate({
               <h2 id={titleId} className="bmh-pay-dialog-title">
                 {disclosure.title}
               </h2>
-              <p className="bmh-pay-dialog-body">{disclosure.body}</p>
+              <PaymentTermsLine className="bmh-pay-dialog-body" />
               <button ref={closeRef} type="button" className="bmh-btn bmh-btn-secondary" onClick={close}>
                 Close
               </button>

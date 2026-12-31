@@ -9,12 +9,12 @@ import {
   DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
-  FINANCING_DISCLOSURE,
   deliveryEstimate,
   isTexasZip,
   optionTotal,
 } from '@/lib/customizeConfig'
-import { PAYMENT_APR, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import { PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import PaymentTermsLine from '@/components/PaymentTermsLine'
 import {
   type CustomizeOptionId,
   type DeliveryHomeType,
@@ -71,7 +71,6 @@ export default function CustomizeHome({
   const delivery = deliveryEstimate(zip, homeType)
   const extras = optionTotal(options)
   const estimatedTotal = price + (delivery?.amount ?? 0) + extras
-  const downPayment = Math.round((estimatedTotal * downPaymentPct) / 100)
   const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
@@ -167,7 +166,6 @@ export default function CustomizeHome({
               </div>
             </fieldset>
 
-            <p className="mt-5 text-sm text-slate-600">Estimate uses {PAYMENT_APR}% APR and a {PAYMENT_TERM_YEARS}-year term.</p>
             </>
             )}
 
@@ -242,10 +240,7 @@ export default function CustomizeHome({
                   <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-3 text-xs leading-relaxed text-slate-600">{FINANCING_DISCLOSURE}</p>
-              <p className="mb-0 mt-2 text-xs text-slate-500">
-                Illustrative {PAYMENT_TERM_YEARS}-year term, {downPaymentPct}% down ({formatCash(downPayment)}), {PAYMENT_APR}% APR.
-              </p>
+              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
             </div>
             )}
           </div>

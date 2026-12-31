@@ -144,7 +144,7 @@ A new manufactured home is installed by a licensed installer in line with the ma
 If you have not confirmed that the tract can take a HUD-code home, do that first. The checks are in [what to check on Texas land before a manufactured home](/blog/what-to-check-on-texas-land-before-a-manufactured-home).
 
 ## Know where water, wastewater, and power stand
-Setup is the work on the property after the home arrives. The list, including water, septic when the property needs it, electric, the base pad, block, tie-down, underpinning, skirting, trim-out, and air conditioning, is on [what's included in setup](/whats-included-in-setup). Tell us whether those services already reach the property or still have to be built. A new on-site sewage facility still needs its own authorization before construction, under Health and Safety Code Section 366.051.
+Setup is the pad, blocking, tie-down, underpinning, and skirting on the property after the home arrives. That list is on [what's included in setup](/whats-included-in-setup). A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. Tell us whether water, wastewater, and power already reach the property. A new on-site sewage facility still needs its own authorization before construction, under Health and Safety Code Section 366.051.
 
 The cash price covers the home. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
 
@@ -166,7 +166,7 @@ When you want to look at financing, [contact us](/contact) or call (830) 381-130
  },
  {
  q: 'Which on-site tasks are part of setup?',
- a: 'Water, septic when the property needs it, electric, the base pad, block, tie-down, underpinning, skirting, trim-out, and air conditioning. How much of that work is left depends on what already serves the property. The full list is on our setup page.',
+ a: 'The base pad, block, tie-down, underpinning, and skirting. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. The full list is on our setup page.',
  },
  {
  q: 'Who decides what must be approved before the home is set?',

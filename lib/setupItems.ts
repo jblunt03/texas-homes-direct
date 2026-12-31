@@ -7,17 +7,20 @@
  */
 
 export const TURNKEY_ITEMS = [
-  { title: 'Water', desc: 'Hookup to your existing line or well' },
-  { title: 'Septic', desc: 'Full system install where needed' },
-  { title: 'Electric', desc: 'Service run and connected' },
   { title: 'Base pad', desc: 'Level foundation pad, prepped and set' },
   { title: 'Block', desc: 'Home leveled and blocked in place' },
   { title: 'Tie Down', desc: 'Anchoring system installed per code' },
   { title: 'Underpinning', desc: 'Structural support beneath the home' },
   { title: 'Skirting', desc: 'Finished exterior enclosure around the base' },
-  { title: 'Trim Out', desc: 'Interior and exterior finish work' },
-  { title: 'AC', desc: 'Central air conditioning installed on-site' },
 ]
+
+/** A/C and trim out are in the home price, not in setup. */
+export const INCLUDED_IN_HOME_NOTE =
+  'A/C is included and installed. Trim out, appliances, and temporary wood steps are included in the home price.'
+
+/** Utilities, septic/well, site prep, and permits are quoted separately from setup and from the home price. */
+export const SITE_WORK_SEPARATE_NOTE =
+  'Site prep, utilities, septic/well, and permits are quoted separately.'
 
 // The pricing rule (CLAUDE.md "Cash price covers the home"): the cash price
 // covers the home; delivery and setup are quoted separately and are not in
@@ -38,7 +41,7 @@ export const SETUP_FINANCE_CAPTION =
 // "utility costs" here either: those are estimated by phone and then bid
 // exactly by a contractor on the actual property. See CLAUDE.md.
 export const CASH_PRICE_ITEMS = [
-  { title: 'AC', desc: 'Central air conditioning included' },
+  { title: 'AC', desc: 'Central air conditioning included and installed' },
   { title: 'Appliances', desc: 'Standard appliance package' },
   { title: 'Trim Out', desc: 'Interior and exterior finish work' },
   { title: 'Wood Steps', desc: 'Entry steps built and installed' },

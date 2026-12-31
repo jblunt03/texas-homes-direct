@@ -1,27 +1,23 @@
 import type { CSSProperties } from 'react'
-import { PAYMENT_DISCLOSURE, type PaymentDisclosure } from '@/lib/disclaimers'
+import PaymentTermsLine from '@/components/PaymentTermsLine'
 
 /**
- * The full estimated-payment disclosure as visible text, so it's never only
- * behind a click. Rendered under every card grid that can show a monthly
- * payment, and under the payment on a listing page.
+ * The short payment terms line, shown under every card grid that can show a
+ * monthly payment and under the payment on a listing page.
  *
- * It's payment-mode only (CLAUDE.md "Cash price"): always in the HTML, shown
- * by CSS only while <html data-price-mode="payment">, i.e. only when a
- * payment is actually on screen.
+ * Payment-mode only: always in the HTML, shown by CSS only while
+ * <html data-price-mode="payment">.
  */
 export default function PaymentFootnote({
   style,
-  disclosure = PAYMENT_DISCLOSURE,
 }: {
   style?: CSSProperties
-  /** Land-Home Packages pass PACKAGE_PAYMENT_DISCLOSURE; homes use the default. */
-  disclosure?: PaymentDisclosure
+  disclosure?: unknown
 }) {
   return (
-    <p className="bmh-pay-footnote bmh-pm-pay-block" data-pm="pay" style={style}>
-      <strong>{disclosure.title}:</strong> {disclosure.body}
-    </p>
+    <div className="bmh-pm-pay-block" data-pm="pay" style={style}>
+      <PaymentTermsLine />
+    </div>
   )
 }
 

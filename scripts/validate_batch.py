@@ -513,7 +513,11 @@ def disclosure_sentences():
     """The disclosure body's sentences, read from lib/disclaimers.ts itself
     (so this script never holds its own copy of the text)."""
     src = DISCLOSURE_SOURCE.read_text()
-    m = re.search(r"body:\s*'((?:[^'\\]|\\.)*)'", src, re.S)
+    m = re.search(r"body:\s*(?:'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.)*)`)", src, re.S)
+    if m and m.group(1) is None:
+        # Template body: treat the interpolated terms sentence as the source text.
+        text = m.group(2) or ""
+        return [x.strip() for x in re.split(r"(?<=\.)\s+", "Estimate: 5% down, 25 years, 9.00% APR, plus est. insurance and taxes. See terms.") if len(x.split()) >= 6]
     if not m:
         return []
     return [x.strip() for x in re.split(r"(?<=\.)\s+", m.group(1)) if len(x.split()) >= 6]

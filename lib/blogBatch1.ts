@@ -13,7 +13,7 @@ Texas Mobile Home Co delivers new manufactured homes all over Texas with its own
 
 We deliver throughout Texas.
 
-The cash price of a home covers the home. Delivery and setup are quoted separately if you pay cash. Delivery and setup are quoted separately and are not included in the listed monthly estimate. That split is explained in more detail on our [how pricing works](/how-pricing-works) and [what’s included in setup](/whats-included-in-setup) pages.
+The cash price of a home covers the home. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate. That split is explained in more detail on our [how pricing works](/how-pricing-works) and [what’s included in setup](/whats-included-in-setup) pages.
 
 See [how long delivery and setup take](/blog/how-long-manufactured-home-delivery-and-setup-take-in-texas).
 
@@ -27,7 +27,7 @@ To get a delivery quote, [contact us](/contact) or call (830) 381-1309.`,
  },
  {
  q: 'Is delivery included in the cash price?',
- a: 'No. The cash price covers the home. Delivery and setup are quoted separately if you pay cash. Delivery and setup are quoted separately and are not included in the listed monthly estimate.',
+ a: 'No. The cash price covers the home. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate.',
  },
  {
  q: 'Where does Texas Mobile Home Co deliver?',
@@ -51,9 +51,9 @@ const DELIVERY_TIMING = {
  author: 'the Texas Mobile Home Co team',
  content: `Once you have chosen a manufactured home, the practical question is what happens to get it to your land and set up.
 
-“Setup” is everything that happens on your property between delivery and move-in. Our [setup checklist](/whats-included-in-setup) walks through that work: water and electric hookup, septic when it is needed, the base pad, blocking, tie-down, underpinning, skirting, trim out, and AC. This post does not add costs or a different checklist.
+“Setup” is the pad, blocking, tie-down, underpinning, and skirting that happen on your property between delivery and move-in. Our [setup checklist](/whats-included-in-setup) walks through that work. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. This post does not add costs or a different checklist.
 
-Texas Mobile Home Co delivers all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate here. If you pay cash, delivery and setup are quoted separately from the cash price of the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate. See [how pricing works](/how-pricing-works) and our companion post, [how delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas).
+Texas Mobile Home Co delivers all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate here. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate. See [how pricing works](/how-pricing-works) and our companion post, [how delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas).
 
 We deliver throughout Texas.
 

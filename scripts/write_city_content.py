@@ -1936,7 +1936,7 @@ CITY_COPY = {
     "mcallen": {
         "intro": "Manufactured homes give a lot of Rio Grande Valley families a realistic path to ownership that a traditional build often can't match on price. Texas Mobile Home Co works with Hidalgo County buyers directly, with financing explained in plain terms from the start.",
         "buying": [
-            'We quote setup separately from the home. Utility connections, the pad, underpinning, and skirting are quoted for the McAllen-area property.',
+            'We quote setup separately from the home. The pad, underpinning, and skirting are quoted for the McAllen-area property. Utility connections are bid after a contractor visits.',
             "Whether you're working with land you already own in Hidalgo County, a lot you're buying separately, or family property, Texas Mobile Home Co can walk you through what your specific site will need.",
         ],
         "pricingExplainer": [
@@ -2347,7 +2347,7 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "junction": {
-        "intro": "Ask what's actually included in a manufactured home purchase near Junction, and the answer from Texas Mobile Home Co is everything: the base pad, utility hookups, underpinning, and skirting — not just the home itself showing up on a truck.",
+        "intro": "Ask what's actually included in a manufactured home purchase near Junction, and the cash price covers the home, including A/C, appliances, trim out, and steps. The base pad, underpinning, and skirting are quoted separately, and utility hookups are bid after a site visit.",
         "buying": [
             "A manufactured home meeting current HUD code typically runs well under the cost of an equivalent site-built house near Junction — construction quality doesn't drop, but the price does.",
             "Kimble County land comes in all shapes — family property, a lot already purchased, or one you're still shopping for. Texas Mobile Home Co adjusts the setup plan to whichever applies to you.",
@@ -2472,13 +2472,13 @@ CITY_COPY = {
         "lastModified": "2026-09-10",
     },
     "bandera": {
-        "intro": "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, utility connections, underpinning, and skirting are quoted separately from the home.",
+        "intro": "Texas Mobile Home Co doesn't stop at getting a home onto your Bandera County property. The base pad, underpinning, and skirting are quoted separately from the home. Utility connections are bid after a contractor sees the property.",
         "buying": [
             "A manufactured home meeting current HUD code costs meaningfully less than comparable site-built construction around Bandera, without any compromise on how the home is actually built.",
             "Some Bandera County properties already have utilities run; others are starting from raw land. Texas Mobile Home Co scopes exactly what your site needs instead of assuming a standard package applies.",
         ],
         "gettingStarted": [
-            "Worth knowing upfront near Bandera: our own crews handle the full setup — base pad, utility connections, underpinning, skirting — not a subcontractor you have to coordinate separately.",
+            "Worth knowing upfront near Bandera: our own crews handle the setup — base pad, underpinning, skirting — and utility connections are quoted separately after the site visit.",
             "The next real question is the property itself. Some Bandera County land already has utilities run, some is starting from scratch, and we scope exactly what applies before anything moves forward.",
         ],
         "pricingExplainer": [
@@ -3889,7 +3889,7 @@ CITY_COPY = {
         "lastModified": '2026-10-26',
     },
     "kerrville": {
-        "intro": "In Kerrville, Texas Mobile Home Co handles the site work along with the house. We coordinate the pad, utilities, blocking, tie downs and skirting for your Kerr County property, so the setup isn't a second project you have to manage.",
+        "intro": "In Kerrville, Texas Mobile Home Co handles the site work along with the house. We coordinate the pad, blocking, tie downs and skirting for your Kerr County property. Utilities are quoted separately, so setup isn't a second project you have to manage.",
         "buying": [
             'A flat lot and a sloped, rocky parcel need different site preparation. Whatever your Kerr County land looks like, the site is assessed in person so the setup plan fits the actual ground.',
             "With us handling the schedule, you aren't the one lining up a dirt crew, a plumber and an electrician around each other. Our team sequences the work and keeps you informed at each stage.",
@@ -3905,7 +3905,7 @@ CITY_COPY = {
         "localProof": 'Kerr County properties, in Kerrville and out on rural roads, all get the same in-person site assessment before setup.',
         "faq": [
             {"q": 'Who coordinates site work for a new home in Kerrville?',
-             "a": "We do. Texas Mobile Home Co schedules and manages the pad, utilities, blocking, tie downs and skirting, so you aren't coordinating separate crews yourself."},
+             "a": "We do. Texas Mobile Home Co schedules and manages the pad, blocking, tie downs and skirting. Utilities are quoted separately after the site visit."},
             {"q": 'Can you set a home on a sloped Kerr County lot?',
              "a": 'It can, depending on the specific grade. Our site visit determines what pad preparation your property needs before the home is placed.'},
             {"q": 'Do you cover Kerr County beyond Kerrville itself?',
@@ -5094,7 +5094,7 @@ CITY_COPY = {
         "localProof": 'Ward County properties in Monahans and out toward Pecos have every part of setup coordinated by Texas Mobile Home Co.',
         "faq": [
             {"q": 'Do I have to hire my own crews for site work in Monahans?',
-             "a": 'No. We schedule and oversee the pad, utility connections, blocking, tie-downs and skirting ourselves.'},
+             "a": 'No. We schedule and oversee the pad, blocking, tie-downs and skirting ourselves. Utility connections are quoted separately.'},
             {"q": 'Will someone look at my Ward County land in person?',
              "a": 'Yes. Every site is assessed in person before the setup plan and utility bid are final.'},
             {"q": 'Which parts of Ward County can you reach?',

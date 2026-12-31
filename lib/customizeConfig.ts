@@ -126,9 +126,6 @@ export const DELIVERY_BAND_BY_ZIP_PREFIX: Record<string, DeliveryBand> = {
 export const SETUP_SEPARATE_NOTE =
   'Setup is quoted separately. Site prep, utilities, septic/well, and permits are quoted separately.'
 
-export const FINANCING_DISCLOSURE =
-  'Illustrative estimate only. Subject to lender, home type, and credit approval.'
-
 export function optionTotal(selected: Record<CustomizeOptionId, boolean>): number {
   return CUSTOMIZE_OPTIONS.reduce((sum, opt) => sum + (selected[opt.id] ? opt.defaultAmount : 0), 0)
 }

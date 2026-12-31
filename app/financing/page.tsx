@@ -119,7 +119,7 @@ export default function FinancingPage() {
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           Call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a> or use the{' '}
           <Link href="/contact" className="font-semibold text-navy">contact form</Link>. You can also try the{' '}
-          <Link href="/calculator" className="font-semibold text-navy">payment calculator</Link> for an illustrative estimate.
+          <Link href="/calculator" className="font-semibold text-navy">payment calculator</Link>.
         </p>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           The cash price covers the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate.

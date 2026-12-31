@@ -51,3 +51,8 @@ export function estimatedMonthlyPayment(
 export function paymentAssumptionText(): string {
   return `This estimate assumes ${PAYMENT_DOWN_PAYMENT_PCT}% down, a ${PAYMENT_TERM_YEARS}-year term, and a ${PAYMENT_APR}% APR. 0% down is available with ${PAYMENT_ZERO_DOWN_CREDIT}+ credit. It includes about $${PAYMENT_INSURANCE_MONTHLY} a month for insurance and about $${PAYMENT_TAX_ESCROW_MONTHLY} a month for tax escrow. Delivery and setup are quoted separately and are not included in the listed monthly estimate.`
 }
+
+/** Short line shown wherever a monthly payment appears. Numbers come from the constants above. */
+export function paymentTermsPrefix(downPaymentPct: number = PAYMENT_DOWN_PAYMENT_PCT): string {
+  return `Estimate: ${downPaymentPct}% down, ${PAYMENT_TERM_YEARS} years, ${PAYMENT_APR.toFixed(2)}% APR, plus est. insurance and taxes.`
+}

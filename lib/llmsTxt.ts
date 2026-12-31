@@ -18,8 +18,9 @@ export const LLMS_TXT =
 
 ## Summary
 Texas Mobile Home Co sells single wide and double wide manufactured and mobile
-homes across Texas, factory-direct. We handle full site setup — water,
-septic, electric, base pad, underpinning, and skirting.
+homes across Texas, factory-direct. Setup covers the base pad, blocking,
+tie-down, underpinning, and skirting. A/C is included and installed. Site
+prep, utilities, septic/well, and permits are quoted separately.
 
 The cash price covers the home. Delivery and setup are quoted separately and
 are not included in the listed monthly estimate. On the calculator, estimated
@@ -27,7 +28,7 @@ delivery is added after a Texas ZIP is entered. Setup is quoted separately.
 
 ## Core Advantages
 - Factory-direct pricing with no dealership markup
-- Delivery and setup quoted separately for cash buyers, and are not included in the listed monthly estimate
+- Delivery and setup are quoted separately, and are not included in the listed monthly estimate
 - Financing options available through lending partners
 - Down payments for our homes are 0–5% down; 0% down is available with 680+ credit
 - Serving all of Texas
