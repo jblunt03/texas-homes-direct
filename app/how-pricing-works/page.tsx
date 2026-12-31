@@ -148,7 +148,7 @@ export default function HowPricingWorksPage() {
  <div className="bmh-city-prose">
  <p className="bmh-lead">
  Setup covers the physical site work — base pad, blocking, tie-down,
- underpinning, and skirting. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. See the full setup checklist for what each part actually
+ and underpinning. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. See the full setup checklist for what each part actually
  involves.
  </p>
  </div>

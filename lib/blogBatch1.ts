@@ -51,7 +51,7 @@ const DELIVERY_TIMING = {
  author: 'the Texas Mobile Home Co team',
  content: `Once you have chosen a manufactured home, the practical question is what happens to get it to your land and set up.
 
-“Setup” is the pad, blocking, tie-down, underpinning, and skirting that happen on your property between delivery and move-in. Our [setup checklist](/whats-included-in-setup) walks through that work. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. This post does not add costs or a different checklist.
+“Setup” is the pad, blocking, tie-down, and underpinning that happen on your property between delivery and move-in. Our [setup checklist](/whats-included-in-setup) walks through that work. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. This post does not add costs or a different checklist.
 
 Texas Mobile Home Co delivers all over Texas with its own crew. Delivery is priced per mile. We do not publish a per-mile rate here. Delivery and setup are quoted separately. Delivery and setup are quoted separately and are not included in the listed monthly estimate. See [how pricing works](/how-pricing-works) and our companion post, [how delivery is priced](/blog/how-manufactured-home-delivery-is-priced-in-texas).
 

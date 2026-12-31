@@ -11,14 +11,14 @@ const PAGE_URL = `${SITE_URL}/whats-included-in-setup`
 export const metadata: Metadata = {
  title: 'What’s Included in Setup?',
  description:
- 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, and skirting, item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, and underpinning, item by item.',
  alternates: {
  canonical: PAGE_URL,
  },
  openGraph: {
  title: 'What’s Included in Setup?',
  description:
- 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, underpinning, and skirting, item by item.',
+ 'What happens on your property between delivery and move-in: base pad, blocking, tie-down, and underpinning, item by item.',
  url: PAGE_URL,
  siteName: 'Texas Mobile Home Co',
  locale: 'en_US',
@@ -37,13 +37,12 @@ const ITEM_DETAILS: Record<string, string> = {
  Block: 'The home is leveled and blocked in place on the pad, which is what keeps the floor level and stable long-term.',
  'Tie Down': 'An anchoring system is installed per code, securing the home to the ground beneath it.',
  Underpinning: 'Structural support is installed beneath the home, closing the gap between the floor and the ground.',
- Skirting: 'A finished exterior enclosure goes around the base of the home, covering the underpinning and giving it a finished look.',
 }
 
 const FAQ = [
  {
  q: 'What exactly happens during setup, step by step?',
- a: 'Generally: the base pad is prepped and set first, then the home is leveled and blocked in place, then tied down per code. From there, underpinning and skirting close in the base.',
+ a: 'Generally: the base pad is prepped and set first, then the home is leveled and blocked in place, then tied down per code. From there, underpinning closes in the base.',
  },
  {
  q: 'Do I need to be present for setup?',
@@ -52,10 +51,6 @@ const FAQ = [
  {
  q: 'Is setup included in the home price, or is it extra?',
  a: 'Not in the cash price — setup is quoted separately and is not included in the listed monthly estimate. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately.',
- },
- {
- q: 'What’s the difference between underpinning and skirting?',
- a: 'Underpinning is the structural support installed beneath the home — it’s doing the structural work. Skirting is the finished exterior enclosure that goes around the base afterward, covering the underpinning and giving the home a finished look from the outside. Underpinning is function; skirting is function plus finish.',
  },
  {
  q: 'Does every home get the same setup?',
@@ -108,8 +103,8 @@ export default function WhatsIncludedInSetupPage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'What’s Included in Setup' }]}
       >
         <p className="bmh-explainer-lead">
- &ldquo;Setup&rdquo; covers the pad, blocking, tie-down, underpinning, and skirting that happen on your property between delivery and move-in
- day. It is quoted separately from the cash price and is not included in the listed monthly estimate. {INCLUDED_IN_HOME_NOTE} {SITE_WORK_SEPARATE_NOTE}
+ &ldquo;Setup&rdquo; covers the pad, blocking, tie-down, and underpinning that happen on your property between delivery and move-in
+ day. It is quoted separately from the cash price and is not included in the listed monthly estimate. {INCLUDED_IN_HOME_NOTE} {SITE_WORK_SEPARATE_NOTE} Skirting is an optional add-on.
  </p>
       </PageHero>
 

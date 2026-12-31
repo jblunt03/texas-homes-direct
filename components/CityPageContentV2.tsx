@@ -319,7 +319,7 @@ export default function CityPageContentV2({
  <div className="bmh-container">
  <div className="bmh-city-prose">
  <p className="bmh-lead" style={{ marginTop: 0 }}>
- Setup and site work. Setup covers the pad, blocking, anchoring, underpinning, and skirting. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. See{' '}
+ Setup and site work. Setup covers the pad, blocking, anchoring, and underpinning. A/C is included and installed, and trim out is included in the home price. Site prep, utilities, septic/well, and permits are quoted separately. See{' '}
  <Link href="/whats-included-in-setup" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>what&apos;s included in setup</Link>
  {' '}for each item.
  </p>

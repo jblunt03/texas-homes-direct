@@ -11,7 +11,6 @@ export const TURNKEY_ITEMS = [
   { title: 'Block', desc: 'Home leveled and blocked in place' },
   { title: 'Tie Down', desc: 'Anchoring system installed per code' },
   { title: 'Underpinning', desc: 'Structural support beneath the home' },
-  { title: 'Skirting', desc: 'Finished exterior enclosure around the base' },
 ]
 
 /** A/C and trim out are in the home price, not in setup. */

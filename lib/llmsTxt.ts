@@ -19,7 +19,7 @@ export const LLMS_TXT =
 ## Summary
 Texas Mobile Home Co sells single wide and double wide manufactured and mobile
 homes across Texas, factory-direct. Setup covers the base pad, blocking,
-tie-down, underpinning, and skirting. A/C is included and installed. Site
+tie-down, and underpinning. A/C is included and installed. Site
 prep, utilities, septic/well, and permits are quoted separately.
 
 The cash price covers the home. Delivery and setup are quoted separately and
