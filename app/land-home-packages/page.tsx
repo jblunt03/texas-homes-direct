@@ -2,7 +2,6 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
-import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
@@ -144,18 +143,17 @@ export default function LandHomePackagesPage() {
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
 
- <PageHero
- eyebrow="Land-Home Packages"
- title="Land and Home Packages in Texas"
- crumbs={[
- { label: 'Home', href: '/' },
- { label: 'Land-Home Packages' },
- ]}
- >
- <p>
+ <section className="border-b-4 border-red bg-white">
+ <div className="mx-auto w-full max-w-[1240px] px-5 py-12 lg:px-8 lg:py-16">
+ <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-red">Land-Home Packages</p>
+ <h1 className="m-0 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-navy sm:text-5xl">
+ Land and Home Packages in Texas
+ </h1>
+ <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
  Texas Mobile Home Co sells land-home packages across Texas. Our current inventory is in Floresville, Texas.
  </p>
- </PageHero>
+ </div>
+ </section>
 
  <PageSection tone="soft" data-section="intro">
  <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3" data-section="strip">
@@ -254,10 +252,10 @@ export default function LandHomePackagesPage() {
  <div className="mt-6 overflow-x-auto">
  <table className="w-full border-collapse text-left text-sm text-slate-700">
  <thead>
- <tr className="border-b border-slate-200">
- <th scope="col" className="py-3 pr-4 font-semibold text-navy"><span className="sr-only">Topic</span></th>
- <th scope="col" className="py-3 pr-4 font-semibold text-navy">Buying a home alone</th>
- <th scope="col" className="py-3 font-semibold text-navy">Floresville land-home packages</th>
+ <tr className="bg-navy text-white">
+ <th scope="col" className="px-4 py-3 font-semibold text-white"><span className="sr-only">Topic</span></th>
+ <th scope="col" className="px-4 py-3 font-semibold text-white">Buying a home alone</th>
+ <th scope="col" className="px-4 py-3 font-semibold text-white">Floresville land-home packages</th>
  </tr>
  </thead>
  <tbody>

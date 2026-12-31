@@ -190,8 +190,7 @@ export default async function HomePage() {
  </h2>
  <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
  No obligation. Call or send us a note, and we&rsquo;ll talk through your budget, your monthly payment, and what
- kind of home is in reach. We can even roll utilities and other land improvements right into your loan — one
- payment, no separate bills to juggle.
+ kind of home is in reach. Site improvements are quoted separately. <strong>Site improvements not included.</strong>
  </p>
  <div className="mt-8 flex flex-wrap gap-3">
  <Button href="/contact#get-info" size="lg">Get info</Button>

@@ -6,10 +6,9 @@
 export const PROMO = {
  label: '',
  slugs: [] as string[],
- endsAt: '2000-01-01T00:00:00Z',
 }
 
-export function isPromoActive(_now: number = Date.now()): boolean {
+export function isPromoActive(): boolean {
  return false
 }
 

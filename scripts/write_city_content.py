@@ -2340,7 +2340,7 @@ CITY_COPY = {
 {"q": "Do I need land in hand before I start this process?",
              "a": "No. We work with buyers who already own land, buyers still shopping for a lot, and buyers using property that's been in the family."},
 {"q": "Can setup expenses be wrapped into my monthly payment?",
-             "a": "Yes — instead of a separate bill for the pad and utilities, that cost gets built directly into your financing."},
+             "a": "No. Setup and utilities are quoted separately. Site improvements are not included."},
 {"q": "Do you serve all of Mason County, or just the town itself?",
              "a": "All of Mason County. Send your address our way and we'll confirm what delivery looks like for your specific location."},
 ],
@@ -2816,7 +2816,7 @@ CITY_COPY = {
         ],
         "pricingExplainer": [
             "Both inspections are part of the same quoted price for a La Grange-area home — everything itemized above is already included, inspections and all.",
-            "Fayette County soil and access vary enough property to property that a real utility figure has to wait for a contractor's visit. We'll give you a phone estimate in the meantime, but the site-verified number is what goes into your financing.",
+            "Fayette County soil and access vary enough property to property that a real utility figure has to wait for a contractor's visit. We'll give you a phone estimate in the meantime. Site improvements are quoted separately and are not included.",
         ],
         "localProof": "Fayette County homes we've delivered near La Grange have each passed both the factory build inspection and a final on-site check.",
         "faq": [

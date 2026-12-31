@@ -1125,7 +1125,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  },
  {
  q: "Can setup expenses be wrapped into my monthly payment?",
- a: "Yes — instead of a separate bill for the pad and utilities, that cost gets built directly into your financing.",
+ a: "No. Setup and utilities are quoted separately. Site improvements are not included.",
  },
  {
  q: "Do you serve all of Mason County, or just the town itself?",
@@ -2057,7 +2057,7 @@ export const CITY_CONTENT: Record<string, CityContent> = {
  ],
  pricingExplainer: [
  "Both inspections are part of the same quoted price for a La Grange-area home — everything itemized above is already included, inspections and all.",
- "Fayette County soil and access vary enough property to property that a real utility figure has to wait for a contractor's visit. We'll give you a phone estimate in the meantime, but the site-verified number is what goes into your financing.",
+ "Fayette County soil and access vary enough property to property that a real utility figure has to wait for a contractor's visit. We'll give you a phone estimate in the meantime. Site improvements are quoted separately and are not included.",
  ],
  gettingStarted: [
  "A La Grange-area buyer's first real question is usually the land — family property or a newly bought lot both lead to the same process, factory inspection through on-site sign-off.",
