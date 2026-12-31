@@ -3,12 +3,10 @@ import Link from 'next/link'
 import { SITE_ORIGIN } from '@/lib/launch'
 import { LegalSection, LegalText } from '@/components/LegalNeeds'
 import {
-  PAYMENT_APR,
-  PAYMENT_DOWN_PAYMENT_PCT,
+  LISTED_CREDIT_TIER,
   PAYMENT_INSURANCE_MONTHLY,
   PAYMENT_TAX_ESCROW_MONTHLY,
-  PAYMENT_TERM_YEARS,
-  PAYMENT_ZERO_DOWN_CREDIT,
+  ZERO_DOWN_TIER,
 } from '@/lib/paymentFormula'
 
 export const metadata: Metadata = {
@@ -21,8 +19,6 @@ export const metadata: Metadata = {
     url: `${SITE_ORIGIN}/terms`,
   },
 }
-
-const APR = `${PAYMENT_APR.toFixed(2)}%`
 
 export default function TermsPage() {
   return (
@@ -43,7 +39,7 @@ export default function TermsPage() {
 
       <LegalSection heading="Estimated payments">
         <p className="m-0">
-          Estimated monthly payments are examples only, not a loan offer or approval. Unless stated otherwise, they assume a {PAYMENT_DOWN_PAYMENT_PCT}% down payment and a {PAYMENT_TERM_YEARS}-year term at {APR} APR on the home&apos;s cash price, plus an estimated ${PAYMENT_INSURANCE_MONTHLY} a month for insurance and ${PAYMENT_TAX_ESCROW_MONTHLY} a month for property tax. They do not include delivery, setup, site work, or fees. A 0% down option may be available to buyers with a credit score of {PAYMENT_ZERO_DOWN_CREDIT} or higher. 0% down examples use the same {PAYMENT_TERM_YEARS}-year term and {APR} APR. Actual rates, terms, and down payment depend on credit approval by the lender, and your payment may differ.
+          Estimated monthly payments are examples only, not a loan offer or approval. Unless stated otherwise, they assume a {LISTED_CREDIT_TIER.downPaymentPct}% down payment and a {LISTED_CREDIT_TIER.termYears}-year term at {LISTED_CREDIT_TIER.apr}% APR on the home&apos;s cash price, plus an estimated ${PAYMENT_INSURANCE_MONTHLY} a month for insurance and ${PAYMENT_TAX_ESCROW_MONTHLY} a month for property tax. They do not include delivery, setup, site work, or fees. A 0% down option may be available with {ZERO_DOWN_TIER.label.toLowerCase()}. Those examples use a {ZERO_DOWN_TIER.termYears}-year term and {ZERO_DOWN_TIER.apr}% APR. Actual rates, terms, and down payment depend on credit approval by the lender, and your payment may differ.
         </p>
       </LegalSection>
 

@@ -3,6 +3,7 @@ import { fetchAllListings } from '@/lib/notion'
 import JsonLd from '@/components/JsonLd'
 import { SITE_ORIGIN } from '@/lib/launch'
 import { breadcrumb, graph, orgRef } from '@/lib/schema'
+import { Suspense } from 'react'
 import CalculatorClient from './CalculatorClient'
 
 const TITLE = 'Payment and Affordability Calculator | Texas Mobile Home Co'
@@ -51,7 +52,9 @@ export default async function CalculatorPage() {
           ]),
         ])}
       />
-      <CalculatorClient listings={listings} />
+      <Suspense fallback={<p className="px-5 py-10 text-navy">Loading calculator…</p>}>
+        <CalculatorClient listings={listings} />
+      </Suspense>
     </>
   )
 }

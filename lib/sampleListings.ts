@@ -68,7 +68,7 @@ export const sampleListings: Listing[] = [
  features: ['Open Concept', 'Kitchen Island', 'Walk-in Closet', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Lockhart is a well-designed doublewide manufactured home offering approximately 1,232 square feet of living space, featuring three bedrooms and two bathrooms in a practical single-story layout. Its open-concept design connects the living, dining, and kitchen areas to create an easy flow for everyday living and entertaining, while the centrally located kitchen serves as a functional hub.',
- monthlyPayment: 1216,
+ monthlyPayment: 1267,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -114,7 +114,7 @@ export const sampleListings: Listing[] = [
  features: ['Compact and Efficient', 'Starter Home', 'Affordable Entry Point', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Smithville is a charming and compact single-wide manufactured home that makes smart, efficient use of 472 square feet. Perfect as a starter home or for those seeking affordable, low-maintenance living in a 16x40 layout.',
- monthlyPayment: 905,
+ monthlyPayment: 940,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -162,7 +162,7 @@ export const sampleListings: Listing[] = [
  features: ['Open Concept', 'Double Wide', 'Spacious Layout', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Brownwood is a spacious and thoughtfully designed double-wide manufactured home that blends comfort with everyday functionality. At 32x56 and 1,680 sq. ft., it offers 3 bedrooms and 2 bathrooms for comfortable family living.',
- monthlyPayment: 1319,
+ monthlyPayment: 1376,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -204,7 +204,7 @@ export const sampleListings: Listing[] = [
  features: ['Spacious Layout', 'Open Concept', 'Stylish Finishes', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Giddings is a spacious and stylish manufactured home that thoughtfully combines comfort with modern design. At 32x64 and 1,920 sq. ft., this 4 bedroom, 2 bathroom double-wide delivers excellent space for growing families.',
- monthlyPayment: 1471,
+ monthlyPayment: 1536,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -258,7 +258,7 @@ export const sampleListings: Listing[] = [
  features: ['Practical Layout', 'Single Wide', 'Comfortable Living', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Brenham is a beautifully balanced manufactured home that offers both comfort and practicality in a 16x76 single-wide layout. With 1,140 sq. ft., 3 bedrooms, and 2 bathrooms, it delivers solid value for first-time buyers.',
- monthlyPayment: 1000,
+ monthlyPayment: 1041,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -313,7 +313,7 @@ export const sampleListings: Listing[] = [
  features: ['Open Concept', 'Double Wide', 'Spacious Bedrooms', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Bellville is a beautifully crafted manufactured home that combines spacious, thoughtful design with modern comfort. At 32x56 and 1,680 sq. ft., this 3 bedroom, 2 bathroom double-wide is built for families who want quality without compromise.',
- monthlyPayment: 1343,
+ monthlyPayment: 1402,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -365,7 +365,7 @@ export const sampleListings: Listing[] = [
  features: ['Open Concept', 'Double Wide', 'Inviting Layout', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Sealy is a thoughtfully designed double-wide manufactured home that offers an inviting layout with 3 bedrooms, 2 bathrooms, and 1,680 sq. ft. of living space in a 32x56 footprint.',
- monthlyPayment: 1335,
+ monthlyPayment: 1393,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -418,7 +418,7 @@ export const sampleListings: Listing[] = [
  features: ['Spacious Layout', 'Open Concept', 'Double Wide', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Rosenberg is a spacious, thoughtfully designed double-wide manufactured home that blends comfort with functionality. With 2,040 sq. ft., 4 bedrooms, and 2 bathrooms in a 32x68 layout, it has plenty of room for the whole family.',
- monthlyPayment: 1503,
+ monthlyPayment: 1569,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -472,7 +472,7 @@ export const sampleListings: Listing[] = [
  features: ['Generous Layout', 'Open Concept', 'Large Double Wide', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The San Saba from Texas Mobile Home Co is a generous double-wide layout measuring 32x76 feet with 2,280 sq. ft. of living space. Four bedrooms and two bathrooms give families all the room they need.',
- monthlyPayment: 1534,
+ monthlyPayment: 1603,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -512,7 +512,7 @@ export const sampleListings: Listing[] = [
  features: ['4th Bedroom Option', '3rd Bathroom Option', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Trinity is a 28x60 doublewide with 1,531 square feet, 3 beds and 2 baths. 4th bedroom and 3rd bathroom options available.',
- monthlyPayment: 1343,
+ monthlyPayment: 1402,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -542,7 +542,7 @@ export const sampleListings: Listing[] = [
  features: ['2 Bed / 2 Bath', '820 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Gonzales is a 14x60 singlewide with 820 square feet, 2 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 897,
+ monthlyPayment: 932,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -572,7 +572,7 @@ export const sampleListings: Listing[] = [
  features: ['Primary Bath Option', 'Transom Windows Option', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Canton is a 32x56 doublewide with 1,680 square feet, 3 beds and 2 baths. Primary bath and transom window options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1343,
+ monthlyPayment: 1402,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -602,7 +602,7 @@ export const sampleListings: Listing[] = [
  features: ['2 Bed / 2 Bath', '840 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Kaufman is a 16x56 singlewide with 840 square feet, 2 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 889,
+ monthlyPayment: 923,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -642,7 +642,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,020 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Forney is a 16x68 singlewide with 1,020 square feet, 3 beds and 2 baths.',
- monthlyPayment: 937,
+ monthlyPayment: 974,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -672,7 +672,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,440 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Terrell is a 32x48 doublewide with 1,440 square feet, 3 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1263,
+ monthlyPayment: 1318,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -702,7 +702,7 @@ export const sampleListings: Listing[] = [
  features: ['3rd Bathroom Option', '4 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Quinlan is a 28x76 doublewide with 2,077 square feet, 4 beds and 2 baths. 3rd bathroom option. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1527,
+ monthlyPayment: 1595,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -745,7 +745,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,140 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Greenville is a 16x76 singlewide with 1,140 square feet, 3 beds and 2 baths.',
- monthlyPayment: 960,
+ monthlyPayment: 999,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -776,7 +776,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,421 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Sulphur Springs is a 28x52 doublewide with 1,421 square feet, 3 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1263,
+ monthlyPayment: 1318,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -815,7 +815,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', '2 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Mineola is a 12x33 park model, 396 square feet, 2 beds and 1 bath.',
- monthlyPayment: 849,
+ monthlyPayment: 881,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -852,7 +852,7 @@ export const sampleListings: Listing[] = [
  features: ['4th Bedroom Option', '3 Bed / 2 Bath', '1,531 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Quitman is a 28x56 doublewide with 1,531 square feet, 3 beds and 2 baths. 4th bedroom option available.',
- monthlyPayment: 1295,
+ monthlyPayment: 1351,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -882,7 +882,7 @@ export const sampleListings: Listing[] = [
  features: ['Flex Room Option', '4 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Gilmer is a 28x56 doublewide with 1,531 square feet, 4 beds and 2 baths. Flex room option. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1303,
+ monthlyPayment: 1360,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -912,7 +912,7 @@ export const sampleListings: Listing[] = [
  features: ['4 Bed / 2 Bath', '2,280 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Henderson is a 32x76 doublewide with 2,280 square feet, 4 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1542,
+ monthlyPayment: 1611,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -942,7 +942,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,312 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Carthage is a 28x48 doublewide with 1,312 square feet, 3 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1255,
+ monthlyPayment: 1309,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -972,7 +972,7 @@ export const sampleListings: Listing[] = [
  features: ['Primary Bath Option', 'Transom Windows Option', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Montgomery is a 32x52 doublewide with 1,560 square feet, 3 beds and 2 baths. Primary bath and transom window options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1327,
+ monthlyPayment: 1385,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1002,7 +1002,7 @@ export const sampleListings: Listing[] = [
  features: ['2 Bed / 2 Bath', '900 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Jasper is a 16x60 singlewide with 900 square feet, 2 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 905,
+ monthlyPayment: 940,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1041,7 +1041,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch Option', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Woodville is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Front porch option available.',
- monthlyPayment: 865,
+ monthlyPayment: 898,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1072,7 +1072,7 @@ export const sampleListings: Listing[] = [
  features: ['2 Bed / 1 Bath', '765 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Kountze is a 14x56 singlewide with 765 square feet, 2 beds and 1 bath. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 865,
+ monthlyPayment: 898,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1102,7 +1102,7 @@ export const sampleListings: Listing[] = [
  features: ['Optional Deck', '2 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Silsbee is an 18x50 singlewide with 850 square feet, 2 beds and 1 bath. Optional deck. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 953,
+ monthlyPayment: 990,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1147,7 +1147,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Vidor is an 11\'8" x 34\' park model / tiny home, 399 square feet, 1 bed and 1 bath. Includes a front porch.',
- monthlyPayment: 865,
+ monthlyPayment: 898,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1189,7 +1189,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The La Vernia is a 15x32\'8" park model / tiny home, 399 square feet, 1 bed and 1 bath. Includes a front porch.',
- monthlyPayment: 865,
+ monthlyPayment: 898,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1234,7 +1234,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,140 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Brazoria is a 16x76 singlewide with 1,140 square feet, 3 beds and 2 baths.',
- monthlyPayment: 1000,
+ monthlyPayment: 1041,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1265,7 +1265,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '984 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Sweeny is a 14x72 singlewide with 984 square feet, 3 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 945,
+ monthlyPayment: 982,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1295,7 +1295,7 @@ export const sampleListings: Listing[] = [
  features: ['Multiple Kitchen Options', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Onalaska is a 16x72 singlewide with 1,080 square feet, 3 beds and 2 baths. Multiple kitchen layout options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1104,
+ monthlyPayment: 1150,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1325,7 +1325,7 @@ export const sampleListings: Listing[] = [
  features: ['5th Bedroom Option', 'Glamour Bathroom Option', '4 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Crockett is a 28x64 doublewide with 1,749 square feet, 4 beds and 2 baths. 5th bedroom and glamour bathroom options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1383,
+ monthlyPayment: 1444,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1368,7 +1368,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Wrap-Around Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Whitehouse is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Good fit for a weekend place, guest quarters, or downsizing.',
- monthlyPayment: 881,
+ monthlyPayment: 915,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1399,7 +1399,7 @@ export const sampleListings: Listing[] = [
  features: ['4th Bedroom Option', '3rd Bathroom Option', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Rusk is a 28x68 doublewide with 1,859 square feet, 3 beds and 2 baths. 4th bedroom and 3rd bathroom options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1447,
+ monthlyPayment: 1511,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1429,7 +1429,7 @@ export const sampleListings: Listing[] = [
  features: ['Multiple Kitchen Options', '2 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Jacksonville is a 16x56 singlewide with 840 square feet, 2 beds and 2 baths. Multiple kitchen layout options. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 897,
+ monthlyPayment: 932,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1470,7 +1470,7 @@ export const sampleListings: Listing[] = [
  features: ["8' Front Porch", 'Alternate Kitchen Option', '3 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Bullard is an 18x76 singlewide with 1,156 square feet, 3 beds and 2 baths. Comes with an 8\' front porch and an alternate kitchen layout option.',
- monthlyPayment: 1088,
+ monthlyPayment: 1133,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1516,7 +1516,7 @@ export const sampleListings: Listing[] = [
  features: ['5th Bedroom Option', '3rd Bathroom Option', '4 Bed / 2 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Chandler is a 28x76 doublewide with 2,077 square feet, 4 beds and 2 baths. Options for a 5th bedroom and a 3rd bathroom if you need the extra room.',
- monthlyPayment: 1503,
+ monthlyPayment: 1569,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1547,7 +1547,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch Option', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Van is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Front porch option. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 825,
+ monthlyPayment: 856,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1577,7 +1577,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '929 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Wills Point is a 14x68 singlewide with 929 square feet, 3 beds and 2 baths. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 1527,
+ monthlyPayment: 1595,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1620,7 +1620,7 @@ export const sampleListings: Listing[] = [
  features: ['4 Bed / 2 Bath', '1,920 Sq Ft', 'Option of 5 Bed / 3 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Navasota is a 1,920 square foot doublewide with 4 beds and 2 baths, with the option to configure as 5 beds and 3 baths.',
- monthlyPayment: 1263,
+ monthlyPayment: 1318,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1660,7 +1660,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,140 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Livingston is a 1,140 square foot home with 3 beds and 2 baths.',
- monthlyPayment: 968,
+ monthlyPayment: 1007,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1699,7 +1699,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,493 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Shepard is a 1,493 square foot home with 3 beds and 2 baths.',
- monthlyPayment: 1064,
+ monthlyPayment: 1108,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1736,7 +1736,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '924 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Conroe is a 924 square foot singlewide with 3 beds and 2 baths.',
- monthlyPayment: 761,
+ monthlyPayment: 789,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1765,7 +1765,7 @@ export const sampleListings: Listing[] = [
  features: ['1 Bed / 1 Bath', '546 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Coldspring is a compact 546 square foot singlewide with 1 bed and 1 bath.',
- monthlyPayment: 626,
+ monthlyPayment: 646,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1810,7 +1810,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,600 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Dayton is a 1,600 square foot doublewide with 3 beds and 2 baths.',
- monthlyPayment: 1024,
+ monthlyPayment: 1066,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1849,7 +1849,7 @@ export const sampleListings: Listing[] = [
  features: ['4 Bed / 2 Bath', '2,040 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Cleveland is a 2,040 square foot doublewide with 4 beds and 2 baths.',
- monthlyPayment: 1024,
+ monthlyPayment: 1066,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1892,7 +1892,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,280 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Porter is a 1,280 square foot doublewide with 3 beds and 2 baths.',
- monthlyPayment: 1024,
+ monthlyPayment: 1066,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1936,7 +1936,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,680 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Willis is a 1,680 square foot doublewide with 3 beds and 2 baths.',
- monthlyPayment: 1263,
+ monthlyPayment: 1318,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1981,7 +1981,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,600 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Splendora is a 1,600 square foot doublewide with 3 beds and 2 baths.',
- monthlyPayment: 1263,
+ monthlyPayment: 1318,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2018,7 +2018,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,216 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The New Caney is a 1,216 square foot singlewide with 3 beds and 2 baths.',
- monthlyPayment: 857,
+ monthlyPayment: 890,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2048,7 +2048,7 @@ export const sampleListings: Listing[] = [
  features: ['2 Bed / 2 Bath', '820 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Schulenburg is an 820 square foot singlewide with 2 beds and 2 baths. Photography still pending.',
- monthlyPayment: 737,
+ monthlyPayment: 764,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2085,7 +2085,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '1,178 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Magnolia is a 1,178 square foot singlewide with 3 beds and 2 baths.',
- monthlyPayment: 929,
+ monthlyPayment: 965,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2121,7 +2121,7 @@ export const sampleListings: Listing[] = [
  features: ['3 Bed / 2 Bath', '924 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Seguin is a 924 square foot singlewide with 3 beds and 2 baths.',
- monthlyPayment: 705,
+ monthlyPayment: 730,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2166,7 +2166,7 @@ export const sampleListings: Listing[] = [
  features: ['4 Bed / 2 Bath', '1,493 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Austin is a 1,493 square foot doublewide with 4 beds and 2 baths.',
- monthlyPayment: 945,
+ monthlyPayment: 982,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -2207,7 +2207,7 @@ export const sampleListings: Listing[] = [
  features: ['5 Bed / 3 Bath', '2,026 Sq Ft', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Lampasas is a 2,026 square foot doublewide with 5 beds and 3 baths.',
- monthlyPayment: 1184,
+ monthlyPayment: 1234,
  downPayment: 0,
  available: true,
  hudCertified: true,

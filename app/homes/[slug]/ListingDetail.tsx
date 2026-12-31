@@ -280,6 +280,8 @@ export default function ListingDetail({
               {!isTinyHome(listing) && (
               <p className="mb-0 mt-3 text-sm">
                 <Link href="/financing" className="font-semibold text-navy">Financing →</Link>
+                {' · '}
+                <Link href={`/calculator?home=${encodeURIComponent(listing.slug)}`} className="font-semibold text-navy">Open full calculator</Link>
               </p>
               )}
               {/* Wording taken from /how-pricing-works; no new claims. */}
@@ -491,6 +493,7 @@ export default function ListingDetail({
       {!isTinyHome(listing) && (
       <CustomizeHome
         homeName={listing.title}
+        homeSlug={listing.slug}
         price={listing.price}
         open={customizeOpen}
         quote={quote}

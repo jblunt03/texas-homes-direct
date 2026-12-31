@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
@@ -12,20 +13,19 @@ import {
   ESTIMATED_TAX_ESCROW_MONTHLY,
   optionTotal,
 } from '@/lib/customizeConfig'
-import { PAYMENT_DOWN_PAYMENT_PCT, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import {
+  CREDIT_TIERS,
+  LISTED_CREDIT_TIER,
+  PAYMENT_TERM_YEARS,
+  creditTierById,
+  estimatedMonthlyPayment,
+  type CreditTierId,
+} from '@/lib/paymentFormula'
 import PaymentTermsLine from '@/components/PaymentTermsLine'
 import { type CustomizeOptionId } from '@/lib/customizeConfig'
 import { type PayMode, type QuoteState } from '@/components/QuoteSummary'
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
-
-const CREDIT_TIERS = [
-  { id: 'land', label: '680+ credit or own land', sublabel: 'Use your land as collateral', downPaymentPct: 0 },
-  { id: 'mid', label: '575–679', downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT },
-  { id: 'low', label: 'Under 575', downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT },
-] as const
-
-type CreditTierId = (typeof CREDIT_TIERS)[number]['id']
 
 function moneyMo(n: number) {
   return `${formatCash(Math.round(n))}/mo`
@@ -33,6 +33,7 @@ function moneyMo(n: number) {
 
 export default function CustomizeHome({
   homeName,
+  homeSlug,
   price,
   open,
   quote,
@@ -40,6 +41,7 @@ export default function CustomizeHome({
   onQuote,
 }: {
   homeName: string
+  homeSlug: string
   price: number
   open: boolean
   quote: QuoteState
@@ -69,11 +71,12 @@ export default function CustomizeHome({
 
   const extras = CUSTOMIZE_ADDONS_VISIBLE ? optionTotal(options) : 0
   const estimatedTotal = price + extras
-  const selectedTier = CREDIT_TIERS.find((tier) => tier.id === creditTier) ?? CREDIT_TIERS[1]
-  const downPaymentPct = tab === 'financing' ? selectedTier.downPaymentPct : PAYMENT_DOWN_PAYMENT_PCT
+  const selectedTier = creditTierById(creditTier)
+  const downPaymentPct = tab === 'financing' ? selectedTier.downPaymentPct : LISTED_CREDIT_TIER.downPaymentPct
+  const apr = tab === 'financing' ? selectedTier.apr : LISTED_CREDIT_TIER.apr
   const downAmount = Math.round((estimatedTotal * downPaymentPct) / 100)
   const amountFinanced = Math.max(0, estimatedTotal - downAmount)
-  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras, apr)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   if (!open) return null
@@ -203,6 +206,11 @@ export default function CustomizeHome({
                 <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Estimated monthly payment</p>
                 <p className="mb-0 mt-1 text-3xl font-bold tracking-tight">{moneyMo(monthlyTotal)}</p>
               </div>
+              <p className="mb-0 mt-3 text-sm">
+                <Link href={`/calculator?home=${encodeURIComponent(homeSlug)}`} className={`font-semibold text-navy ${ring}`}>
+                  Open full calculator
+                </Link>
+              </p>
             </div>
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
@@ -267,7 +275,7 @@ export default function CustomizeHome({
                   <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
                 </div>
               </dl>
-              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
+              <PaymentTermsLine downPaymentPct={downPaymentPct} apr={apr} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
             </div>
             )}
           </div>

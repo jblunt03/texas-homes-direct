@@ -1,226 +1,257 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import type { Listing } from '@/lib/sampleListings'
-import HomeCard from '@/components/ui/HomeCard'
 import { formatCash } from '@/components/ListingPrice'
-import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
-import OptionalAddOns from '@/components/OptionalAddOns'
-import DeliveryQuoteLine from '@/components/DeliveryQuoteLine'
-import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
-import { isTinyHome } from '@/lib/tinyHomes'
-import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import PaymentDonut from '@/components/PaymentDonut'
 import PaymentTermsLine from '@/components/PaymentTermsLine'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import {
-  CUSTOMIZE_OPTIONS,
-  DEFAULT_DOWN_PAYMENT_PCT,
-  DOWN_PAYMENT_OPTIONS,
-  ESTIMATED_INSURANCE_MONTHLY,
-  ESTIMATED_TAX_ESCROW_MONTHLY,
-  SETUP_SEPARATE_NOTE,
-  optionTotal,
-  type CustomizeOptionId,
-  type DeliveryHomeType,
-  type DownPaymentPct,
-} from '@/lib/customizeConfig'
+  LISTED_CREDIT_TIER,
+  PAYMENT_INSURANCE_ANNUAL,
+  PAYMENT_TAX_ANNUAL,
+  ZERO_DOWN_TIER,
+  amortizedPayment,
+} from '@/lib/paymentFormula'
 
-const PRICE_MIN = 45000
-const PRICE_MAX = 170000
-const PRICE_DEFAULT = 95000
+const PRICE_DEFAULT = 89000
+const TERM_OPTIONS = [10, 15, 20, 23, 25, 30] as const
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
 
-function moneyMo(n: number) {
-  return `${formatCash(Math.round(n))}/mo`
+function homeKey(value: string) {
+  return value.trim().toLowerCase().replace(/^the-/, '')
 }
 
-function matchesType(listing: Listing, homeType: DeliveryHomeType) {
-  if (homeType === 'double') return listing.wideType === 'Double Wide'
-  return listing.wideType !== 'Double Wide' || isTinyHome(listing)
+function findHome(listings: Listing[], query: string | null) {
+  if (!query) return null
+  const key = homeKey(query)
+  return (
+    listings.find((listing) => listing.slug === query) ||
+    listings.find((listing) => homeKey(listing.slug) === key || homeKey(listing.slug).startsWith(`${key}-`)) ||
+    listings.find((listing) => homeKey(listing.title.replace(/\s+/g, '-')) === key) ||
+    null
+  )
+}
+
+function Field({
+  id,
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  hint,
+  prefix,
+  suffix,
+}: {
+  id: string
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  onChange: (value: number) => void
+  hint?: string
+  prefix?: string
+  suffix?: string
+}) {
+  return (
+    <div>
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="text-sm font-semibold text-navy">{label}</label>
+        {hint ? <span className="text-xs text-slate-500">{hint}</span> : null}
+      </div>
+      <input
+        id={`${id}-slider`}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={Math.min(max, Math.max(min, value))}
+        onChange={(e) => onChange(Number(e.target.value))}
+        aria-label={`${label} slider`}
+        className="w-full accent-navy"
+      />
+      <div className="mt-2 flex items-center gap-2">
+        {prefix ? <span className="text-sm font-semibold text-navy">{prefix}</span> : null}
+        <input
+          id={id}
+          type="number"
+          min={min}
+          max={max}
+          step={step}
+          value={Number.isFinite(value) ? value : 0}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="h-12 w-full rounded-xl border border-slate-200 px-3 text-[15px] text-navy"
+        />
+        {suffix ? <span className="text-sm font-semibold text-navy">{suffix}</span> : null}
+      </div>
+    </div>
+  )
 }
 
 export default function CalculatorClient({ listings }: { listings: Listing[] }) {
+  const params = useSearchParams()
+  const homeQuery = params.get('home')
+  const priceQuery = params.get('price')
+  const matched = useMemo(() => findHome(listings, homeQuery), [listings, homeQuery])
+
   const [price, setPrice] = useState(PRICE_DEFAULT)
-  const [homeType, setHomeType] = useState<DeliveryHomeType>('single')
-  const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(DEFAULT_DOWN_PAYMENT_PCT)
-  const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...EMPTY_OPTIONS })
+  const [down, setDown] = useState(Math.round(PRICE_DEFAULT * LISTED_CREDIT_TIER.downPaymentPct / 100))
+  const [rate, setRate] = useState<number>(LISTED_CREDIT_TIER.apr)
+  const [term, setTerm] = useState<number>(LISTED_CREDIT_TIER.termYears)
+  const [taxAnnual, setTaxAnnual] = useState(PAYMENT_TAX_ANNUAL)
+  const [insuranceAnnual, setInsuranceAnnual] = useState(PAYMENT_INSURANCE_ANNUAL)
+  const [chip, setChip] = useState<'zero' | 'under' | null>('under')
 
-  const extras = optionTotal(options)
-  const estimatedTotal = price + extras
-  const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
-  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
-  const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
+  useEffect(() => {
+    const fromQuery = priceQuery ? Number(priceQuery) : NaN
+    const nextPrice = matched?.price || (Number.isFinite(fromQuery) && fromQuery > 0 ? fromQuery : PRICE_DEFAULT)
+    setPrice(nextPrice)
+    setDown(Math.round(nextPrice * LISTED_CREDIT_TIER.downPaymentPct / 100))
+    setRate(LISTED_CREDIT_TIER.apr)
+    setTerm(LISTED_CREDIT_TIER.termYears)
+    setChip('under')
+  }, [matched, priceQuery])
 
-  const matches = useMemo(
-    () =>
-      listings
-        .filter((l) => l.price > 0 && l.price <= price && matchesType(l, homeType))
-        .slice()
-        .sort((a, b) => b.price - a.price),
-    [listings, price, homeType],
-  )
-  const browseHref =
-    homeType === 'double' ? `/browse?type=double&max=${price}` : `/browse?type=single&max=${price}`
+  const downPct = price > 0 ? (down / price) * 100 : 0
+  const financed = Math.max(0, price - down)
+  const principalInterest = amortizedPayment(financed, rate, term)
+  const taxMonthly = taxAnnual / 12
+  const insuranceMonthly = insuranceAnnual / 12
+  const monthly = Math.round(principalInterest + taxMonthly + insuranceMonthly)
+
+  function applyChip(kind: 'zero' | 'under') {
+    const tier = kind === 'zero' ? ZERO_DOWN_TIER : LISTED_CREDIT_TIER
+    setChip(kind)
+    setDown(Math.round(price * tier.downPaymentPct / 100))
+    setRate(tier.apr)
+    setTerm(tier.termYears)
+  }
 
   function setPriceSafe(next: number) {
     if (!Number.isFinite(next)) return
-    setPrice(Math.min(PRICE_MAX, Math.max(PRICE_MIN, Math.round(next))))
+    const value = Math.max(0, Math.round(next))
+    setPrice(value)
+    if (chip === 'zero') setDown(0)
+    else if (chip === 'under') setDown(Math.round(value * LISTED_CREDIT_TIER.downPaymentPct / 100))
+    else setDown((current) => Math.min(current, value))
   }
 
   return (
     <div className="bg-white">
       <section className="bg-navy py-12 text-white sm:py-16">
         <div className="mx-auto w-full max-w-[1120px] px-5 lg:px-8">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Payment and affordability</p>
-          <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">Payment calculator</h1>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Payment calculator</p>
+          <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">Estimate a monthly payment</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Estimate a home price and a monthly payment. Call for a delivery and setup quote.
+            {matched ? `Showing ${matched.title}.` : 'Adjust the price, down payment, rate, and term.'} Call for a delivery and setup quote.
           </p>
         </div>
       </section>
 
       <section className="py-10 sm:py-14">
-        <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-8">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
-            <label htmlFor="calc-price" className="mb-2 block text-sm font-semibold text-navy">Home price</label>
-            <input
-              id="calc-price"
-              type="range"
-              min={PRICE_MIN}
-              max={PRICE_MAX}
-              step={1000}
-              value={price}
-              onChange={(e) => setPriceSafe(Number(e.target.value))}
-              className="w-full"
-            />
-            <input
-              type="number"
-              min={PRICE_MIN}
-              max={PRICE_MAX}
-              step={1000}
-              value={price}
-              onChange={(e) => setPriceSafe(Number(e.target.value))}
-              className="mt-3 h-12 w-full rounded-xl border border-slate-200 px-3 text-[15px] text-navy"
-              aria-label="Home price in dollars"
-            />
-            <p className="mb-0 mt-2 text-xs text-slate-600">Catalog range covered: {formatCash(PRICE_MIN)}–{formatCash(PRICE_MAX)}.</p>
+            <div className="mb-5 flex flex-wrap gap-2">
+              <button
+                type="button"
+                aria-pressed={chip === 'zero'}
+                onClick={() => applyChip('zero')}
+                className={`h-11 rounded-full px-4 text-sm font-semibold ${ring} ${chip === 'zero' ? 'bg-navy text-white' : 'border border-slate-200 text-navy'}`}
+              >
+                680+ or own land
+              </button>
+              <button
+                type="button"
+                aria-pressed={chip === 'under'}
+                onClick={() => applyChip('under')}
+                className={`h-11 rounded-full px-4 text-sm font-semibold ${ring} ${chip === 'under' ? 'bg-navy text-white' : 'border border-slate-200 text-navy'}`}
+              >
+                Under 680
+              </button>
+            </div>
 
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Home type</legend>
-              <div className="flex flex-wrap gap-2">
-                {([
-                  ['single', 'Single-Wide / Tiny Home'],
-                  ['double', 'Double-Wide'],
-                ] as const).map(([value, label]) => (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-pressed={homeType === value}
-                    onClick={() => setHomeType(value)}
-                    className={`h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold ${ring} ${
-                      homeType === value ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+            <div className="grid gap-5">
+              <Field id="calc-price" label="Home price" value={price} min={0} max={250000} step={1000} onChange={setPriceSafe} prefix="$" />
+              <Field
+                id="calc-down"
+                label="Down payment"
+                value={down}
+                min={0}
+                max={Math.max(price, 0)}
+                step={100}
+                onChange={(value) => {
+                  if (!Number.isFinite(value)) return
+                  setChip(null)
+                  setDown(Math.min(price, Math.max(0, Math.round(value))))
+                }}
+                prefix="$"
+                hint={`${downPct.toFixed(1)}% of the home price`}
+              />
+              <Field
+                id="calc-rate"
+                label="Interest rate"
+                value={rate}
+                min={0}
+                max={20}
+                step={0.01}
+                onChange={(value) => {
+                  if (!Number.isFinite(value)) return
+                  setChip(null)
+                  setRate(Math.min(20, Math.max(0, value)))
+                }}
+                suffix="%"
+              />
+              <div>
+                <label htmlFor="calc-term" className="mb-2 block text-sm font-semibold text-navy">Loan term</label>
+                <select
+                  id="calc-term"
+                  value={term}
+                  onChange={(e) => {
+                    setChip(null)
+                    setTerm(Number(e.target.value))
+                  }}
+                  className="h-12 w-full rounded-xl border border-slate-200 px-3 text-[15px] text-navy"
+                >
+                  {TERM_OPTIONS.map((years) => (
+                    <option key={years} value={years}>{years} years</option>
+                  ))}
+                </select>
               </div>
-            </fieldset>
-
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Down payment</legend>
-              <div className="flex flex-wrap gap-2">
-                {DOWN_PAYMENT_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.pct}
-                    type="button"
-                    aria-pressed={downPaymentPct === opt.pct}
-                    onClick={() => setDownPaymentPct(opt.pct)}
-                    className={`inline-flex min-h-11 max-w-full items-center rounded-full px-3 py-2 text-left text-sm font-semibold leading-snug sm:px-4 ${ring} ${
-                      downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <OptionalAddOns
-              options={options}
-              onToggle={(id) => setOptions((prev) => ({ ...prev, [id]: !prev[id] }))}
-            />
+              <Field id="calc-tax" label="Annual property taxes" value={taxAnnual} min={0} max={12000} step={12} onChange={(value) => Number.isFinite(value) && setTaxAnnual(Math.max(0, value))} prefix="$" hint={`${formatCash(Math.round(taxMonthly))}/mo`} />
+              <Field id="calc-ins" label="Annual insurance" value={insuranceAnnual} min={0} max={12000} step={12} onChange={(value) => Number.isFinite(value) && setInsuranceAnnual(Math.max(0, value))} prefix="$" hint={`${formatCash(Math.round(insuranceMonthly))}/mo`} />
+            </div>
           </div>
 
           <div className="flex flex-col gap-4">
-            <div className="rounded-2xl bg-navy-50 p-5">
-              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Price breakdown</p>
-              <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
-                <div className="flex justify-between gap-3"><dt>Home base price</dt><dd className="m-0">{formatCash(price)}</dd></div>
-                <IncludedWithBasePrice />
-                <div>
-                  <DeliveryQuoteLine className="mb-0 text-sm text-navy" />
-                </div>
-                {selectedAddons.map((opt) => (
-                  <div key={opt.id} className="flex justify-between gap-3">
-                    <dt>+ {opt.label}</dt>
-                    <dd className="m-0">{formatCash(opt.defaultAmount)}</dd>
-                  </div>
-                ))}
-                <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-bold">
-                  <dt>= Estimated total</dt>
-                  <dd className="m-0">{formatCash(estimatedTotal)}</dd>
-                </div>
-              </dl>
-              <p className="mb-0 mt-3 text-sm text-slate-600">
-                <strong className="font-semibold text-navy">Site improvements not included.</strong>{' '}
-                {SETUP_SEPARATE_NOTE}
-              </p>
+            <div className="rounded-2xl bg-navy p-5 text-white sm:p-6">
+              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Estimated monthly payment</p>
+              <p className="mb-0 mt-2 text-4xl font-bold tracking-tight">{formatCash(monthly)}/mo</p>
+              <p className="mb-0 mt-2 text-sm text-white/80">Amount financed {formatCash(financed)}</p>
             </div>
-
-            <div className="rounded-2xl bg-navy-50 p-5">
-              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Monthly payment breakdown</p>
-              <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
-                <div className="flex justify-between gap-3"><dt>Principal &amp; Interest</dt><dd className="m-0">{moneyMo(principalInterest)}</dd></div>
-                <div className="flex justify-between gap-3"><dt>+ Estimated insurance</dt><dd className="m-0">{moneyMo(ESTIMATED_INSURANCE_MONTHLY)}</dd></div>
-                <div className="flex justify-between gap-3"><dt>+ Estimated property taxes / escrow</dt><dd className="m-0">{moneyMo(ESTIMATED_TAX_ESCROW_MONTHLY)}</dd></div>
-                <div className="flex justify-between gap-3 border-t border-slate-200 pt-2 text-base font-bold">
-                  <dt>= Estimated monthly payment</dt>
-                  <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
-                </div>
-              </dl>
-              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 p-5">
-              <p className="m-0 text-lg font-bold text-navy">
-                {matches.length} {matches.length === 1 ? 'home' : 'homes'} in the catalog fit this price and type.
-              </p>
-              <Link
-                href={browseHref}
-                className={`mt-4 inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full bg-red px-6 text-[15px] font-semibold text-white no-underline ${ring}`}
-              >
-                See matching homes
-              </Link>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <PaymentDonut principalInterest={principalInterest} taxes={taxMonthly} insurance={insuranceMonthly} />
+              <PaymentTermsLine
+                downPaymentPct={Math.round(downPct)}
+                apr={rate}
+                years={term}
+                className="mb-0 mt-4 text-xs leading-relaxed text-slate-600"
+              />
+              <p className="mb-0 mt-2 text-xs leading-relaxed text-slate-600">Estimate only. A lender decides approval, rate, and terms.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {matches.length > 0 && (
-        <section className="bg-slate-50 py-12" aria-labelledby="calc-matches-h">
-          <div className="mx-auto w-full max-w-[1120px] px-5 lg:px-8">
-            <h2 id="calc-matches-h" className="m-0 mb-6 text-2xl font-bold text-navy">Homes that fit this estimate</h2>
-            <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
-              {matches.slice(0, 4).map((listing) => (
-                <li key={listing.id}>
-                  <HomeCard listing={listing} cashOnly={isTinyHome(listing)} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      <section id="get-info" className="bg-slate-50 py-12">
+        <div className="mx-auto w-full max-w-3xl px-5">
+          <h2 className="m-0 mb-4 text-2xl font-bold text-navy">Ask about a home</h2>
+          <SiteLeadForm listingTitle={matched?.title} />
+        </div>
+      </section>
     </div>
   )
 }

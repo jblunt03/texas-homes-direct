@@ -125,7 +125,7 @@ export default function FinancingPage() {
           The cash price covers the home. Delivery and setup are quoted separately and are not included in the listed monthly estimate.
         </p>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          Down payments for our homes are 0–5% down. 0% down is available with 680+ credit. The listed monthly estimate assumes 5% down, a 25-year term, and a 9% APR.
+          Down payments for our homes are 0–5% down. 0% down is available with 680+ credit or when land is used as collateral. The listed monthly estimate assumes 5% down, a 25-year term, and a 9.64% APR. The 680+ credit or own land tier uses 0% down, a 25-year term, and a 7.89% APR.
         </p>
       </PageSection>
 
