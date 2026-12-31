@@ -35,11 +35,11 @@ export const metadata: Metadata = {
 const FAQ_ITEMS = [
  {
  q: 'Do you really deliver to all of Texas?',
- a: 'Yes — every corner of the state. Our crews coordinate transport, blocking, leveling, and tie-down. The cash price covers the home and delivery and setup are quoted separately — and are not included in the listed monthly estimate.',
+ a: "Yes — every corner of the state. Our crews coordinate transport, blocking, leveling, and tie-down. The cash price covers the home. Delivery and setup are quoted separately and aren't in the monthly estimate.",
  },
  {
  q: 'Do I need to own land before I can buy?',
- a: "No. We can finance the home alone. We can also help you scope out a piece of land before you commit if you'd like.",
+ a: "No. Our lenders can finance the home by itself. We can also help you scope out a piece of land before you commit if you'd like.",
  },
  {
  q: 'What credit score do I need to qualify?',

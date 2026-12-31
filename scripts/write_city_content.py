@@ -1327,7 +1327,7 @@ CITY_COPY = {
     "yorktown": {
         "intro": "A number of Yorktown-area buyers come to Texas Mobile Home Co after being told no somewhere else, and that's usually where the real conversation starts — a second look, not a repeat of the first rejection.",
         "buying": [
-            "Between financing directly and working with outside public and private lenders, a DeWitt County buyer who's been turned down before often still has a workable path with us.",
+            "Our lenders can finance the home, and a DeWitt County buyer who's been turned down before often still has a workable path with us.",
             "A DeWitt County family ends up paying noticeably less for a HUD-code manufactured home than for site-built construction, whatever the financing search has looked like so far.",
         ],
         "pricingExplainer": [
@@ -2050,7 +2050,7 @@ CITY_COPY = {
         "intro": "A manufactured home is one of the more realistic paths to ownership for Amarillo-area families, especially compared to the cost of building from scratch. Texas Mobile Home Co works directly with Potter County buyers on financing that's explained clearly from day one.",
         "buying": [
             "Some Potter County buyers already have land ready to go; others are still working that part out. Texas Mobile Home Co works with buyers at either stage and is upfront about what each path involves.",
-            "We finance directly, and we also work with outside public and private lenders — so most Amarillo-area buyers find a workable path regardless of their credit situation.",
+            "Our lenders can finance the home, so most Amarillo-area buyers find a workable path regardless of their credit situation.",
         ],
         "pricingExplainer": [
             "An Amarillo-area quote is fixed the moment we give it to you — everything itemized above is already part of that number, Panhandle wind and all.",
@@ -2125,7 +2125,7 @@ CITY_COPY = {
 {"q": "Is owning land a requirement before we talk?",
              "a": "No — land ownership isn't a requirement to get started. Whether you're using family property, land you already hold, or a lot you plan to buy separately, Texas Mobile Home Co can work with it."},
 {"q": "Is financing realistic if my credit isn't great?",
-             "a": "Usually, yes. Between financing directly and working with outside public and private lenders, most buyers find a workable path."},
+             "a": "Usually, yes. Our lenders can finance the home, and most buyers find a workable path."},
 {"q": "Can delivery reach the whole of Nueces County?",
              "a": "Yes. Once we have your address, we can tell you exactly what delivery and setup will involve for your particular lot."},
             {
@@ -2288,7 +2288,7 @@ CITY_COPY = {
 {"q": "What's a realistic price range for a home in Goldthwaite?",
              "a": "It shifts based on floor plan and finish level, but manufactured homes consistently land below site-built pricing for comparable square footage. We'll work out a number tailored to your budget once you pick a home."},
 {"q": "My credit isn't great — is financing still realistic?",
-             "a": "Often, yes. Between our financing options and outside lending partners, there's usually a path forward even for buyers who wouldn't qualify through a single traditional bank."},
+             "a": "Often, yes. Our lenders can finance the home, and there's usually a path forward even for buyers who wouldn't qualify through a single traditional bank."},
 {"q": "Is your inventory limited to new homes?",
              "a": "Primarily, yes — our focus is new, HUD-certified manufactured homes. Reach out and we'll walk you through what's currently available."},
 ],
@@ -2365,7 +2365,7 @@ CITY_COPY = {
 {"q": "What's a sensible way to figure out which floor plan fits my land?",
              "a": "Focus on delivery access and setback rules more than raw square footage of your lot. We'll go over your site in detail before recommending anything."},
 {"q": "Will less-than-great credit rule me out?",
-             "a": "Not necessarily. Between financing directly and partnering with outside lenders, most buyers land on an option that works."},
+             "a": "Not necessarily. Our lenders can finance the home, and most buyers land on an option that works."},
 {"q": "Can I look over photos before making a decision?",
              "a": "Absolutely — reach out and we'll send along images and floor plans for any model that interests you."},
 {"q": "Will extra costs show up after I've committed to a home?",
@@ -2499,7 +2499,7 @@ CITY_COPY = {
     "hondo": {
         "intro": "A less-than-perfect credit history doesn't automatically rule out financing for a Hondo-area buyer. Between lending-partner options and outside lending partners, Texas Mobile Home Co typically finds a workable path even when a single bank wouldn't approve it.",
         "buying": [
-            "Between financing directly and partnering with outside public and private lenders, Texas Mobile Home Co typically has a path forward even for buyers whose credit isn't perfect.",
+            "Our lenders can finance the home, and Texas Mobile Home Co typically has a path forward even for buyers whose credit isn't perfect.",
             "A Medina County property can work whether it's family land, a lot already owned, or one being purchased separately. We'll cover what a specific site calls for once we know which situation applies.",
         ],
         "gettingStarted": [
@@ -2517,7 +2517,7 @@ CITY_COPY = {
 {"q": "Does your delivery area cover all of Medina County?",
              "a": "Yes. Once we have your address, we'll confirm exactly what delivery and setup will look like for your property."},
 {"q": "Is approval realistic if my credit history isn't spotless?",
-             "a": "Usually, yes. Between our own financing and outside lending partners, most buyers find a workable path regardless of credit history."},
+             "a": "Usually, yes. Our lenders can finance the home, and most buyers find a workable path regardless of credit history."},
 ],
         "lastModified": "2026-09-10",
     },
@@ -2592,7 +2592,7 @@ CITY_COPY = {
 {"q": "How many floor plans are actually available near New Braunfels?",
              "a": "More than a handful — reach out and we'll walk through current options sized and priced for what you're looking for."},
 {"q": "Is approval possible without excellent credit?",
-             "a": "Often, yes. Between financing directly and working with outside lenders, most buyers find a path even with credit challenges."},
+             "a": "Often, yes. Our lenders can finance the home, and most buyers find a path even with credit challenges."},
 {"q": "Is any address in Comal County within delivery range?",
              "a": "Comal County in full — share your address and we'll confirm exactly what delivery and setup look like for your property."},
 ],
@@ -3837,7 +3837,7 @@ CITY_COPY = {
     "cotulla": {
         "intro": "Texas Mobile Home Co doesn't treat an imperfect credit file as the end of the conversation in La Salle County. In Cotulla we start with where your credit actually stands, then look for the financing route that fits it.",
         "buying": [
-            "We can finance a home ourselves and also work with outside public and private lenders, which gives a Cotulla buyer more than one door to try. A no from one source doesn't settle the question for every source.",
+            "Our lenders can finance a home, which gives a Cotulla buyer more than one door to try. A no from one source doesn't settle the question for every source.",
             "If your income is variable, your job is new or your credit history is thin, tell us at the start. We'd rather match the real picture to a lender than chase an approval that falls apart later.",
         ],
         "pricingExplainer": [
@@ -3851,7 +3851,7 @@ CITY_COPY = {
         "localProof": 'We work with buyers across La Salle County, in Cotulla and on rural tracts outside it, on credit profiles of every kind.',
         "faq": [
             {"q": 'Can I buy a manufactured home in Cotulla with past credit problems?',
-             "a": "Possibly. Between our own financing and outside lenders, a past credit problem doesn't automatically rule you out, and we'll be straight with you about which options fit."},
+             "a": "Possibly. Our lenders can finance the home, and a past credit problem doesn't automatically rule you out. We'll be straight with you about which options fit."},
             {"q": 'Does variable or contract income hurt my chances in La Salle County?',
              "a": "It doesn't rule you out. Lenders look at income history differently, so we gather what shows your earnings over time and match it to the program that reads it fairly."},
             {"q": 'Will checking my financing options near Cotulla commit me to buying?',
@@ -4231,7 +4231,7 @@ CITY_COPY = {
             {"q": "I've never bought a manufactured home. Where do I start in Hearne?",
              "a": "Start with a call. We'll explain how pricing, financing and setup work, then help you figure out what fits your budget and land."},
             {"q": 'Can a first-time buyer in Robertson County get financing?',
-             "a": "It's possible. Between our own financing and outside lenders, a first-time buyer can have more than one option, and we'll be honest about which fit you."},
+             "a": "It's possible. Our lenders can finance the home, and a first-time buyer can have more than one option. We'll be honest about which fit you."},
             {"q": 'Do I need land before calling about a Hearne home?',
              "a": "No. If you don't have land yet, we can talk about what to look for and work on financing in the meantime."},
             {"q": 'Do you deliver across Robertson County?',
@@ -4297,7 +4297,7 @@ CITY_COPY = {
         "intro": 'In Fairfield, Texas Mobile Home Co can start with financing before land. We help Freestone County buyers learn what they can afford first, so the land search and the home search both start from a real number.',
         "buying": [
             "Knowing your financing range early keeps you from buying land that leaves too little room for the home, or falling for a floor plan the budget can't carry. Settling the budget first avoids that second-guessing.",
-            'We can finance homes ourselves and also work with outside lenders, so a Fairfield buyer gets a realistic picture of options rather than a single yes or no.',
+            'Our lenders can finance homes, so a Fairfield buyer gets a realistic picture of options rather than a single yes or no.',
         ],
         "pricingExplainer": [
             'Fairfield buyers get a home price that includes the full list above, and once accepted, the financing is built on that fixed figure.',
@@ -4592,7 +4592,7 @@ CITY_COPY = {
         "lastModified": '2026-11-12',
     },
     "hereford": {
-        "intro": "Hereford is the Deaf Smith County seat, and Texas Mobile Home Co opens more than one financing door there. We finance homes ourselves and work with outside public and private lenders, so one decline doesn't end the conversation.",
+        "intro": "Hereford is the Deaf Smith County seat, and Texas Mobile Home Co opens more than one financing door there. Our lenders can finance homes, so one decline doesn't end the conversation.",
         "buying": [
             'Different lenders weigh income, credit history and down payment differently. Trying the right source for your situation matters more than trying the first one available.',
             'We start with an honest look at where your finances stand, then match you to the programs most likely to approve, rather than submitting everywhere and hoping.',
@@ -4608,9 +4608,9 @@ CITY_COPY = {
         "localProof": 'Deaf Smith County buyers in Hereford and on land toward Canyon and Tulia can explore lending-partner and outside lending options in one conversation.',
         "faq": [
             {"q": 'Is there still a way forward in Hereford after a bank declined me?',
-             "a": "That doesn't necessarily close the door. With our own financing and outside lenders, there may still be a path, and we'll be honest about it."},
+             "a": "That doesn't necessarily close the door. Our lenders can finance the home, and there may still be a path. We'll be honest about it."},
             {"q": 'Do you offer financing yourselves in Deaf Smith County?',
-             "a": 'Yes. We finance homes directly and also work with public and private lenders, which widens the options.'},
+             "a": 'Our lenders can finance the home. A lender decides approval, rate, and terms.'},
             {"q": 'Can I learn what I qualify for before choosing a Hereford home?',
              "a": 'Yes. Starting with financing helps you shop within a range that will actually be approved.'},
             {"q": 'Will exploring financing for a Deaf Smith County home commit me?',
@@ -4838,7 +4838,7 @@ CITY_COPY = {
         "intro": "A credit history with bumps in it doesn't disqualify you in Shamrock. Texas Mobile Home Co looks at where your credit actually stands in Wheeler County, then searches for a financing route that fits it.",
         "buying": [
             'Thin credit files, past late payments and recent job changes are each treated differently from one lender to the next. Hearing the real picture early lets us aim for the program most likely to work.',
-            'Between our own financing and outside public and private lenders, one decline is rarely the final word.',
+            'Our lenders can finance the home, and one decline is rarely the final word.',
         ],
         "pricingExplainer": [
             'Once you approve a Shamrock quote, the home price stays fixed with everything above included, so financing is based on the real total.',
@@ -4851,7 +4851,7 @@ CITY_COPY = {
         "localProof": 'Wheeler County homesites around Shamrock, and toward Clarendon and Pampa, can explore financing for every kind of credit history.',
         "faq": [
             {"q": 'Can I buy a Shamrock home with less-than-perfect credit?',
-             "a": "It may be. Credit problems narrow the field but don't automatically close it; we can finance some homes ourselves and also go to outside lenders."},
+             "a": "It may be. Credit problems narrow the field but don't automatically close it. Our lenders can finance the home."},
             {"q": 'Does a recent job change hurt my chances in Wheeler County?',
              "a": 'Not necessarily. Lenders read work history differently, so we match your situation to programs that weigh it fairly.'},
             {"q": 'Will checking options for a Shamrock home commit me?',
@@ -4919,7 +4919,7 @@ CITY_COPY = {
         "intro": 'Seminole is the Gaines County seat, and with Texas Mobile Home Co the financing conversation can come before the land search. Knowing what you can afford first lets the lot and the home both start from a real number.',
         "buying": [
             "A financing range set early keeps you from buying land that leaves too little for the home, or choosing a floor plan the budget can't carry.",
-            'We finance homes ourselves and work with outside lenders, so a Gaines County buyer gets a realistic view of options rather than a single yes or no.',
+            'Our lenders can finance homes, so a Gaines County buyer gets a realistic view of options rather than a single yes or no.',
         ],
         "pricingExplainer": [
             "In Seminole, the accepted home price includes the whole checklist above, and that's the figure the loan is sized on.",
@@ -4961,7 +4961,7 @@ CITY_COPY = {
             {"q": 'Where should a first-time buyer begin with a home for Lamesa?',
              "a": 'With a phone call. We cover pricing, financing and setup in plain terms, then narrow to homes that suit your budget and land.'},
             {"q": 'Can I qualify for financing in Dawson County on my first home?',
-             "a": "Quite possibly. We finance some homes ourselves and work with outside lenders, and we'll tell you honestly which routes fit your situation."},
+             "a": "Quite possibly. Our lenders can finance the home, and we'll tell you honestly which routes fit your situation."},
             {"q": 'Is it fine to call about a Lamesa home before I own land?',
              "a": 'Absolutely. We can talk through what to look for in a parcel and get financing started in the meantime.'},
             {"q": 'How much of Dawson County do you deliver to?',
