@@ -45,7 +45,7 @@ export default function PackageCard({ pkg, priority = false }: { pkg: LandHomePa
             </Link>
           </h3>
           <p className="mb-0 mt-2 text-sm text-white/80">
-            <span className="bmh-location-label" data-location-label="">{pkg.locationLabel}</span>
+            <span className="bmh-location-label !text-white" data-location-label="">{pkg.locationLabel}</span>
             {' · '}
             {s.beds} bd · {s.baths} ba · {s.sqft.toLocaleString('en-US')} sq ft · {s.wideType}
           </p>
