@@ -28,10 +28,6 @@ export default function PackageCard({ pkg, priority = false }: { pkg: LandHomePa
           <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">
             <span className="bmh-listing-badge bmh-inv-card-tag">Land-Home Package</span>
           </div>
-          <span className="bmh-example-tag">Example home</span>
-          {pkg.image.kind === 'render' && (
-            <span className="bmh-lh-illustration-badge bmh-lh-illustration-badge-card" data-lh-badge="">Illustration</span>
-          )}
         </div>
         <div className="flex flex-col bg-navy px-5 py-6 text-white sm:px-7">
           <p className="m-0 text-xs font-semibold uppercase tracking-[0.18em] text-white/70">Lot size</p>

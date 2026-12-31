@@ -92,7 +92,6 @@ function Figure({
       data-lh-render="full"
     />
   )
-  const badge = kind === 'render' || kind === 'homes' ? <IllustrationBadge /> : null
   const frameStyle = { aspectRatio: aspect } as CSSProperties
   return (
     <figure className="bmh-lh-figure" data-lh-figure={kind}>
@@ -106,12 +105,10 @@ function Figure({
           aria-label="Open the aerial illustration at full size"
         >
           {img}
-          {badge}
         </button>
       ) : (
         <div className={`bmh-lh-frame bmh-lh-frame-${kind}`} data-lh-frame={kind} style={frameStyle}>
           {img}
-          {badge}
         </div>
       )}
       <figcaption className="bmh-lh-caption" data-lh-caption={kind}>
@@ -177,7 +174,6 @@ function Lightbox({ item, onClose }: { item: AerialImage; onClose: () => void })
               style={{ width: item.width, height: item.height, maxWidth: 'none', objectFit: 'contain', display: 'block' }}
               data-lh-render="full"
             />
-            {kind === 'homes' && <IllustrationBadge />}
           </div>
           <figcaption className="bmh-lh-caption bmh-lh-lightbox-caption" data-lh-caption={kind}>
             {captionFor(kind)}
@@ -301,9 +297,6 @@ export function PackageGallery({ items }: { items: Item[] }) {
               className={`bmh-gallery-thumb bmh-lh-thumb${k === i ? ' bmh-is-active' : ''}`}
             >
               <Image src={item.thumb} alt="" fill loading="lazy" sizes="112px" style={{ objectFit: 'contain' }} data-lh-render="thumb" />
-              {(item.kind === 'render' || item.kind === 'homes') && (
-                <span className="bmh-lh-illustration-badge bmh-lh-illustration-badge-thumb" data-lh-badge="">Illustration</span>
-              )}
             </button>
           ))}
         </div>
