@@ -4,20 +4,18 @@ import { useEffect, useState } from 'react'
 import { formatCash, formatStartingAt } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
+import DeliveryQuoteLine from '@/components/DeliveryQuoteLine'
 import {
   CUSTOMIZE_OPTIONS,
   DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
-  deliveryEstimate,
-  isTexasZip,
   optionTotal,
 } from '@/lib/customizeConfig'
 import { PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
 import PaymentTermsLine from '@/components/PaymentTermsLine'
 import {
   type CustomizeOptionId,
-  type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
 import { type PayMode, type QuoteState } from '@/components/QuoteSummary'
@@ -31,7 +29,6 @@ function moneyMo(n: number) {
 export default function CustomizeHome({
   homeName,
   price,
-  homeType,
   open,
   quote,
   onClose,
@@ -39,23 +36,20 @@ export default function CustomizeHome({
 }: {
   homeName: string
   price: number
-  homeType: DeliveryHomeType
   open: boolean
   quote: QuoteState
   onClose: () => void
-  onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'options' | 'countyZip'>) => void
+  onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'options'>) => void
 }) {
   const [tab, setTab] = useState<PayMode>(quote.payMode)
   const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(quote.downPaymentPct)
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...quote.options })
-  const [zip, setZip] = useState(quote.countyZip)
 
   useEffect(() => {
     if (!open) return
     setTab(quote.payMode)
     setDownPaymentPct(quote.downPaymentPct)
     setOptions({ ...quote.options })
-    setZip(quote.countyZip)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
@@ -68,19 +62,10 @@ export default function CustomizeHome({
     }
   }, [open, onClose, quote])
 
-  const delivery = deliveryEstimate(zip, homeType)
   const extras = optionTotal(options)
-  const estimatedTotal = price + (delivery?.amount ?? 0) + extras
-  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
+  const estimatedTotal = price + extras
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
-
-  const zipReady = zip.length === 5
-  const texasZip = isTexasZip(zip)
-  const zipMessage = zipReady && !texasZip
-    ? 'That ZIP is not in Texas.'
-    : zipReady && texasZip
-      ? `ZIP ${zip} is in Texas (${delivery?.zone}). The delivery estimate is in the price breakdown.`
-      : ''
 
   if (!open) return null
 
@@ -89,7 +74,7 @@ export default function CustomizeHome({
   }
 
   function requestQuote() {
-    onQuote({ payMode: tab, downPaymentPct, termYears: PAYMENT_TERM_YEARS, options, countyZip: zip })
+    onQuote({ payMode: tab, downPaymentPct, termYears: PAYMENT_TERM_YEARS, options })
     onClose()
     window.setTimeout(() => {
       document.getElementById('quote-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -169,23 +154,6 @@ export default function CustomizeHome({
             </>
             )}
 
-            <div className="mt-5">
-              <label htmlFor="customize-zip" className="mb-1 block text-sm font-semibold text-navy">
-                What&rsquo;s your ZIP code?
-              </label>
-              <input
-                id="customize-zip"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                maxLength={5}
-                value={zip}
-                onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
-                className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-[15px] text-navy"
-                placeholder="Enter Texas ZIP"
-              />
-              {zipMessage ? <p className={`mb-0 mt-2 text-sm ${zipReady && texasZip ? 'text-navy' : 'text-slate-600'}`}>{zipMessage}</p> : null}
-            </div>
-
             <OptionalAddOns options={options} onToggle={toggle} />
           </div>
 
@@ -198,9 +166,8 @@ export default function CustomizeHome({
                   <dd className="m-0">{formatStartingAt(price)}</dd>
                 </div>
                 <IncludedWithBasePrice />
-                <div className="flex justify-between gap-3">
-                  <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
-                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Added after a Texas ZIP'}</dd>
+                <div>
+                  <DeliveryQuoteLine className="mb-0 text-sm text-navy" />
                 </div>
                 {selectedAddons.map((opt) => (
                   <div key={opt.id} className="flex justify-between gap-3">

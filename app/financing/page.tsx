@@ -56,7 +56,7 @@ const FAQ = [
   },
   {
     q: 'Are delivery and setup in the listed monthly estimate?',
-    a: 'No. Delivery and setup are quoted separately and are not included in the listed monthly estimate. On the calculator, estimated delivery is added after a Texas ZIP is entered. Setup is quoted separately.',
+    a: 'No. Delivery and setup are quoted separately and are not included in the listed monthly estimate. Call for a delivery and setup quote.',
   },
 ]
 

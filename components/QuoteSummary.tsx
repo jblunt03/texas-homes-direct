@@ -6,11 +6,8 @@ import {
   CUSTOMIZE_OPTIONS,
   DEFAULT_DOWN_PAYMENT_PCT,
   basePriceIncludeLabels,
-  deliveryEstimate,
-  isTexasZip,
   optionTotal,
   type CustomizeOptionId,
-  type DeliveryHomeType,
   type DownPaymentPct,
 } from '@/lib/customizeConfig'
 import { PAYMENT_TERM_YEARS } from '@/lib/paymentFormula'
@@ -23,7 +20,6 @@ export type QuoteState = {
   downPaymentPct: DownPaymentPct
   termYears: typeof PAYMENT_TERM_YEARS
   options: Record<CustomizeOptionId, boolean>
-  countyZip: string
   landStatus: LandStatus
 }
 
@@ -36,7 +32,6 @@ export const DEFAULT_QUOTE: QuoteState = {
   downPaymentPct: DEFAULT_DOWN_PAYMENT_PCT,
   termYears: PAYMENT_TERM_YEARS,
   options: { ...EMPTY_OPTIONS },
-  countyZip: '',
   landStatus: 'own',
 }
 
@@ -46,10 +41,11 @@ const LAND_LABEL: Record<LandStatus, string> = {
   package: 'Need a land-home package',
 }
 
-export function quoteText(homeName: string, price: number, quote: QuoteState, homeType: DeliveryHomeType): string {
+const DELIVERY_QUOTE_LINE = 'Call (830) 381-1309 for a delivery and setup quote.'
+
+export function quoteText(homeName: string, price: number, quote: QuoteState): string {
   const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
-  const delivery = deliveryEstimate(quote.countyZip, homeType)
-  const total = price + (delivery?.amount ?? 0) + optionTotal(quote.options)
+  const total = price + optionTotal(quote.options)
   const lines = [
     `Selected home: ${homeName}`,
     `Starting price: ${formatStartingAt(price)}`,
@@ -60,11 +56,7 @@ export function quoteText(homeName: string, price: number, quote: QuoteState, ho
     lines.push(`Down payment: ${quote.downPaymentPct}%${quote.downPaymentPct === 0 ? ' (680+ credit)' : ''}`)
     lines.push(`Term: ${PAYMENT_TERM_YEARS} years`)
   }
-  lines.push(
-    delivery
-      ? `Estimated delivery (ZIP ${delivery.zip}): ${formatCash(delivery.amount)}`
-      : 'Estimated delivery: added after a Texas ZIP',
-  )
+  lines.push(DELIVERY_QUOTE_LINE)
   lines.push(`Selected add-ons: ${selected.length ? selected.map((o) => `${o.label} ${formatCash(o.defaultAmount)}`).join(', ') : 'None selected'}`)
   lines.push(`Estimated total: ${formatCash(total)}`)
   lines.push(`Land status: ${LAND_LABEL[quote.landStatus]}`)
@@ -83,21 +75,18 @@ function Row({ label, value }: { label: string; value: string }) {
 export default function QuoteSummary({
   homeName,
   price,
-  homeType,
   quote,
   onChange,
 }: {
   homeName: string
   price: number
-  homeType: DeliveryHomeType
   quote: QuoteState
   onChange: (next: QuoteState) => void
 }) {
   const [copied, setCopied] = useState(false)
-  const summary = useMemo(() => quoteText(homeName, price, quote, homeType), [homeName, price, quote, homeType])
-  const delivery = deliveryEstimate(quote.countyZip, homeType)
+  const summary = useMemo(() => quoteText(homeName, price, quote), [homeName, price, quote])
   const selected = CUSTOMIZE_OPTIONS.filter((o) => quote.options[o.id])
-  const total = price + (delivery?.amount ?? 0) + optionTotal(quote.options)
+  const total = price + optionTotal(quote.options)
   async function copySummary() {
     try {
       await navigator.clipboard.writeText(summary)
@@ -135,10 +124,15 @@ export default function QuoteSummary({
               : `Financing · ${quote.downPaymentPct}% down · ${PAYMENT_TERM_YEARS}-year term`
           }
         />
-        <Row
-          label="Estimated delivery"
-          value={delivery ? `ZIP ${delivery.zip} · ${formatCash(delivery.amount)}` : 'Added after a Texas ZIP'}
-        />
+        <div className="border-b border-slate-100 py-2.5">
+          <p className="mb-0 text-sm text-navy">
+            Call{' '}
+            <a href="tel:+18303811309" className="font-semibold text-navy">
+              (830) 381-1309
+            </a>{' '}
+            for a delivery and setup quote.
+          </p>
+        </div>
         <Row
           label="Selected add-ons"
           value={selected.length ? selected.map((o) => o.label).join(', ') : 'None selected'}
@@ -166,23 +160,6 @@ export default function QuoteSummary({
             ))}
           </div>
         </fieldset>
-        <div>
-          <label htmlFor="quote-zip" className="mb-1 block text-sm font-semibold text-navy">
-            ZIP code
-          </label>
-          <input
-            id="quote-zip"
-            inputMode="numeric"
-            maxLength={5}
-            value={quote.countyZip}
-            onChange={(e) => onChange({ ...quote, countyZip: e.target.value.replace(/\D/g, '').slice(0, 5) })}
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-navy"
-            placeholder="Enter Texas ZIP"
-          />
-          {quote.countyZip.length === 5 && !isTexasZip(quote.countyZip) ? (
-            <p className="mb-0 mt-1 text-xs text-slate-600">Enter Texas ZIP</p>
-          ) : null}
-        </div>
         <div>
           <label htmlFor="quote-land" className="mb-1 block text-sm font-semibold text-navy">
             Land status

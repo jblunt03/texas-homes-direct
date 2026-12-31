@@ -7,6 +7,7 @@ import HomeCard from '@/components/ui/HomeCard'
 import { formatCash } from '@/components/ListingPrice'
 import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
+import DeliveryQuoteLine from '@/components/DeliveryQuoteLine'
 import { EMPTY_OPTIONS } from '@/components/QuoteSummary'
 import { isTinyHome } from '@/lib/tinyHomes'
 import { estimatedMonthlyPayment } from '@/lib/paymentFormula'
@@ -18,8 +19,6 @@ import {
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
   SETUP_SEPARATE_NOTE,
-  deliveryEstimate,
-  isTexasZip,
   optionTotal,
   type CustomizeOptionId,
   type DeliveryHomeType,
@@ -44,14 +43,12 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
   const [price, setPrice] = useState(PRICE_DEFAULT)
   const [homeType, setHomeType] = useState<DeliveryHomeType>('single')
   const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(DEFAULT_DOWN_PAYMENT_PCT)
-  const [zip, setZip] = useState('')
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...EMPTY_OPTIONS })
 
-  const delivery = deliveryEstimate(zip, homeType)
   const extras = optionTotal(options)
-  const estimatedTotal = price + (delivery?.amount ?? 0) + extras
+  const estimatedTotal = price + extras
   const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
-  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, (delivery?.amount ?? 0) + extras)
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   const matches = useMemo(
@@ -77,7 +74,7 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Payment and affordability</p>
           <h1 className="m-0 text-4xl font-bold tracking-tight text-white sm:text-5xl">Payment calculator</h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Estimate a home price, Texas delivery, and a monthly payment.
+            Estimate a home price and a monthly payment. Call for a delivery and setup quote.
           </p>
         </div>
       </section>
@@ -149,27 +146,6 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               </div>
             </fieldset>
 
-            <div className="mt-5">
-              <label htmlFor="calc-zip" className="mb-1 block text-sm font-semibold text-navy">What&rsquo;s your ZIP code?</label>
-              <input
-                id="calc-zip"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                maxLength={5}
-                value={zip}
-                onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
-                placeholder="Enter Texas ZIP"
-                className="h-12 w-full rounded-xl border border-slate-200 px-3 text-[15px] text-navy"
-              />
-              {delivery ? (
-                <p className="mb-0 mt-2 text-sm text-slate-600">
-                  ZIP {delivery.zip} is in Texas ({delivery.zone}).
-                </p>
-              ) : zip.length === 5 ? (
-                <p className="mb-0 mt-2 text-sm text-slate-600">That ZIP is not in Texas.</p>
-              ) : null}
-            </div>
-
             <OptionalAddOns
               options={options}
               onToggle={(id) => setOptions((prev) => ({ ...prev, [id]: !prev[id] }))}
@@ -182,9 +158,8 @@ export default function CalculatorClient({ listings }: { listings: Listing[] }) 
               <dl className="m-0 mt-3 grid gap-2 text-sm text-navy">
                 <div className="flex justify-between gap-3"><dt>Home base price</dt><dd className="m-0">{formatCash(price)}</dd></div>
                 <IncludedWithBasePrice />
-                <div className="flex justify-between gap-3">
-                  <dt>+ {delivery ? `Estimated delivery (ZIP ${delivery.zip})` : 'Estimated delivery'}</dt>
-                  <dd className="m-0">{delivery ? formatCash(delivery.amount) : 'Added after a Texas ZIP'}</dd>
+                <div>
+                  <DeliveryQuoteLine className="mb-0 text-sm text-navy" />
                 </div>
                 {selectedAddons.map((opt) => (
                   <div key={opt.id} className="flex justify-between gap-3">

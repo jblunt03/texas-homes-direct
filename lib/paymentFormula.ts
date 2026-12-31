@@ -1,9 +1,9 @@
 /**
  * One payment formula for listing cards, listing pages, the calculator,
  * and Customize Home. Assumptions: 5% down, 25 years, 9% APR, plus the
- * existing monthly insurance and tax-escrow estimates. Delivery and add-ons
- * are not in the listing payment. The calculator adds them only after the
- * buyer enters a ZIP or turns an add-on on.
+ * existing monthly insurance and tax-escrow estimates. Delivery and setup
+ * are not in the listing payment. The calculator and Customize Home add only
+ * selected add-ons. Call for a delivery and setup quote.
  *
  * Down payment choices for the calculator and Customize Home live here.
  * Listing estimates keep the 5% default and do not change when a visitor

@@ -23,8 +23,7 @@ tie-down, and underpinning. A/C is included and installed. Site
 prep, utilities, septic/well, and permits are quoted separately.
 
 The cash price covers the home. Delivery and setup are quoted separately and
-are not included in the listed monthly estimate. On the calculator, estimated
-delivery is added after a Texas ZIP is entered. Setup is quoted separately.
+are not included in the listed monthly estimate. Call for a delivery and setup quote.
 
 ## Core Advantages
 - Factory-direct pricing with no dealership markup

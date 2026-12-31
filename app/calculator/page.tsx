@@ -7,7 +7,7 @@ import CalculatorClient from './CalculatorClient'
 
 const TITLE = 'Payment and Affordability Calculator | Texas Mobile Home Co'
 const DESCRIPTION =
-  'Estimate a manufactured home price, Texas delivery by ZIP and home type, and an illustrative monthly payment. Site improvements are quoted separately.'
+  'Estimate a manufactured home price and monthly payment. Call for a delivery and setup quote. Site improvements are quoted separately.'
 const CANONICAL = `${SITE_ORIGIN}/calculator`
 
 export const metadata: Metadata = {
