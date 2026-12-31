@@ -73,12 +73,11 @@ const nextConfig = {
  },
  async headers() {
  const indexable = process.env.VERCEL_ENV !== 'preview' && process.env.SITE_LAUNCHED === 'true'
- // The inline form lives on link.runmyleads.com. No other CSP is set, so these
- // directives only open that host for frames and scripts.
+ // Matterport tours still need their frame host. The lead form is on this site.
  const headers = [
  {
  key: 'Content-Security-Policy',
- value: "frame-src https://link.runmyleads.com https://my.matterport.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://link.runmyleads.com;",
+ value: "frame-src https://my.matterport.com; script-src 'self' 'unsafe-inline' 'unsafe-eval';",
  },
  ]
  if (!indexable) headers.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })

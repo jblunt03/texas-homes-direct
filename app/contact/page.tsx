@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Button from '@/components/ui/Button'
 import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
-import ContactForm from '@/components/ContactForm'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import JsonLd from '@/components/JsonLd'
 import { SITE_ORIGIN } from '@/lib/launch'
 import { breadcrumb, faqPage, graph, orgRef } from '@/lib/schema'
@@ -89,7 +89,7 @@ export default function ContactPage() {
               Quick questions about a listing or financing — drop a line and
               we&rsquo;ll get back the same day, often within the hour.
             </p>
-            <ContactForm />
+            <SiteLeadForm />
           </section>
 
           {/* RIGHT: phone + hours */}

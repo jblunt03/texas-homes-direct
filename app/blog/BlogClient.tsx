@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
-import GhlForm from '@/components/GhlForm'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import PageHero from '@/components/ui/PageHero'
 import Badge from '@/components/ui/Badge'
 
@@ -136,7 +136,7 @@ export default function BlogClient({ posts }: { posts: BlogPostItem[] }) {
             sales pitches — and you can opt out in one click.
           </p>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-card sm:p-6">
-            <GhlForm />
+            <SiteLeadForm />
           </div>
         </div>
       </section>

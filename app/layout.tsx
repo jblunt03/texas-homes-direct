@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { Inter, Montserrat } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
@@ -9,6 +8,7 @@ import { PRICE_MODE_BOOT_SCRIPT } from '@/lib/priceMode'
 import { siteLaunched } from '@/lib/indexing'
 import JsonLd from '@/components/JsonLd'
 import { graph, organizationNode, websiteNode } from '@/lib/schema'
+import UtmCapture from '@/components/UtmCapture'
 
 const inter = Inter({
  subsets: ['latin'],
@@ -75,11 +75,11 @@ export default function RootLayout({
  <body className="font-sans antialiased">
  <JsonLd data={graph([organizationNode(), websiteNode()])} />
  <LanguageProvider>
+ <UtmCapture />
  <Navbar />
  <main className="min-h-[60vh]">{children}</main>
  <Footer />
  </LanguageProvider>
- <Script src="https://link.runmyleads.com/js/form_embed.js" strategy="afterInteractive" />
  </body>
  </html>
  )

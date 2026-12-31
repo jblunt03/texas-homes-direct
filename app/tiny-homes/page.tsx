@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import FaqAccordion from '@/components/FaqAccordion'
-import GhlForm from '@/components/GhlForm'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
@@ -201,7 +201,7 @@ export default async function TinyHomesPage() {
             Ask about a tiny home
           </h2>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
-            <GhlForm />
+            <SiteLeadForm />
           </div>
         </div>
       </section>

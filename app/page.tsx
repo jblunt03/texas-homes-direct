@@ -17,6 +17,7 @@ import SectionHeading from '@/components/ui/SectionHeading'
 import HomeCard from '@/components/ui/HomeCard'
 import HomeSearchForm from '@/components/home/HomeSearchForm'
 import DealNotice from '@/components/DealNotice'
+import SiteLeadForm from '@/components/SiteLeadForm'
 
 export const revalidate = 3000
 
@@ -259,6 +260,15 @@ export default async function HomePage() {
  {/* The Featurable widget renders nothing while reviews are not connected, so the section is just the Google review link. */}
  <FeaturableReviews lazy />
  <GoogleReviewLinks />
+
+ <section id="get-info" className="scroll-mt-28 bg-white py-12 sm:py-14" aria-labelledby="home-form-heading">
+ <div className="mx-auto w-full max-w-3xl px-5 lg:px-8">
+ <h2 id="home-form-heading" className="m-0 mb-6 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Get a quote</h2>
+ <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-8">
+ <SiteLeadForm />
+ </div>
+ </div>
+ </section>
 
  {/* ============ FINAL CTA ============ */}
  <section className="bg-navy py-14 text-center text-white">

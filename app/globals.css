@@ -1332,5 +1332,3 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .bmh-lh-strip li { background: #f7f8fb; border: 1px solid #e2e8f0; border-radius: 9999px; padding: 8px 16px; }
 
 /* GHL embed: keep the iframe inside the card on every viewport. */
-.bmh-ghl-form { width: 100%; max-width: 100%; overflow: hidden; }
-.bmh-ghl-form iframe { display: block; width: 100% !important; max-width: 100%; }

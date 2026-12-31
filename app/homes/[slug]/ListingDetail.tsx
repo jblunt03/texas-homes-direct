@@ -14,7 +14,7 @@ import ListingPrice from '@/components/ListingPrice'
 import PriceModeToggle from '@/components/PriceModeToggle'
 import { CASH_DELIVERY_NOTE, CASH_ONLY_DELIVERY_NOTE, INCLUDED_HEADING, isDeliveryOrSetup } from '@/lib/includedItems'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
-import GhlForm from '@/components/GhlForm'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import HomeCard from '@/components/ui/HomeCard'
 import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
@@ -422,7 +422,7 @@ export default function ListingDetail({
             {!isTinyHome(listing) && (
               <QuoteSummary homeName={listing.title} price={listing.price} quote={quote} onChange={setQuote} />
             )}
-            <GhlForm />
+            <SiteLeadForm listingTitle={listing.title} />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
             </p>

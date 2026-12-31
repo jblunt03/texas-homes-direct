@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { BlogPost } from '@/lib/blogPosts'
 import { useLang } from '@/components/LanguageContext'
 import FaqAccordion from '@/components/FaqAccordion'
-import LeadForm from '@/components/LeadForm'
+import SiteLeadForm from '@/components/SiteLeadForm'
 import PageHero from '@/components/ui/PageHero'
 import { withFaqHtml } from '@/lib/flaggedCopy'
 
@@ -237,7 +237,7 @@ export default function BlogPostContent({
             Ready to find your home? Talk to Justin.
           </h2>
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
-            <LeadForm source={`blog-${post.slug}`} />
+            <SiteLeadForm />
           </div>
         </div>
       </section>
