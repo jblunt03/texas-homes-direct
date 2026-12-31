@@ -6,6 +6,7 @@ import IncludedWithBasePrice from '@/components/IncludedWithBasePrice'
 import OptionalAddOns from '@/components/OptionalAddOns'
 import DeliveryQuoteLine from '@/components/DeliveryQuoteLine'
 import {
+  CUSTOMIZE_ADDONS_VISIBLE,
   CUSTOMIZE_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
@@ -17,6 +18,14 @@ import { type CustomizeOptionId } from '@/lib/customizeConfig'
 import { type PayMode, type QuoteState } from '@/components/QuoteSummary'
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
+
+const CREDIT_TIERS = [
+  { id: 'land', label: '680+ credit or own land', sublabel: 'Use your land as collateral', downPaymentPct: 0 },
+  { id: 'mid', label: '575–679', downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT },
+  { id: 'low', label: 'Under 575', downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT },
+] as const
+
+type CreditTierId = (typeof CREDIT_TIERS)[number]['id']
 
 function moneyMo(n: number) {
   return `${formatCash(Math.round(n))}/mo`
@@ -39,11 +48,13 @@ export default function CustomizeHome({
 }) {
   const [tab, setTab] = useState<PayMode>(quote.payMode)
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...quote.options })
+  const [creditTier, setCreditTier] = useState<CreditTierId>('mid')
 
   useEffect(() => {
     if (!open) return
     setTab(quote.payMode)
     setOptions({ ...quote.options })
+    setCreditTier('mid')
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
@@ -56,10 +67,13 @@ export default function CustomizeHome({
     }
   }, [open, onClose, quote])
 
-  const extras = optionTotal(options)
+  const extras = CUSTOMIZE_ADDONS_VISIBLE ? optionTotal(options) : 0
   const estimatedTotal = price + extras
-  const monthlyTotal = estimatedMonthlyPayment(price, PAYMENT_DOWN_PAYMENT_PCT, extras)
-  const zeroDownMonthly = estimatedMonthlyPayment(price, 0, extras)
+  const selectedTier = CREDIT_TIERS.find((tier) => tier.id === creditTier) ?? CREDIT_TIERS[1]
+  const downPaymentPct = tab === 'financing' ? selectedTier.downPaymentPct : PAYMENT_DOWN_PAYMENT_PCT
+  const downAmount = Math.round((estimatedTotal * downPaymentPct) / 100)
+  const amountFinanced = Math.max(0, estimatedTotal - downAmount)
+  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   if (!open) return null
@@ -69,14 +83,25 @@ export default function CustomizeHome({
   }
 
   function requestQuote() {
-    onQuote({ payMode: tab, downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT, termYears: PAYMENT_TERM_YEARS, options })
+    onQuote({
+      payMode: tab,
+      downPaymentPct,
+      termYears: PAYMENT_TERM_YEARS,
+      options: CUSTOMIZE_ADDONS_VISIBLE ? options : { ...quote.options, skirting: false },
+    })
     onClose()
     window.setTimeout(() => {
       document.getElementById('get-info')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 50)
   }
 
-  const selectedAddons = CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id])
+  function moveTier(direction: 1 | -1) {
+    const index = CREDIT_TIERS.findIndex((tier) => tier.id === creditTier)
+    const next = CREDIT_TIERS[(index + direction + CREDIT_TIERS.length) % CREDIT_TIERS.length]
+    setCreditTier(next.id)
+  }
+
+  const selectedAddons = CUSTOMIZE_ADDONS_VISIBLE ? CUSTOMIZE_OPTIONS.filter((opt) => options[opt.id]) : []
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-navy/50" role="presentation" onClick={onClose}>
@@ -116,12 +141,76 @@ export default function CustomizeHome({
         </div>
 
         <div className="grid flex-1 gap-6 px-5 py-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-            <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your home</p>
-            <p className="mb-0 mt-1 text-lg font-bold text-navy">{formatStartingAt(price)}</p>
+          {tab === 'financing' ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Payment calculator</p>
+              <p className="mb-0 mt-1 text-lg font-bold text-navy">{homeName}</p>
 
-            <OptionalAddOns options={options} onToggle={toggle} />
-          </div>
+              <div
+                role="radiogroup"
+                aria-label="Credit"
+                className="mt-4 grid gap-2"
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault()
+                    moveTier(1)
+                  }
+                  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault()
+                    moveTier(-1)
+                  }
+                }}
+              >
+                {CREDIT_TIERS.map((tier) => {
+                  const selected = creditTier === tier.id
+                  return (
+                    <button
+                      key={tier.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setCreditTier(tier.id)}
+                      className={`rounded-2xl border px-4 py-3 text-left ${ring} ${
+                        selected ? 'border-navy bg-navy text-white' : 'border-slate-200 bg-white text-navy'
+                      }`}
+                    >
+                      <span className="block text-sm font-semibold">{tier.label}</span>
+                      {'sublabel' in tier ? (
+                        <span className={`mt-0.5 block text-xs ${selected ? 'text-white/80' : 'text-slate-500'}`}>{tier.sublabel}</span>
+                      ) : null}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <dl className="m-0 mt-5 grid gap-2 text-sm text-navy">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-600">Home price</dt>
+                  <dd className="m-0 font-semibold">{formatStartingAt(price)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-600">Down payment</dt>
+                  <dd className="m-0 font-semibold">{formatCash(downAmount)} ({downPaymentPct}%)</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-slate-600">Amount financed</dt>
+                  <dd className="m-0 font-semibold">{formatCash(amountFinanced)}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 rounded-2xl bg-navy px-4 py-4 text-white">
+                <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Estimated monthly payment</p>
+                <p className="mb-0 mt-1 text-3xl font-bold tracking-tight">{moneyMo(monthlyTotal)}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
+              <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your home</p>
+              <p className="mb-0 mt-1 text-lg font-bold text-navy">{formatStartingAt(price)}</p>
+              {CUSTOMIZE_ADDONS_VISIBLE ? <OptionalAddOns options={options} onToggle={toggle} /> : null}
+            </div>
+          )}
 
           <div className="flex flex-col gap-4">
             <div className="rounded-2xl bg-navy-50 p-5">
@@ -150,6 +239,11 @@ export default function CustomizeHome({
                 <strong className="font-semibold text-navy">Site improvements not included.</strong>{' '}
                 Site prep, utilities, septic/well, and permits are quoted separately.
               </p>
+              <p className="mb-0 mt-2 text-sm">
+                <a href="tel:+18303811309" className={`font-semibold text-navy underline-offset-2 hover:underline ${ring}`}>
+                  We can set up a site inspection for you. Call (830) 381-1309
+                </a>
+              </p>
             </div>
 
             {tab === 'financing' && (
@@ -173,10 +267,7 @@ export default function CustomizeHome({
                   <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
                 </div>
               </dl>
-              <p className="mb-0 mt-2 text-xs leading-relaxed text-slate-500">
-                $0 down: {moneyMo(zeroDownMonthly)} — with land as collateral or 680+ credit.
-              </p>
-              <PaymentTermsLine className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
+              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
             </div>
             )}
           </div>

@@ -24,6 +24,9 @@ export type CustomizeOption = {
   note?: string
 }
 
+/** Set true to show the Customize Home add-on box again. The calculator still uses CUSTOMIZE_OPTIONS. */
+export const CUSTOMIZE_ADDONS_VISIBLE = false
+
 export const CUSTOMIZE_OPTIONS: CustomizeOption[] = [
   {
     id: 'skirting',
