@@ -5,6 +5,7 @@ import PageSection from '@/components/ui/PageSection'
 import SiteLeadForm from '@/components/SiteLeadForm'
 import JsonLd from '@/components/JsonLd'
 import { SITE_ORIGIN } from '@/lib/launch'
+import { BOOKING_URL } from '@/lib/booking'
 import { breadcrumb, faqPage, graph, orgRef } from '@/lib/schema'
 import FaqAccordion from '@/components/FaqAccordion'
 
@@ -104,7 +105,7 @@ export default function ContactPage() {
               </a>
               <p className="mb-5 mt-2 text-sm text-white/80">Mon–Sat, 8:00 AM–6:00 PM CST</p>
               <Button href="tel:+18303811309" variant="white" size="lg" className="w-full">Call</Button>
-              <Button href="https://api.leadconnectorhq.com/widget/booking/YKiwcPqlAyeY1dWG9HBJ" variant="white" size="lg" className="mt-3 w-full" target="_blank" rel="noopener noreferrer">Schedule a call</Button>
+              <Button href={BOOKING_URL} variant="white" size="lg" className="mt-3 w-full" target="_blank" rel="noopener noreferrer">Schedule a call</Button>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-navy-50 p-6 sm:p-8">

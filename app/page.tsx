@@ -8,6 +8,7 @@ import GoogleReviewLinks from '@/components/GoogleReviewLinks'
 import JsonLd from '@/components/JsonLd'
 import { graph, WEBSITE_ID, ORG_ID } from '@/lib/schema'
 import { SITE_ORIGIN } from '@/lib/launch'
+import { BOOKING_URL } from '@/lib/booking'
 import PaymentFootnote, { showsMonthlyPayment } from '@/components/PaymentFootnote'
 import { isTinyHome } from '@/lib/tinyHomes'
 import { LAUNCH_CITY_SLUGS, cityPath } from '@/lib/launch'
@@ -275,7 +276,7 @@ export default async function HomePage() {
  <h2 className="m-0 text-3xl font-bold tracking-tight sm:text-4xl">Ready to talk it through?</h2>
  <div className="mt-6 flex flex-wrap justify-center gap-3">
  <Button href="/contact#get-info" size="lg">Get info</Button>
- <Button href="https://api.leadconnectorhq.com/widget/booking/YKiwcPqlAyeY1dWG9HBJ" size="lg" variant="white" target="_blank" rel="noopener noreferrer">Schedule a call</Button>
+ <Button href={BOOKING_URL} size="lg" variant="white" target="_blank" rel="noopener noreferrer">Schedule a call</Button>
  <Button href="tel:+18303811309" size="lg" variant="white">Call (830) 381-1309</Button>
  </div>
  </div>
