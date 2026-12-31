@@ -212,6 +212,7 @@ export default function ListingDetail({
   const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
   const [customizeOpen, setCustomizeOpen] = useState(false)
   const [quote, setQuote] = useState<QuoteState>(DEFAULT_QUOTE)
+  const [deliveredPriceRequest, setDeliveredPriceRequest] = useState(false)
 
   return (
     <div className="bg-white">
@@ -422,7 +423,11 @@ export default function ListingDetail({
             {!isTinyHome(listing) && (
               <QuoteSummary homeName={listing.title} price={listing.price} quote={quote} onChange={setQuote} />
             )}
-            <SiteLeadForm listingTitle={listing.title} landStatus={isTinyHome(listing) ? undefined : quote.landStatus} />
+            <SiteLeadForm
+              listingTitle={listing.title}
+              landStatus={isTinyHome(listing) ? undefined : quote.landStatus}
+              deliveredPriceRequest={deliveredPriceRequest}
+            />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
             </p>
@@ -490,7 +495,10 @@ export default function ListingDetail({
         open={customizeOpen}
         quote={quote}
         onClose={() => setCustomizeOpen(false)}
-        onQuote={(next) => setQuote((prev) => ({ ...prev, ...next }))}
+        onQuote={(next) => {
+          setQuote((prev) => ({ ...prev, ...next }))
+          setDeliveredPriceRequest(true)
+        }}
       />
       )}
     </div>

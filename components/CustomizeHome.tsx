@@ -7,17 +7,13 @@ import OptionalAddOns from '@/components/OptionalAddOns'
 import DeliveryQuoteLine from '@/components/DeliveryQuoteLine'
 import {
   CUSTOMIZE_OPTIONS,
-  DOWN_PAYMENT_OPTIONS,
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
   optionTotal,
 } from '@/lib/customizeConfig'
-import { PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
+import { PAYMENT_DOWN_PAYMENT_PCT, PAYMENT_TERM_YEARS, estimatedMonthlyPayment } from '@/lib/paymentFormula'
 import PaymentTermsLine from '@/components/PaymentTermsLine'
-import {
-  type CustomizeOptionId,
-  type DownPaymentPct,
-} from '@/lib/customizeConfig'
+import { type CustomizeOptionId } from '@/lib/customizeConfig'
 import { type PayMode, type QuoteState } from '@/components/QuoteSummary'
 
 const ring = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red'
@@ -42,13 +38,11 @@ export default function CustomizeHome({
   onQuote: (next: Pick<QuoteState, 'payMode' | 'downPaymentPct' | 'termYears' | 'options'>) => void
 }) {
   const [tab, setTab] = useState<PayMode>(quote.payMode)
-  const [downPaymentPct, setDownPaymentPct] = useState<DownPaymentPct>(quote.downPaymentPct)
   const [options, setOptions] = useState<Record<CustomizeOptionId, boolean>>({ ...quote.options })
 
   useEffect(() => {
     if (!open) return
     setTab(quote.payMode)
-    setDownPaymentPct(quote.downPaymentPct)
     setOptions({ ...quote.options })
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -64,7 +58,8 @@ export default function CustomizeHome({
 
   const extras = optionTotal(options)
   const estimatedTotal = price + extras
-  const monthlyTotal = estimatedMonthlyPayment(price, downPaymentPct, extras)
+  const monthlyTotal = estimatedMonthlyPayment(price, PAYMENT_DOWN_PAYMENT_PCT, extras)
+  const zeroDownMonthly = estimatedMonthlyPayment(price, 0, extras)
   const principalInterest = monthlyTotal - ESTIMATED_INSURANCE_MONTHLY - ESTIMATED_TAX_ESCROW_MONTHLY
 
   if (!open) return null
@@ -74,10 +69,10 @@ export default function CustomizeHome({
   }
 
   function requestQuote() {
-    onQuote({ payMode: tab, downPaymentPct, termYears: PAYMENT_TERM_YEARS, options })
+    onQuote({ payMode: tab, downPaymentPct: PAYMENT_DOWN_PAYMENT_PCT, termYears: PAYMENT_TERM_YEARS, options })
     onClose()
     window.setTimeout(() => {
-      document.getElementById('quote-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      document.getElementById('get-info')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }, 50)
   }
 
@@ -124,35 +119,6 @@ export default function CustomizeHome({
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
             <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your home</p>
             <p className="mb-0 mt-1 text-lg font-bold text-navy">{formatStartingAt(price)}</p>
-
-            {tab === 'financing' && (
-            <>
-            <fieldset className="mt-5 border-0 p-0">
-              <legend className="mb-2 text-sm font-semibold text-navy">Down payment</legend>
-              <div className="flex flex-wrap gap-2">
-                {DOWN_PAYMENT_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.pct}
-                    type="button"
-                    aria-pressed={downPaymentPct === opt.pct}
-                    onClick={() => setDownPaymentPct(opt.pct)}
-                    className={`inline-flex min-h-11 max-w-full items-center gap-2 rounded-full px-3 py-2 text-left text-sm font-semibold leading-snug sm:px-4 ${ring} ${
-                      downPaymentPct === opt.pct ? 'bg-navy text-white' : 'border border-slate-200 text-navy'
-                    }`}
-                  >
-                    {opt.label}
-                    {'badge' in opt && opt.badge ? (
-                      <span className={`rounded-full px-2 py-0.5 text-[11px] uppercase tracking-wide ${downPaymentPct === opt.pct ? 'bg-white/20' : 'bg-navy-50 text-navy'}`}>
-                        {opt.badge}
-                      </span>
-                    ) : null}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            </>
-            )}
 
             <OptionalAddOns options={options} onToggle={toggle} />
           </div>
@@ -207,7 +173,10 @@ export default function CustomizeHome({
                   <dd className="m-0">{moneyMo(monthlyTotal)}</dd>
                 </div>
               </dl>
-              <PaymentTermsLine downPaymentPct={downPaymentPct} className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
+              <p className="mb-0 mt-2 text-xs leading-relaxed text-slate-500">
+                $0 down: {moneyMo(zeroDownMonthly)} — with land as collateral or 680+ credit.
+              </p>
+              <PaymentTermsLine className="mb-0 mt-3 text-xs leading-relaxed text-slate-600" />
             </div>
             )}
           </div>
@@ -219,7 +188,7 @@ export default function CustomizeHome({
             onClick={requestQuote}
             className={`flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-red text-[15px] font-semibold text-white ${ring}`}
           >
-            Get a quote for this home
+            Get My Delivered Price
           </button>
         </div>
       </div>

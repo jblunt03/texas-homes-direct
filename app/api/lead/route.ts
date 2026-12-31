@@ -1,11 +1,6 @@
 import { NextResponse } from 'next/server'
-import {
-  CONSENT_MARKETING,
-  CONSENT_TRANSACTIONAL,
-  LEAD_SOURCE,
-  isValidEmail,
-  toE164,
-} from '@/lib/leadConsent'
+import { isValidEmail, toE164 } from '@/lib/leadConsent'
+import { buildLeadWebhookPayload } from '@/lib/leadPayload'
 
 export const runtime = 'nodejs'
 
@@ -78,29 +73,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 503 })
   }
 
-  const consentText = [
-    consentTransactional ? CONSENT_TRANSACTIONAL : '',
-    consentMarketing ? CONSENT_MARKETING : '',
-  ].filter(Boolean).join('\n')
-
-  const payload = {
-    first_name: firstName,
-    last_name: lastName,
+  const payload = buildLeadWebhookPayload({
+    firstName,
+    lastName,
     phone,
     email,
-    home_of_interest: home,
-    own_land: ownLand,
+    home,
+    ownLand,
     message,
-    consent_transactional_sms: consentTransactional,
-    consent_marketing_sms: consentMarketing,
-    consent_text: consentText,
-    consent_timestamp: new Date().toISOString(),
-    page_url: typeof body.page_url === 'string' ? body.page_url : '',
-    source: LEAD_SOURCE,
-    utm_source: typeof body.utm_source === 'string' ? body.utm_source : '',
-    utm_medium: typeof body.utm_medium === 'string' ? body.utm_medium : '',
-    utm_campaign: typeof body.utm_campaign === 'string' ? body.utm_campaign : '',
-  }
+    consentTransactional,
+    consentMarketing,
+    pageUrl: typeof body.page_url === 'string' ? body.page_url : '',
+    utmSource: typeof body.utm_source === 'string' ? body.utm_source : '',
+    utmMedium: typeof body.utm_medium === 'string' ? body.utm_medium : '',
+    utmCampaign: typeof body.utm_campaign === 'string' ? body.utm_campaign : '',
+    consentTimestamp: new Date().toISOString(),
+  })
 
   try {
     const upstream = await fetch(webhook, {

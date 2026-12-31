@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { sampleListings } from '@/lib/sampleListings'
 import {
@@ -11,6 +11,7 @@ import {
   toE164,
 } from '@/lib/leadConsent'
 import { readStoredUtm } from '@/components/UtmCapture'
+import { deliveredPricePrefix, withDeliveredPricePrefix } from '@/lib/leadMessage'
 
 const HOME_TITLES = sampleListings.map((listing) => listing.title).sort((a, b) => a.localeCompare(b))
 
@@ -25,9 +26,11 @@ function ownLandFromCard(landStatus: string | undefined): string {
 export default function SiteLeadForm({
   listingTitle,
   landStatus,
+  deliveredPriceRequest = false,
 }: {
   listingTitle?: string
   landStatus?: string
+  deliveredPriceRequest?: boolean
 }) {
   const landFromCard = landStatus !== undefined
   const startedAt = useMemo(() => Date.now(), [])
@@ -43,6 +46,15 @@ export default function SiteLeadForm({
   const [honeypot, setHoneypot] = useState('')
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  useEffect(() => {
+    if (!deliveredPriceRequest || !listingTitle) return
+    setMessage((current) => {
+      const prefix = deliveredPricePrefix(listingTitle)
+      if (!current.trim()) return prefix
+      return withDeliveredPricePrefix(listingTitle, current)
+    })
+  }, [deliveredPriceRequest, listingTitle])
 
   function validate(): Errors {
     const next: Errors = {}
@@ -71,7 +83,9 @@ export default function SiteLeadForm({
           email: email.trim(),
           home_of_interest: home.trim(),
           own_land: landFromCard ? ownLandFromCard(landStatus) : ownLand,
-          message: message.trim(),
+          message: deliveredPriceRequest && listingTitle
+            ? withDeliveredPricePrefix(listingTitle, message)
+            : message.trim(),
           consent_transactional_sms: consentTransactional,
           consent_marketing_sms: consentMarketing,
           company_website: honeypot,
