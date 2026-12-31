@@ -422,7 +422,7 @@ export default function ListingDetail({
             {!isTinyHome(listing) && (
               <QuoteSummary homeName={listing.title} price={listing.price} quote={quote} onChange={setQuote} />
             )}
-            <SiteLeadForm listingTitle={listing.title} />
+            <SiteLeadForm listingTitle={listing.title} landStatus={isTinyHome(listing) ? undefined : quote.landStatus} />
             <p className="mb-0 mt-4 text-center text-sm text-slate-600">
               Or call <a href="tel:+18303811309" className="font-semibold text-navy">(830) 381-1309</a>
             </p>

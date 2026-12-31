@@ -10,7 +10,7 @@ import FaqAccordion from '@/components/FaqAccordion'
 
 const TITLE = 'Contact Texas Mobile Home Co'
 const DESCRIPTION =
- 'Drop us a note or give us a call. We answer the phone ourselves. Serving all of Texas.'
+ 'Drop us a note or give us a call. Serving all of Texas.'
 const CANONICAL = 'https://texasmobilehomeco.com/contact'
 
 export const metadata: Metadata = {
@@ -72,8 +72,7 @@ export default function ContactPage() {
       >
         <p>
           Whether you&rsquo;ve already picked out a floor plan or you&rsquo;re just kicking the
-          tires — drop us a note or give us a call. We answer the phone, and
-          we answer it ourselves.
+          tires — drop us a note or give us a call.
         </p>
       </PageHero>
 
@@ -86,8 +85,7 @@ export default function ContactPage() {
               Tell us what you&rsquo;re looking for.
             </h2>
             <p className="mb-6 mt-3 text-base leading-relaxed text-slate-600">
-              Quick questions about a listing or financing — drop a line and
-              we&rsquo;ll get back the same day, often within the hour.
+              Quick questions about a listing or financing? Drop a line or call.
             </p>
             <SiteLeadForm />
           </section>

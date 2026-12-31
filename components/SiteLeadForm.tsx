@@ -16,7 +16,20 @@ const HOME_TITLES = sampleListings.map((listing) => listing.title).sort((a, b) =
 
 type Errors = Partial<Record<'first_name' | 'phone' | 'email', string>>
 
-export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }) {
+function ownLandFromCard(landStatus: string | undefined): string {
+  if (landStatus === 'own') return 'Yes'
+  if (landStatus === 'looking' || landStatus === 'package') return 'No'
+  return ''
+}
+
+export default function SiteLeadForm({
+  listingTitle,
+  landStatus,
+}: {
+  listingTitle?: string
+  landStatus?: string
+}) {
+  const landFromCard = landStatus !== undefined
   const startedAt = useMemo(() => Date.now(), [])
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -57,7 +70,7 @@ export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }
           phone,
           email: email.trim(),
           home_of_interest: home.trim(),
-          own_land: ownLand,
+          own_land: landFromCard ? ownLandFromCard(landStatus) : ownLand,
           message: message.trim(),
           consent_transactional_sms: consentTransactional,
           consent_marketing_sms: consentMarketing,
@@ -99,11 +112,11 @@ export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-semibold text-navy">
           First name
-          <input className={fieldClass} name="first_name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+          <input className={fieldClass} name="first_name" autoComplete="given-name" required aria-required="true" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
           {errors.first_name ? <span className="mt-1 block text-sm font-medium text-red">{errors.first_name}</span> : null}
         </label>
         <label className="block text-sm font-semibold text-navy">
-          Last name
+          Last name <span className="font-normal text-slate-500">(optional)</span>
           <input className={fieldClass} name="last_name" autoComplete="family-name" value={lastName} onChange={(e) => setLastName(e.target.value)} />
         </label>
         <label className="block text-sm font-semibold text-navy">
@@ -113,6 +126,8 @@ export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }
             name="phone"
             inputMode="tel"
             autoComplete="tel"
+            required
+            aria-required="true"
             value={phone}
             onChange={(e) => setPhone(formatPhoneDisplay(e.target.value))}
           />
@@ -124,7 +139,7 @@ export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }
           {errors.email ? <span className="mt-1 block text-sm font-medium text-red">{errors.email}</span> : null}
         </label>
         <label className="block text-sm font-semibold text-navy sm:col-span-2">
-          Home of interest
+          Home of interest <span className="font-normal text-slate-500">(optional)</span>
           {listingTitle ? (
             <select className={fieldClass} name="home_of_interest" value={home} onChange={(e) => setHome(e.target.value)}>
               {HOME_TITLES.map((title) => (
@@ -137,27 +152,29 @@ export default function SiteLeadForm({ listingTitle }: { listingTitle?: string }
         </label>
       </div>
 
-      <fieldset className="mt-5 border-0 p-0">
-        <legend className="mb-2 text-sm font-semibold text-navy">Do you own land?</legend>
-        <div className="flex flex-wrap gap-2">
-          {['Yes', 'No'].map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={ownLand === option}
-              onClick={() => setOwnLand(option)}
-              className={`inline-flex h-12 min-w-[5.5rem] items-center justify-center rounded-full px-4 text-sm font-semibold ${
-                ownLand === option ? 'bg-navy text-white' : 'border border-slate-200 bg-white text-navy'
-              }`}
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-      </fieldset>
+      {landFromCard ? null : (
+        <fieldset className="mt-5 border-0 p-0">
+          <legend className="mb-2 text-sm font-semibold text-navy">Do you own land?</legend>
+          <div className="flex flex-wrap gap-2">
+            {['Yes', 'No'].map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={ownLand === option}
+                onClick={() => setOwnLand(option)}
+                className={`inline-flex h-12 min-w-[5.5rem] items-center justify-center rounded-full px-4 text-sm font-semibold ${
+                  ownLand === option ? 'bg-navy text-white' : 'border border-slate-200 bg-white text-navy'
+                }`}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       <label className="mt-5 block text-sm font-semibold text-navy">
-        Message
+        Message <span className="font-normal text-slate-500">(optional)</span>
         <textarea
           className="mt-1 min-h-[120px] w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-[15px] text-navy outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red"
           name="message"
