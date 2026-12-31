@@ -93,10 +93,10 @@ export default async function HomePage() {
  <div className={`${wrap} pb-28 pt-16 text-center sm:pb-32 sm:pt-24 lg:pb-40 lg:pt-28`}>
  <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-white sm:text-base">Real People, Real Prices</p>
  <h1 className="mx-auto m-0 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
- Mobile homes in Texas
+ Texas Mobile Home Co.
  </h1>
  <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
- Family-owned and faith-based, with the cash price shown on every listing.
+ Family owned and faith-based, with the cash price shown on every listing.
  </p>
  </div>
  </section>
@@ -275,6 +275,7 @@ export default async function HomePage() {
  <h2 className="m-0 text-3xl font-bold tracking-tight sm:text-4xl">Ready to talk it through?</h2>
  <div className="mt-6 flex flex-wrap justify-center gap-3">
  <Button href="/contact#get-info" size="lg">Get info</Button>
+ <Button href="https://api.leadconnectorhq.com/widget/booking/YKiwcPqlAyeY1dWG9HBJ" size="lg" variant="white" target="_blank" rel="noopener noreferrer">Schedule a call</Button>
  <Button href="tel:+18303811309" size="lg" variant="white">Call (830) 381-1309</Button>
  </div>
  </div>

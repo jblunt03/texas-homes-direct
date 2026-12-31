@@ -54,5 +54,5 @@ export function paymentAssumptionText(): string {
 
 /** Short line shown wherever a monthly payment appears. Numbers come from the constants above. */
 export function paymentTermsPrefix(downPaymentPct: number = PAYMENT_DOWN_PAYMENT_PCT): string {
-  return `Estimate: ${downPaymentPct}% down, ${PAYMENT_TERM_YEARS} years, ${PAYMENT_APR.toFixed(2)}% APR, plus est. insurance and taxes.`
+  return `Est. payment based on ${downPaymentPct}% down over ${PAYMENT_TERM_YEARS} yrs at ${PAYMENT_APR}% APR, plus est. taxes and insurance.`
 }

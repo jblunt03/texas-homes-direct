@@ -30,17 +30,17 @@ export const metadata: Metadata = {
 }
 
 const LENDERS = [
-  '21st Mortgage',
-  'Cascade Financial',
+  '21st Mortgage Corporation',
+  'Cascade Financial Services',
   'Triad Financial Services',
-  'PorchPass',
+  'Porch Pass',
   'FirstBank',
 ]
 
 const FAQ = [
   {
     q: 'Which lenders does Texas Mobile Home Co work with?',
-    a: 'Texas Mobile Home Co works with 21st Mortgage, Cascade Financial, Triad Financial Services, PorchPass, and FirstBank. A lender decides approval, rate, and terms.',
+    a: 'Texas Mobile Home Co works with 21st Mortgage Corporation, Cascade Financial Services, Triad Financial Services, Porch Pass, and FirstBank. A lender decides approval, rate, and terms.',
   },
   {
     q: 'How do I start a financing conversation?',

@@ -1041,7 +1041,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch Option', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Woodville is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Front porch option available.',
- monthlyPayment: 0,
+ monthlyPayment: 865,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1147,7 +1147,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Vidor is an 11\'8" x 34\' park model / tiny home, 399 square feet, 1 bed and 1 bath. Includes a front porch.',
- monthlyPayment: 0,
+ monthlyPayment: 865,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1189,7 +1189,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The La Vernia is a 15x32\'8" park model / tiny home, 399 square feet, 1 bed and 1 bath. Includes a front porch.',
- monthlyPayment: 0,
+ monthlyPayment: 865,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1368,7 +1368,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Wrap-Around Porch', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Whitehouse is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Good fit for a weekend place, guest quarters, or downsizing.',
- monthlyPayment: 0,
+ monthlyPayment: 881,
  downPayment: 0,
  available: true,
  hudCertified: true,
@@ -1547,7 +1547,7 @@ export const sampleListings: Listing[] = [
  features: ['Park Model/Tiny Home', 'Front Porch Option', '1 Bed / 1 Bath', 'Delivery', 'Setup', 'AC', 'Trim Out', 'Wood Steps', 'Tax', 'Title'],
  description:
  'The Van is a 12x33 park model / tiny home, 396 square feet, 1 bed and 1 bath. Front porch option. Photography from Texas Mobile Home Co still pending.',
- monthlyPayment: 0,
+ monthlyPayment: 825,
  downPayment: 0,
  available: true,
  hudCertified: true,
