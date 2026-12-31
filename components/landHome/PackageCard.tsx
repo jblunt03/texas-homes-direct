@@ -45,7 +45,7 @@ export default function PackageCard({ pkg, priority = false }: { pkg: LandHomePa
         </p>
         <div className="mt-auto flex flex-col gap-3 border-t border-slate-200 pt-4">
           <span className="min-w-0 text-lg font-bold leading-snug text-navy sm:text-xl">
-            <PackagePrice price={pkg.price} monthlyPayment={pkg.monthlyPayment} />
+            <PackagePrice price={pkg.price} />
           </span>
           <span className="inline-flex shrink-0 items-center whitespace-nowrap text-sm font-semibold text-red">
             View details →

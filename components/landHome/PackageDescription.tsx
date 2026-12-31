@@ -1,4 +1,4 @@
-import { homeLine, includedItems, type LotFacts, type PackageHome } from '@/lib/packages'
+import { INCLUSIONS_VARY, homeLine, includedItems, type LotFacts, type PackageHome } from '@/lib/packages'
 
 /**
  * The owner's description of a lot (owner, 2026-11-24), in the owner's order:
@@ -89,8 +89,12 @@ export default function PackageDescription({ facts, lots }: { facts: LotFacts; l
           </li>
         ))}
       </ul>
+      <p className="bmh-lead" style={{ marginTop: 12 }}>{INCLUSIONS_VARY}</p>
 
-      <p className="bmh-lead bmh-lh-financing">Financing available.</p>
+      <p className="bmh-lead bmh-lh-financing">
+        Financing available.{' '}
+        <a href="/financing">See financing</a>
+      </p>
     </div>
   )
 }

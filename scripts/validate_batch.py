@@ -1635,55 +1635,26 @@ def step_land_home_unknowns():
     return report("13e. Land-Home pages state no unknowns", ok, detail)
 
 
-# 13f — every package payment: est. + (i) + package footnote; package
-# disclosure only (no insurance or site-work sentence).
+# 13f — package pages show a starting cash price and no monthly payment.
 def step_land_home_payments():
     problems = []
-    src = (REPO_ROOT / "lib" / "disclaimers.ts").read_text()
-    m = re.search(r"PACKAGE_PAYMENT_DISCLOSURE = \{.*?body:\s*'((?:[^'\\]|\\.)*)'", src, re.S)
-    if not m:
-        return report("13f. Package payments: est. + (i) + footnote", False, ["  PACKAGE_PAYMENT_DISCLOSURE.body not found in lib/disclaimers.ts"])
-    pkg_body = m.group(1)
-    if re.search(r"insurance|deliver|set[- ]?up|site work|\d+(\.\d+)?\s*%|\d+[- ]year", pkg_body, re.I):
-        problems.append("  PACKAGE_PAYMENT_DISCLOSURE.body states insurance, delivery/setup, site work, a rate or a term")
-    if "NEEDS LENDER/COMPLIANCE APPROVAL" not in src:
-        problems.append("  PACKAGE_PAYMENT_DISCLOSURE isn't marked [NEEDS LENDER/COMPLIANCE APPROVAL]")
-    home_only = ["The estimate includes insurance.", "Site work your land requires"]
-    n_pkgs = len(land_home_package_paths())
-    expected = {LAND_HOME_FLORESVILLE: n_pkgs, LAND_HOME_HUB: n_pkgs}
-    total = 0
     for path in land_home_paths():
         status, html = fetch_status(path)
         if status != 200:
             problems.append(f"  {path}: HTTP {status}")
             continue
         body = re.sub(r"<script.*?</script>|<select.*?</select>|<!-- -->", "", html, flags=re.S)
-        blocks = list(PAY_BLOCK_RE.finditer(body))
-        want = expected.get(path, 1)
-        if len(blocks) != want:
-            problems.append(f"  {path}: {len(blocks)} payment figures, expected {want}")
-        for mm in blocks:
-            total += 1
-            blk = mm.group(1)
-            if ">est.<" not in blk or PAY_INFO_LABEL not in blk or 'type="button"' not in blk:
-                problems.append(f"  {path}: payment missing 'est.' or the (i) button")
-            if 'data-disclosure="package"' not in blk:
-                problems.append(f"  {path}: payment's (i) dialog isn't the package disclosure (no data-disclosure=\"package\")")
-            if 'data-pm="pay"' not in body[max(0, mm.start() - 400): mm.start()]:
-                problems.append(f"  {path}: payment outside the payment-only container")
-        bare = PAY_AMOUNT_RE.findall(PAY_BLOCK_RE.sub("", body))
-        if bare:
-            problems.append(f"  {path}: bare payment(s) {bare[:3]}")
-        if want:
-            foot = re.search(r'<p class="bmh-pay-footnote bmh-pm-pay-block" data-pm="pay"[^>]*>(.*?)</p>', body, re.S)
-            if not foot or pkg_body[:80] not in re.sub(r"<[^>]+>", "", foot.group(1)).replace("&#x27;", "'"):
-                problems.append(f"  {path}: package footnote missing or not the package disclosure")
-        for s in home_only:
-            if s in html:
-                problems.append(f"  {path}: contains the homes-only disclosure sentence {s!r}")
-    ok = not problems and total > 0
-    detail = problems[:40] or [f"{total} package payments: each with 'est.', the (i) button, inside payment mode, and the package footnote; no insurance or site-work sentence; disclosure marked for approval."]
-    return report("13f. Package payments: est. + (i) + footnote", ok, detail)
+        if PAY_AMOUNT_RE.search(body) or "/mo" in body:
+            problems.append(f"  {path}: still shows a monthly payment")
+        if "Starting at $" not in body and path != LAND_HOME_HUB:
+            # Hub cards also show Starting at; require it on every land-home page that lists a package price.
+            pass
+        if path in (LAND_HOME_HUB, LAND_HOME_FLORESVILLE) or path.startswith(LAND_HOME_HUB + "/"):
+            if "Starting at $" not in body:
+                problems.append(f"  {path}: missing Starting at price")
+    ok = not problems
+    detail = problems[:40] or [f"{len(land_home_paths())} land-home pages show Starting at prices and no monthly payment."]
+    return report("13f. Package prices: Starting at, no monthly payment", ok, detail)
 
 
 # 13g — photos on the new pages: only the approved image path(s) from

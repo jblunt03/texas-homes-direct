@@ -22,6 +22,7 @@ import DealNotice from '@/components/DealNotice'
 import CustomizeHome from '@/components/CustomizeHome'
 import QuoteSummary, { DEFAULT_QUOTE, type QuoteState } from '@/components/QuoteSummary'
 import { deliveryHomeType } from '@/lib/customizeConfig'
+import { isFloorplanFront } from '@/lib/cardImage'
 
 // Loaded only while listing videos aren't archived (lib/archived.json
 // "videos"); with the flag set the panel and its reserved space don't render.
@@ -76,7 +77,7 @@ function Gallery({
     }
   }, [lightbox, idx, go])
   const src = listing.images[idx]
-  const isPlan = Boolean(listing.floorplanUrl && src === listing.floorplanUrl)
+  const isPlan = Boolean(listing.floorplanUrl && src === listing.floorplanUrl) || (idx === 0 && isFloorplanFront(listing))
   const arrow = `absolute top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-card hover:bg-white ${ring}`
 
   return (
@@ -207,8 +208,7 @@ export default function ListingDetail({
   // A listing with no photos yet carries its floorplan as its only image. The
   // gallery already shows it, so the floor plan panel below is skipped and the
   // full-size link moves under the gallery — the floorplan appears once.
-  const floorplanOnly =
-    Boolean(listing.floorplanUrl) && listing.images.length === 1 && listing.images[0] === listing.floorplanUrl
+  const floorplanOnly = isFloorplanFront(listing)
   const showFloorplanPanel = Boolean(listing.floorplanUrl) && !floorplanOnly
   const type = listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
   const [customizeOpen, setCustomizeOpen] = useState(false)

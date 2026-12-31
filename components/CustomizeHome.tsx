@@ -10,7 +10,6 @@ import {
   ESTIMATED_INSURANCE_MONTHLY,
   ESTIMATED_TAX_ESCROW_MONTHLY,
   FINANCING_DISCLOSURE,
-  SETUP_SEPARATE_NOTE,
   deliveryEstimate,
   isTexasZip,
   optionTotal,
@@ -139,7 +138,7 @@ export default function CustomizeHome({
 
         <div className="grid flex-1 gap-6 px-5 py-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
-            <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your setup</p>
+            <p className="m-0 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Your home</p>
             <p className="mb-0 mt-1 text-lg font-bold text-navy">{formatStartingAt(price)}</p>
 
             {tab === 'financing' && (
@@ -218,7 +217,7 @@ export default function CustomizeHome({
               </dl>
               <p className="mb-0 mt-3 text-sm text-slate-600">
                 <strong className="font-semibold text-navy">Site improvements not included.</strong>{' '}
-                {SETUP_SEPARATE_NOTE}
+                Site prep, utilities, septic/well, and permits are quoted separately.
               </p>
             </div>
 
@@ -258,7 +257,7 @@ export default function CustomizeHome({
             onClick={requestQuote}
             className={`flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-red text-[15px] font-semibold text-white ${ring}`}
           >
-            Get a quote for this setup
+            Get a quote for this home
           </button>
         </div>
       </div>

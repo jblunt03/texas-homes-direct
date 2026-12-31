@@ -212,17 +212,21 @@ export function homeLine(h: PackageHome): string {
 
 /** What's included, in the owner's order and words, with the numbers
  * filled in from the data. Nothing else. */
-export function includedItems(acres: string, bedsBaths: string): string[] {
+export function includedItems(_acres?: string, _bedsBaths?: string): string[] {
  return [
- `Brand new ${bedsBaths} home`,
- `${acres} acres of land`,
+ 'Brand new home',
+ 'The land',
  'Gravel driveway and parking pad',
  'Skirting installed',
  'Front porch',
+ 'Back porch',
  'All utilities connected to the house',
  'Move-in ready',
+ 'Add-ons available',
  ]
 }
+
+export const INCLUSIONS_VARY = 'Inclusions can vary by package, so ask about specifics.'
 
 export interface LandHomePackage {
  /** Frozen once live — never change. When the acreage changed on
@@ -259,20 +263,20 @@ export const PACKAGES: LandHomePackage[] = [
  slug: 'floresville-texas-4-bed-2-bath-1-20-acres-land-home-package',
  legacySlugs: ['floresville-texas-4-bed-2-bath-1-3-acres-land-home-package'],
  city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
- acres: '1.20', price: 249000, monthlyPayment: 2200, image: RENDER_3, facts: FLORESVILLE_FACTS,
+ acres: '1.1', price: 249000, monthlyPayment: 0, image: RENDER_3, facts: FLORESVILLE_FACTS,
  home: HOME_1_20, interiors: LOT_1_20_INTERIORS, floorPlan: LOT_1_20_FLOOR_PLAN,
  },
  {
  slug: 'floresville-texas-3-bed-2-bath-1-05-acres-land-home-package',
  legacySlugs: ['floresville-texas-4-bed-2-bath-1-2-acres-land-home-package'],
  city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
- acres: '1.05', price: 229000, monthlyPayment: 2000, image: RENDER_2, facts: FLORESVILLE_FACTS,
+ acres: '1.1', price: 229000, monthlyPayment: 0, image: RENDER_2, facts: FLORESVILLE_FACTS,
  home: HOME_1_05, interiors: LOT_1_05_INTERIORS, floorPlan: LOT_1_05_FLOOR_PLAN,
  },
  {
  slug: 'floresville-texas-4-bed-2-bath-0-75-acres-land-home-package',
  city: 'Floresville', locationLabel: 'Floresville, TX', locationPath: FLORESVILLE_PACKAGES_PATH,
- acres: '0.75', price: 219000, monthlyPayment: 2000, image: RENDER_1, facts: FLORESVILLE_FACTS,
+ acres: '0.75', price: 189000, monthlyPayment: 0, image: RENDER_1, facts: FLORESVILLE_FACTS,
  home: HOME_0_75, interiors: LOT_0_75_INTERIORS, floorPlan: LOT_0_75_FLOOR_PLAN,
  },
 ]
@@ -293,7 +297,11 @@ export function packagePath(p: LandHomePackage): string {
 }
 
 export function packageName(p: LandHomePackage): string {
- return `${p.city} Land-Home Package: ${p.acres} Acres`
+ return `${p.city} Land-Home Package: ${p.acres} Acres, ${p.home.beds} bed`
+}
+
+export function packageStartingAt(price: number): string {
+ return `Starting at $${price.toLocaleString('en-US')}`
 }
 
 export function packageSpecLine(p: LandHomePackage): string {

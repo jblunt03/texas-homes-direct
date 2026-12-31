@@ -141,8 +141,8 @@ export const sampleListings: Listing[] = [
  region: 'South TX',
  city: '',
  images: [
- '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-01.jpg',
  '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-02.jpeg',
+ '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-01.jpg',
  '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-03.jpeg',
  '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-04.jpeg',
  '/homes/brownwood-texas-3-bed-2-bath-double-wide/photo-05.jpeg',
@@ -840,9 +840,9 @@ export const sampleListings: Listing[] = [
  region: 'South TX',
  city: '',
  images: [
+ '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-03.webp',
  '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-01.jpeg',
  '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-02.png',
- '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-03.webp',
  '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-04.webp',
  '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-05.webp',
  '/homes/quitman-texas-3-bed-2-bath-double-wide/photo-06.webp',

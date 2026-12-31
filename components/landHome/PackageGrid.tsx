@@ -1,6 +1,4 @@
 import PackageCard from '@/components/landHome/PackageCard'
-import PaymentFootnote from '@/components/PaymentFootnote'
-import { PACKAGE_PAYMENT_DISCLOSURE } from '@/lib/disclaimers'
 import type { LandHomePackage } from '@/lib/packages'
 
 /**
@@ -19,7 +17,6 @@ export default function PackageGrid({ packages }: { packages: LandHomePackage[] 
           <PackageCard key={p.slug} pkg={p} priority={i < columnsAtWidest} />
         ))}
       </div>
-      <PaymentFootnote disclosure={PACKAGE_PAYMENT_DISCLOSURE} />
     </>
   )
 }

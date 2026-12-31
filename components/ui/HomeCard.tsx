@@ -7,6 +7,7 @@ import { CLEARANCE_LABEL, isClearance } from '@/lib/badges'
 import { isFeatured } from '@/lib/featured'
 import { isTinyHome } from '@/lib/tinyHomes'
 import { bedBathLine } from '@/lib/specs'
+import { cardObjectPosition, isFloorplanFront } from '@/lib/cardImage'
 
 /**
  * Inventory card shared by the homepage (and, in later passes, /browse).
@@ -25,7 +26,8 @@ export default function HomeCard({
   cashOnly?: boolean
 }) {
   const type = isTinyHome(listing) ? 'Tiny Home' : listing.wideType === 'Double Wide' ? 'Double-Wide' : 'Single-Wide'
-  const floorplanOnly = Boolean(listing.floorplanUrl && listing.images[0] === listing.floorplanUrl)
+  const floorplanOnly = isFloorplanFront(listing)
+  const objectPosition = cardObjectPosition(listing.slug)
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card transition-shadow hover:shadow-card-hover">
       <div className="relative aspect-[16/10] overflow-hidden bg-navy-50">
@@ -37,6 +39,7 @@ export default function HomeCard({
             priority={priority}
             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
             className={floorplanOnly ? 'object-contain p-3' : 'object-cover transition-transform duration-500 group-hover:scale-105'}
+            style={floorplanOnly || !objectPosition ? undefined : { objectPosition }}
           />
         )}
         <div className="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] flex-wrap gap-1.5">

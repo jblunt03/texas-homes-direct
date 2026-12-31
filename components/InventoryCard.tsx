@@ -32,7 +32,7 @@ export default function InventoryCard({
 }: {
   href: string
   title: string
-  image?: { src: string; alt: string; contain?: boolean } | null
+  image?: { src: string; alt: string; contain?: boolean; objectPosition?: string } | null
   /** Text inside the striped placeholder when there's no photo. */
   placeholderLabel: ReactNode
   priority?: boolean
@@ -57,7 +57,7 @@ export default function InventoryCard({
             alt={image.alt}
             fill
             priority={priority}
-            style={image.contain ? { objectFit: 'contain', background: '#fff', padding: 12 } : { objectFit: 'cover' }}
+            style={image.contain ? { objectFit: 'contain', background: '#fff', padding: 12 } : { objectFit: 'cover', objectPosition: image.objectPosition }}
             sizes="(max-width: 600px) 100vw, (max-width: 960px) 50vw, (min-width: 1600px) 25vw, 33vw"
           />
         </div>

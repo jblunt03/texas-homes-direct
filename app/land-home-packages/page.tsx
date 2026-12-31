@@ -5,7 +5,6 @@ import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
-import PriceModeToggle from '@/components/PriceModeToggle'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
 import PackageCtas from '@/components/landHome/PackageCtas'
 import PackageGrid from '@/components/landHome/PackageGrid'
@@ -59,7 +58,7 @@ const FAQ = [
  },
  {
  q: 'What comes with each Floresville land-home package?',
- a: 'Each one is a single lot and a home, sold together with all utilities. The three lots measure 1.20, 1.05 and 0.75 acres. Every package shows a 2-bathroom double wide with 3 or 4 bedrooms, and the buyer has the option to choose their own home instead.',
+ a: 'Each one is a single lot and a home, sold together with all utilities. The three lots measure 1.1, 1.1 and 0.75 acres. Every package shows a 2-bathroom double wide with 3 or 4 bedrooms, and the buyer has the option to choose their own home instead.',
  },
  {
  q: 'Where in Texas does Texas Mobile Home Co offer land-home packages?',
@@ -175,7 +174,6 @@ export default function LandHomePackagesPage() {
  <PageSection data-section="inventory">
  <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
  <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Current Inventory</h2>
- <PriceModeToggle placement="land-home" />
  </div>
  <PackageGrid packages={PACKAGES} />
  <p className="mt-6 text-sm text-slate-600">
@@ -266,7 +264,7 @@ export default function LandHomePackagesPage() {
  <tr className="border-b border-slate-200">
  <th scope="row" className="py-3 pr-4 font-semibold text-navy">Land</th>
  <td className="py-3 pr-4">You provide it</td>
- <td className="py-3">Included, from 0.75 to 1.20 acres</td>
+ <td className="py-3">Included, from 0.75 to 1.1 acres</td>
  </tr>
  <tr>
  <th scope="row" className="py-3 pr-4 font-semibold text-navy">Utilities</th>

@@ -10,11 +10,12 @@ export function LandHomeFinancing() {
     <div className="bmh-city-prose">
       <h2 className="bmh-city-h2">Financing</h2>
       <p className="bmh-lead" style={{ marginTop: 12 }}>
-        Financing available. Call (830) 381-1309 or send us a note to talk it through.
+        Financing available. Call (830) 381-1309 or send us a note to talk it through.{' '}
+        <Link href="/financing">See financing</Link>.
       </p>
       <div className="bmh-spacer-sm" />
-      <Link href="/contact" className="bmh-pill bmh-pill-static">
-        Contact us →
+      <Link href="/financing" className="bmh-pill bmh-pill-static">
+        See financing →
       </Link>
     </div>
   )

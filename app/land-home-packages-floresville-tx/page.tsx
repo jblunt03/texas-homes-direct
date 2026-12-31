@@ -4,7 +4,6 @@ import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
-import PriceModeToggle from '@/components/PriceModeToggle'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
 import PackageGrid from '@/components/landHome/PackageGrid'
 import PackageCtas from '@/components/landHome/PackageCtas'
@@ -32,7 +31,7 @@ import {
 const PAGE_URL = `${SITE_URL}${FLORESVILLE_PACKAGES_PATH}`
 const TITLE = 'Floresville Land-Home Packages | Texas Mobile Home Co'
 const DESCRIPTION =
- 'Three Floresville, Texas land-home packages on 0.75 to 1.20 acres, each with all utilities and a 3- or 4-bed, 2-bath home shown.'
+ 'Three Floresville, Texas land-home packages on 0.75 to 1.1 acres, each with all utilities and a 3- or 4-bed, 2-bath home shown.'
 
 export const metadata: Metadata = {
  title: { absolute: TITLE },
@@ -56,19 +55,19 @@ const FLORESVILLE = packagesIn('Floresville')
 const FAQ = [
  {
  q: 'How many land-home packages does Texas Mobile Home Co have in Floresville?',
- a: 'Three, one per lot: 1.20 acres, 1.05 acres and 0.75 acres. Each comes with a brand new 3 or 4 bed, 2 bath home and all utilities connected to the house. The cards above show each one’s cash price by default, or its estimated monthly payment if you switch views.',
+ a: 'Three, one per lot: 1.1 acres, 1.1 acres and 0.75 acres. Each comes with a brand new 3 or 4 bed, 2 bath home and all utilities connected to the house. The cards above show each package’s starting cash price.',
  },
  {
  q: 'Which homes are shown with the Floresville packages?',
- a: 'Each lot shows its own home, all 2-bathroom double wides: 4 bedrooms and 2,280 square feet on 1.20 acres, 3 bedrooms and 1,680 square feet on 1.05 acres, and 4 bedrooms and 1,493 square feet on 0.75 acres. The buyer can choose their own home instead, or call (830) 381-1309.',
+ a: 'Each lot shows its own home, all 2-bathroom double wides: 4 bedrooms and 2,280 square feet on 1.1 acres, 3 bedrooms and 1,680 square feet on 1.1 acres, and 4 bedrooms and 1,493 square feet on 0.75 acres. The buyer can choose their own home instead, or call (830) 381-1309.',
  },
  {
  q: 'Do the Floresville packages come with utilities?',
  a: 'Yes. Each Floresville land-home package comes with all utilities connected to the house. If you have questions about the utilities on a particular lot, call Texas Mobile Home Co at (830) 381-1309 or request a free quote, tell us which package you’re looking at, and we’ll go over it with you.',
  },
  {
- q: 'Where can I compare cash prices and monthly estimates for these packages?',
- a: 'Right on this page. Each package card shows its cash price by default; switch the view to Est. monthly payment to see the estimate instead, and tap the (i) beside any estimate to read what it means. Your choice carries over to the rest of the Texas Mobile Home Co site.',
+ q: 'Where can I see the starting prices for these packages?',
+ a: 'Right on this page. Each package card shows its starting cash price. For financing, see the financing page or call (830) 381-1309.',
  },
  {
  q: 'How do I finance a Floresville land-home package?',
@@ -146,7 +145,7 @@ export default function FloresvillePackagesPage() {
  >
  <p className="bmh-explainer-lead">
  Texas Mobile Home Co has three land-home packages in Floresville, Texas, each a home and its lot
- sold together, with all utilities. The lots are 1.20, 1.05 and 0.75 acres. Each package
+ sold together, with all utilities. The lots are 1.1, 1.1 and 0.75 acres. Each package
  shows a 2-bathroom double wide with 3 or 4 bedrooms and 1,493 to 2,280 square feet, and you can choose your own home
  instead.
  </p>
@@ -162,7 +161,6 @@ export default function FloresvillePackagesPage() {
  <PageSection tone="soft">
  <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
  <h2 className="m-0 text-2xl font-bold tracking-tight text-navy sm:text-3xl">The Three Packages</h2>
- <PriceModeToggle placement="land-home" />
  </div>
  <PackageGrid packages={FLORESVILLE} />
  </PageSection>

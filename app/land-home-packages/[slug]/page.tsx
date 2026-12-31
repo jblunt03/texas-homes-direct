@@ -1,21 +1,16 @@
 import Link from 'next/link'
-import JsonLd from '@/components/JsonLd'
-import { graph, offerNode, orgRef } from '@/lib/schema'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import FaqAccordion from '@/components/FaqAccordion'
 import PageHero from '@/components/ui/PageHero'
 import PageSection from '@/components/ui/PageSection'
 import GoogleReviewLinks from '@/components/GoogleReviewLinks'
-import PriceModeToggle from '@/components/PriceModeToggle'
-import PaymentFootnote from '@/components/PaymentFootnote'
 import { LandHomeDelivery, LandHomeFinancing, LandHomeLinkRow } from '@/components/landHome/LandHomeExtras'
 import PackagePrice from '@/components/landHome/PackagePrice'
 import PackageCtas from '@/components/landHome/PackageCtas'
 import { PackageGallery } from '@/components/landHome/LandHomeGallery'
 import PackageDescription from '@/components/landHome/PackageDescription'
 import TrackedLink from '@/components/landHome/TrackedLink'
-import { PACKAGE_PAYMENT_DISCLOSURE } from '@/lib/disclaimers'
 import { LAND_HOME_PACKAGES } from '@/lib/features'
 import { withFaqHtml } from '@/lib/flaggedCopy'
 import {
@@ -36,39 +31,79 @@ import {
 // purpose: the shared detail lives on the Floresville page. Each page's title
 // and first sentence differ by acreage.
 const INTRO: Record<string, string> = {
- '1.20':
- 'The largest of our three Floresville lots, this 1.20-acre land-home package comes with all utilities.',
- '1.05':
- 'This 1.05-acre land-home package in Floresville, Texas includes all utilities.',
- '0.75':
+ 'floresville-texas-4-bed-2-bath-1-20-acres-land-home-package':
+ 'This 1.1-acre Floresville land-home package is shown with a 4-bed, 2,280 sq ft home and comes with all utilities.',
+ 'floresville-texas-3-bed-2-bath-1-05-acres-land-home-package':
+ 'This 1.1-acre land-home package in Floresville, Texas is shown with a 3-bed, 1,680 sq ft home and includes all utilities.',
+ 'floresville-texas-4-bed-2-bath-0-75-acres-land-home-package':
  'At 0.75 acres, this is the most compact of the three Floresville land-home packages, sold with all utilities.',
 }
 
-function packageFaq(acres: string, home: { beds: number; baths: number }) {
- return [
- {
- q: `What is included in this ${acres}-acre package?`,
- a: `A brand new ${home.beds} bed, ${home.baths} bath home and ${acres} acres of land, sold together, with a gravel driveway and parking pad, skirting installed, a front porch and all utilities connected to the house. It's move-in ready. You can choose a different home instead of the one shown.`,
- },
- {
- q: `How is this ${acres}-acre package financed?`,
- a: `Financing is available. Texas Mobile Home Co can talk through financing for this ${acres}-acre package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. This page is a home-and-lot package, so the lot is part of the purchase.`,
- },
- {
- q: `How is delivery priced for this ${acres}-acre package, and how long does it take?`,
- a: 'Delivery is priced per mile. Texas Mobile Home Co delivers all over Texas with its own crew. We do not publish a per-mile rate.',
- },
- {
- q: `Can I use land I already own instead of this ${acres}-acre package?`,
- a: 'Yes. You can buy a home for land you already have, and Texas Mobile Home Co sells homes that way too. This page is for a home-and-lot package, where the lot comes with the home. To buy a home for your own land instead, call (830) 381-1309 or send a request through the contact form.',
- },
- ]
+const PACKAGE_FAQ: Record<string, { q: string; a: string }[]> = {
+ 'floresville-texas-4-bed-2-bath-1-20-acres-land-home-package': [
+  {
+   q: 'What does the package shown with a 2,280 square foot home come with?',
+   a: 'A brand new home, the land, a gravel driveway and parking pad, skirting installed, a front porch, a back porch, and all utilities connected to the house. Move-in ready. Add-ons available. The home shown is a 4 bed, 2 bath. You can choose a different home instead of the one shown.',
+  },
+  {
+   q: 'Can I finance the lot shown with a 2,280 square foot home?',
+   a: 'Financing is available. Texas Mobile Home Co can talk through financing for this package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. This page is a home-and-lot package, so the lot is part of the purchase.',
+  },
+  {
+   q: 'Who delivers the package shown with a 2,280 square foot home, and how is that priced?',
+   a: 'Delivery is priced per mile. Texas Mobile Home Co delivers all over Texas with its own crew. We do not publish a per-mile rate. Ask us about the route to this lot when you call or send a request, and we will go over delivery for the home you choose.',
+  },
+  {
+   q: 'May I keep my own land and skip the 2,280 square foot package?',
+   a: 'Yes. You can buy a home for land you already have, and Texas Mobile Home Co sells homes that way too. This page is for a home-and-lot package, where the lot comes with the home. To buy a home for your own land instead, call (830) 381-1309 or send a request through the contact form.',
+  },
+ ],
+ 'floresville-texas-3-bed-2-bath-1-05-acres-land-home-package': [
+  {
+   q: 'Which items come with the 1,680 square foot Floresville package?',
+   a: 'A brand new home, the land, a gravel driveway and parking pad, skirting installed, a front porch, a back porch, and all utilities connected to the house. Move-in ready. Add-ons available. The home shown is a 3 bed, 2 bath. You can choose a different home instead of the one shown.',
+  },
+  {
+   q: 'Is a loan conversation available for the 1,680 square foot package?',
+   a: 'Financing is available. Texas Mobile Home Co can talk through financing for this 3-bed package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. The lot is part of this purchase.',
+  },
+  {
+   q: 'Who handles delivery when the 1,680 square foot home is shown?',
+   a: 'Delivery is priced per mile. Texas Mobile Home Co delivers all over Texas with its own crew. We do not publish a per-mile rate. Tell us the home you want on this lot, and we will go over delivery when you call or send a request through the contact form.',
+  },
+  {
+   q: 'Could I buy a home for property I already have instead of the 1,680 square foot package?',
+   a: 'Yes. You can buy a home for land you already have, and Texas Mobile Home Co sells homes that way too. This page is for a home-and-lot package, where the lot comes with the home. To buy a home for your own land instead, call (830) 381-1309 or send a request through the contact form.',
+  },
+ ],
+ 'floresville-texas-4-bed-2-bath-0-75-acres-land-home-package': [
+  {
+   q: 'What is part of the smaller 0.75-acre Floresville lot package?',
+   a: 'A brand new home, the land, a gravel driveway and parking pad, skirting installed, a front porch, a back porch, and all utilities connected to the house. Move-in ready. Add-ons available. The home shown is a 4 bed, 2 bath. You can choose a different home instead of the one shown.',
+  },
+  {
+   q: 'How would a lender conversation work for the 0.75-acre package?',
+   a: 'Financing is available. Texas Mobile Home Co can talk through financing for this compact package with you. Call (830) 381-1309 or send a request through the contact form, and we will go over what financing could look like for you before you decide anything. The lot is part of this purchase.',
+  },
+  {
+   q: 'Who delivers the 0.75-acre Floresville package?',
+   a: 'Delivery is priced per mile. Texas Mobile Home Co delivers all over Texas with its own crew. We do not publish a per-mile rate. Call or send a request if you want delivery details for this lot and the home you choose, and we will go over it with you.',
+  },
+  {
+   q: 'Can I use a tract I already own instead of the 0.75-acre package?',
+   a: 'Yes. You can buy a home for land you already have, and Texas Mobile Home Co sells homes that way too. This page is for a home-and-lot package, where the lot comes with the home. To buy a home for your own land instead, call (830) 381-1309 or send a request through the contact form.',
+  },
+ ],
+}
+
+function packageFaq(slug: string) {
+ return PACKAGE_FAQ[slug] ?? []
 }
 
 const DESCRIPTION: Record<string, string> = {
- '1.20': 'The largest Floresville land-home package: 1.20 acres and a home, with all utilities. Shown with a 4-bed, 2-bath double wide, or choose your own.',
- '1.05': 'A 1.05-acre Floresville, Texas lot sold together with a home and all utilities. The home shown is a 3-bed, 2-bath double wide; you can choose your own.',
- '0.75': 'The most compact Floresville land-home package: 0.75 acres plus a home, with all utilities. Shown with a 4-bed, 2-bath double wide, or pick your own home.',
+ 'floresville-texas-4-bed-2-bath-1-20-acres-land-home-package': 'A 1.1-acre Floresville land-home package with all utilities. Shown with a 4-bed, 2-bath, 2,280 sq ft double wide, or choose your own.',
+ 'floresville-texas-3-bed-2-bath-1-05-acres-land-home-package': 'A 1.1-acre Floresville, Texas lot sold together with a home and all utilities. The home shown is a 3-bed, 2-bath double wide; you can choose your own.',
+ 'floresville-texas-4-bed-2-bath-0-75-acres-land-home-package': 'The most compact Floresville land-home package: 0.75 acres plus a home, with all utilities. Shown with a 4-bed, 2-bath double wide, or pick your own home.',
 }
 
 export function generateStaticParams() {
@@ -87,18 +122,18 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
  const title = packageName(p)
  return {
  title: { absolute: title },
- description: DESCRIPTION[p.acres],
+ description: DESCRIPTION[p.slug],
  keywords: LAND_HOME_KEYWORDS,
  openGraph: {
  title: `${title} | Texas Mobile Home Co`,
- description: DESCRIPTION[p.acres],
+ description: DESCRIPTION[p.slug],
  url: pageUrl(p),
  siteName: 'Texas Mobile Home Co',
  locale: 'en_US',
  type: 'website',
  },
  // Own twitter block: the layout's says "manufactured homes", which these pages must not.
- twitter: { card: 'summary', title, description: DESCRIPTION[p.acres] },
+ twitter: { card: 'summary', title, description: DESCRIPTION[p.slug] },
  alternates: { canonical: pageUrl(p) },
  }
 }
@@ -108,7 +143,7 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  if (!LAND_HOME_PACKAGES || !p) notFound()
  const S = p.home
  const others = PACKAGES.filter((o) => o.slug !== p.slug)
- const page = `package-${p.acres}`
+ const page = `package-${p.slug}`
 
  const breadcrumbJsonLd = {
  '@context': 'https://schema.org',
@@ -125,14 +160,14 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  '@id': pageUrl(p),
  url: pageUrl(p),
  name: `${packageName(p)} | Texas Mobile Home Co`,
- description: DESCRIPTION[p.acres],
+ description: DESCRIPTION[p.slug],
  dateModified: LAND_HOME_DATE_MODIFIED,
  speakable: {
  '@type': 'SpeakableSpecification',
  cssSelector: ['.bmh-faq-speakable', '.bmh-explainer-lead'],
  },
  }
- const faq = withFaqHtml(packageFaq(p.acres, p.home))
+ const faq = withFaqHtml(packageFaq(p.slug))
  const faqJsonLd = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
@@ -143,20 +178,11 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  })),
  }
 
- const productJsonLd = {
- '@type': 'Product',
- '@id': `${pageUrl(p)}#product`,
- name: packageName(p),
- description: DESCRIPTION[p.acres],
- image: [`${SITE_URL}${p.image.src}`],
- sku: p.slug,
- category: 'Land-home package',
- offers: offerNode(pageUrl(p), p.price),
- }
-
  return (
  <>
- <JsonLd data={graph([orgRef(), { ...webPageJsonLd, '@context': undefined }, { ...breadcrumbJsonLd, '@context': undefined }, { ...faqJsonLd, '@context': undefined }, productJsonLd])} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
+ <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
  <PageHero
  eyebrow={`${p.locationLabel} · Land-Home Package`}
@@ -167,7 +193,7 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  { label: packageName(p) },
  ]}
  >
- <p>{INTRO[p.acres]}</p>
+ <p>{INTRO[p.slug]}</p>
  </PageHero>
 
  <PageSection>
@@ -185,11 +211,10 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  </dl>
  </div>
  <div className="rounded-2xl border border-slate-200 bg-navy-50 p-5">
- <PriceModeToggle placement="land-home" />
- <div className="mt-4">
- <PackagePrice price={p.price} monthlyPayment={p.monthlyPayment} variant="detail" />
- </div>
- <PaymentFootnote disclosure={PACKAGE_PAYMENT_DISCLOSURE} style={{ marginTop: 12 }} />
+ <PackagePrice price={p.price} variant="detail" />
+ <p className="mb-0 mt-3 text-sm">
+ <Link href="/financing" className="font-semibold text-navy">See financing →</Link>
+ </p>
  </div>
  </div>
  </PageSection>
@@ -206,8 +231,8 @@ export default function PackagePage({ params }: { params: { slug: string } }) {
  <p className="mt-4 text-base leading-relaxed text-slate-600">
  Sold by Texas Mobile Home Co. This {p.acres}-acre lot and a home are sold together, with all utilities.
  The home shown is a {S.beds}-bed, {S.baths}-bath double wide with {S.sqft.toLocaleString('en-US')} square feet.
- You can choose a different home. The cash price is ${p.price.toLocaleString('en-US')}. The estimated monthly
- payment is ${p.monthlyPayment.toLocaleString('en-US')} per month. The payment note under the price explains the estimate.
+ You can choose a different home. Starting at ${p.price.toLocaleString('en-US')}.{' '}
+ <Link href="/financing" className="font-semibold text-navy">See financing</Link>.
  </p>
  <div className="mt-10">
  <LandHomeFinancing />

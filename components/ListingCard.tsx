@@ -7,6 +7,7 @@ import CardTag from '@/components/CardTag'
 import ListingPrice from '@/components/ListingPrice'
 import dynamic from 'next/dynamic'
 import { VIDEOS_ARCHIVED } from '@/lib/archived'
+import { cardObjectPosition, isFloorplanFront } from '@/lib/cardImage'
 
 // Listing videos can be archived (lib/archived.json "videos"). The chip is
 // loaded through next/dynamic only while they're on, so with the flag set no
@@ -67,7 +68,8 @@ export default function ListingCard({
           ? {
               src: listing.images[0],
               alt: `${listing.title} exterior`,
-              contain: Boolean(listing.floorplanUrl && listing.images[0] === listing.floorplanUrl),
+              contain: isFloorplanFront(listing),
+              objectPosition: cardObjectPosition(listing.slug),
             }
           : null
       }
